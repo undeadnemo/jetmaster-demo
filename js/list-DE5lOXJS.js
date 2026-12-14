@@ -1,1 +1,1 @@
-import{Fn as e,or as t,sn as n}from"../jse/index-index-BQaeO9v2.js";var r=n({__name:`list`,setup(n){return(n,r)=>(t(),e(`iframe`,{title:`付款申请`,src:`/jetmaster-demo/payment.html`,class:`jm-payment`}))}},[[`__scopeId`,`data-v-6f08ab58`]]);export{r as default};
+import{Fn as e,or as t,sn as n}from"../jse/index-index-BQaeO9v2.js";var r=n({__name:`list`,setup(n){return(n,r)=>(t(),e(`iframe`,{title:`付款申请`,src:`/jetmaster-demo/payment.html?v=20261214-title`,class:`jm-payment`}))}},[[`__scopeId`,`data-v-6f08ab58`]]);export{r as default};

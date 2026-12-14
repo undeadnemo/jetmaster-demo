@@ -2180,6 +2180,7 @@ function header(){if(U.page==='home')return '';
  </header>`;
  return `<header class="mast row">
  ${U.page!=='home'?btn('home',ic('arrow-left',16)+'返回列表','soft return-list'):''}
+ ${U.page==='detail'&&isNewDocument()?'<h1 class="create-title" style="margin:0;font-size:18px;font-weight:650">新建付款申请</h1>':''}
  ${deskOpen?`<span class="desk-name">核对费用</span><span class="truncate desk-title">${e(A.title||'新付款申请')}</span>${attachmentEntry()}`:''}
  <i></i>
  </header>`;
@@ -5956,7 +5957,7 @@ function isNewDocument(){
  return A.status==='草稿'&&!A.sample&&!savedVersions.has(A);
 }
 function documentHeading(){
- if(isNewDocument())return '<header class="document-head"><h1>新建单据</h1></header>';
+ if(isNewDocument())return '<header class="document-head" hidden style="display:none"></header>';
  // 本地原型没有服务端单号，使用稳定的申请 ID 生成展示编号，兼容旧草稿。
  const number='B'+String(parseInt(A.id.slice(0,8),16)%100000000).padStart(8,'0');
  if(canEdit())return `<header class="document-head"><h1>编辑单据</h1><span class="document-no">单号${number}</span>${A.status==='已退回'?tag('已退回','warn'):''}</header>`;
@@ -6390,6 +6391,7 @@ async function save(notify=true){
  const firstSave=!savedVersions.has(a);
  savedVersions.set(a,version);
  if(firstSave&&A===a&&U.page==='detail'&&!$('.document-side')){
+  $('.mast .create-title')?.remove();
   $('.document-head').outerHTML=documentHeading();
   $('.detail-columns').insertAdjacentHTML('beforeend',documentSidebar());
  }
