@@ -1,1 +1,0 @@
-import{Jn as e,Nn as t,Un as n,lr as r}from"../jse/index-index-BZBC6aIh.js";var i=Symbol(`SizeContext`),a=()=>e(i,t(()=>void 0)),o=n((e,{slots:n})=>{let o=a();return r(i,t(()=>e?.size||o.value)),()=>n?.default?.()},{props:{size:{type:[String,null],required:!1}}});function s(e){r(i,e)}export{a as n,s as r,o as t};

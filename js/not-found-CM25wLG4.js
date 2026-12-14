@@ -1,1 +1,0 @@
-import{t as e}from"./fallback-wszkROx-.js";import{Fn as t,Gr as n,Un as r,cr as i}from"../jse/index-index-BZBC6aIh.js";var a=r({name:`Fallback404Demo`,__name:`not-found`,setup(r){return(r,a)=>(i(),t(n(e),{status:`404`}))}});export{a as default};

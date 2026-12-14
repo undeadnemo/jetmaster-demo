@@ -1,1 +1,0 @@
-import{Ir as e,Jn as t,Nn as n,Un as r,lr as i}from"../jse/index-index-BZBC6aIh.js";var a=Symbol(`DisabledContextKey`);function o(e){i(a,e)}function s(){return t(a,e(!1))}var c=r((e,{slots:t})=>{let r=s();return o(n(()=>e?.disabled??r.value)),()=>t?.default?.()},{props:{disabled:{type:Boolean,required:!1,default:void 0}}});export{s as n,o as r,c as t};

@@ -1,1 +1,0 @@
-import{On as e,Yn as t}from"../jse/index-index-BZBC6aIh.js";function n(n){return t(n)&&n.type===e}export{n as t};

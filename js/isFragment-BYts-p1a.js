@@ -1,0 +1,1 @@
+import{En as e,qn as t}from"../jse/index-index-BdMbc_ck.js";function n(n){return t(n)&&n.type===e}export{n as t};
