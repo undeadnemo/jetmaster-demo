@@ -1,0 +1,1 @@
+import{Hn as e,xn as t}from"../jse/index-index-CzI-U_h1.js";function n(n){return e(n)&&n.type===t}export{n as t};
