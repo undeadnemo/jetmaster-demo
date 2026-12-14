@@ -2175,11 +2175,9 @@ function header(){if(U.page==='home')return '';
   <strong>核对费用</strong><span class="truncate desk-title">${e(A.title||'新付款申请')}</span><i></i>${attachmentEntry()}
  </header>`;
  return `<header class="mast row">
- ${btn('home',logo+'<strong>付款申请</strong>'+ic('chevron-down',14),'brand','','我的申请')}
  ${U.page!=='home'?btn('home',ic('arrow-left',16)+'返回列表','soft return-list'):''}
  ${deskOpen?`<span class="desk-name">核对费用</span><span class="truncate desk-title">${e(A.title||'新付款申请')}</span>${attachmentEntry()}`:''}
  <i></i>
- ${U.page!=='home'?btn('new',ic('plus',16)+'新建申请','outline'):''}
  </header>`;
 }
 function render(sheetLeft=0){
