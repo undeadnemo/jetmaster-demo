@@ -1,0 +1,1 @@
+import{Nn as e,Vn as t,or as n}from"../jse/index-index-C8wKOyDO.js";import{t as r}from"./order-management-5m5Mzmst.js";var i=t({name:`SalesHandoffQueue`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{"handoff-mode":``}))}});export{i as default};

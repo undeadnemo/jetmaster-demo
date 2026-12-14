@@ -1,0 +1,1 @@
+import{jn as e}from"../jse/index-index-C8wKOyDO.js";import{n as t}from"./SizeContext-ssGG7QvU.js";function n(n){let r=t();return e(()=>n?typeof n==`object`?n.value??r.value:typeof n==`function`?n(r.value):r.value:r.value)}export{n as t};
