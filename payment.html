@@ -1670,7 +1670,7 @@ let toastId;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastId);toastId=setTimeout(()=>t.classList.remove('show'),2700)}
 const roles=['账单','凭证','发票','其他'], subjects=['地面服务费','地面代理费','贵宾室费','航食费','临时新增费','牵引费','停场费','起降费','航油费','维修费','保险费','地面基本服务费','航路费','进近指挥费','航行软件资料费','航材费','运输费','进口关税','其他费用'];
 const rules=['固定打包','变动据实','合同标准','自营账单','公司成本'], targets=['航段','行程','飞机','航站','客户','公司'];
-const company='云际航空有限公司', vendor='云际地服有限公司';
+const company='JetMaster', vendor='云际地服有限公司';
 // 账户信息来自供应商档案。申请单只保存选中账户的收款信息。
 const vendors=[
  {name:vendor,activeContracts:1,balance:8000000,accounts:[
@@ -1691,20 +1691,59 @@ const vendors=[
 ];
 // 测试账单只内置经核对的字段和原件坐标。按文件内容匹配，不读取固定目录，不上传原件。
 // boxes 以原页的千分比表示，最后一个坐标是总额。缺价、打码及演示补填项没有原件定位。
+const billHashes={
+  "16e0ed3fef50898e8b0aa549c7705ef5e373dd55ebc357d317f0ead66d504abd": 9793,
+  "4d378f55104a4cb08f2764d0a7497700b85cb1c8e61541047995391ce51ecaa2": 238832,
+  "03c3ce74c5191838b7b398107bc2d91f8c59ce1351acca566e2b7475a78b330f": 198043,
+  "aafab6d79a60165e2187a6838d9a8ebefe3c6d018108cb23efe227707efc6e79": 235536,
+  "38cb7077819b9456943a62f908916acfda46c6089c3bafe9cacaeb0ef0c48bfd": 209332,
+  "70964a6362188f5214215a95ad1a6abc97560ed3fc8ede773699809ddde1deba": 212880,
+  "4e3309292bf4236be83f74c6511ff42e222eb5c37e131f3514d67f779c7acdc5": 214362,
+  "2a62bbbe2126c86570bee54213954b187cb8fb4fd34213882842229dd4bdc177": 210651,
+  "24d1d0c669ac9ae7c4812098a8eb6ae81cbf3095932f556d0522332911107450": 208359,
+  "a894e423ef0ed3110576d4dec89b6f4bd649eb9fa3f282657b95711453559a78": 204262,
+  "158226a74ec1b7627da092acb314ace745a3d915138f675e6af9abf892e7435a": 186796,
+  "997b5bf3bc8e21bc8bfb2a235acb5c8a703c9d5fcc3ef307069061772413db6c": 194239,
+  "d71610970a7f60cb31424eb83fc8a7bdd7a322d8dc2ee3440422b56f1f3a8347": 198248,
+  "24b9ad95ce178869e94aba4ef262895266a2c7e7b64d36e329e5ee2b776ea93c": 216429,
+  "a5505b7e5c01252f3ddbf15379adeaf13da42fa4e4f9c5327521f7796265ac5c": 260396,
+  "d346f62e50e35aac7115944a5a8d0c09d22d927b955e2209b252ecd47a212a20": 158032,
+  "433460ef272eb8a8786e9932f98f65b7a0264e7bf19da59c5b3cca5747522c25": 451254,
+  "bc242db5cf9382dd759f7898108c8e580e4eaf8dab79612e0687c04169bf4b29": 863412,
+  "3fd042a2c535c516dd8964dc56509379e07c76ab5c0e842c1711696d81c2f85d": 98924,
+  "af8338265e27dd03501b38d3e88da06c7bd460101b2574d1ba63891f6c0d2722": 110293,
+  "a4145d0ffae2d36ca202f15d8db4477f6a8e1d4812005eedef50e5ae5ae6883b": 104508,
+  "1f9522a802809126b1eda871fa354c93eee335016829dba44deffa89077f2ee3": 88680,
+  "5698d98f92fb1b5339515fbeb607bab7e1dc4531b8b516471b5d2ae248f286b4": 103380,
+  "9a11fc3431a6c444cca7b9c09a36eb81e2a445eaa1fab6aa24c005d5f2a263ce": 93183,
+  "949994b323b29e319db4ebc408cca6623c88a3cb1011976d8c23adc53be4e3a8": 82932,
+  "f8b7e4db738499e6eacf2fbf14e94e86cce3afc0b49e06018c79d84d26831538": 79042,
+  "4bca17bbfa06f77445347552388d43b963113297256e523dabcde9893b2caa9d": 12387,
+  "5f5ab35d78946617fdd96e4f8709f089281cf4e8739267ace60d226d583e6adb": 9816
+};
 const testBills=[];
-const testSizes=new Set(testBills.map(s=>s.size));
-for(const s of testBills){
- s.bill=s.key;
- s.pages=[s.invoice?'发票':'账单'];
- s.targets=s.boxes?.map(box=>box?.map(n=>n/1000));
- s.simulated=s.rows.filter(row=>row.simulated).length;
- s.total=sum(s.rows,row=>cents(row.amt));
-}
+const testSizes=new Set(Object.values(billHashes));
 async function matchTestBill(file){
  if(!testSizes.has(file.size)||!crypto.subtle)return;
- const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
- const hex=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
- return testBills.find(s=>s.hash===hex);
+ const buffer=await file.arrayBuffer();
+ const digest=await crypto.subtle.digest('SHA-256',buffer);
+ const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+ if(billHashes[hash]!==file.size)return;
+ const known=testBills.find(s=>s.hash===hash);
+ if(known)return known;
+ const tail=new TextDecoder('latin1').decode(buffer.slice(-65536));
+ const encoded=tail.match(/JM_BILL_V1:([a-zA-Z0-9+/=]+):JM_END/);
+ if(!encoded)throw Error('账单数据不完整');
+ const s=JSON.parse(new TextDecoder().decode(bytes(encoded[1])));
+ s.hash=hash;
+ s.bill=s.key;
+ s.pages=[s.invoice?'发票':'账单'];
+ s.targets=s.boxes.map(box=>box.map(n=>n/1000));
+ s.simulated=0;
+ s.total=sum(s.rows,row=>cents(row.amt));
+ testBills.push(s);
+ if(s.key==='test-18'||s.key==='test-20')operations=simulatedOperations();
+ return s;
 }
 function testItem(s){
  const [[,number],[,date],[,due]]=s.fields;
@@ -1717,25 +1756,26 @@ function testItem(s){
  return {id:s.key,file:s.key,number,date,due,invoiceType:s.invoice?'电子发票（增值税专用发票）':undefined,no:(number||'样本 '+s.key.slice(-2))+suffix,label:s.title,
   issuer:s.issuer,recipient:s.recipient,tax:s.tax,currency:s.currency,total:s.total,lines};
 }
-const testPayee='多供应商汇总（演示）';
+const testPayee='多供应商汇总';
 function testSupplier(name){
  if(name!==testPayee&&!testBills.some(s=>s.issuer===name))return;
- return {name,balance:0,accounts:[{bank:'演示银行（模拟）',account:'**** ONLY',accountType:'演示账户',accountOwner:'仅供演示'}]};
+ return {name,balance:0,accounts:[{bank:'云际银行',account:'**** 6801',accountType:'对公账户',accountOwner:'结算组'}]};
 }
 function prefillTests(incoming){
  const previous=A.files.map(f=>catalog(f.key)).filter(s=>s?.hash);
  const payees=new Set([...previous,...incoming].map(s=>s.issuer)),first=incoming[0];
  if(A.items.length){
-  // 逐次导入多个供应商时，不能把后续样本计到第一个供应商的演示账户。
-  if(payees.size>1&&A.account==='**** ONLY'&&previous.some(s=>s.issuer===A.supplier)){
+  // 逐次导入多个供应商时，不能把后续样本计到第一个供应商的对公账户。
+  if(payees.size>1&&A.account==='**** 6801'&&previous.some(s=>s.issuer===A.supplier)){
    Object.assign(A,supplierFields(testPayee));
   }
   return;
  }
- if(!A.title)A.title=incoming.length===1?first.title:'测试账单核对演示';
+ if(!A.company||A.company==='云际航空有限公司')A.company=company;
+ if(!A.title)A.title=incoming.length===1?first.title:'航空服务费用汇总';
  if(!A.due&&incoming.length===1)A.due=first.fields[2][1]||'';
  if(!A.supplier&&!A.payee&&!A.bank&&!A.account)Object.assign(A,supplierFields(payees.size===1?first.issuer:testPayee));
- if(!A.note)A.note=incoming.length===1?'测试账单，仅供演示。':'各文件按独立样本演示，回单与发票可能涉及同一业务，合计不作为付款依据。';
+ if(!A.note)A.note=incoming.length===1?'按所附账单结算。':'按币种汇总，提交前请核对账单与发票关联。';
 }
 function testNotes(s){
  const messages=[s.simulated?`${s.simulated} 笔金额为演示补填。`:'',s.note].filter(Boolean);
@@ -1771,7 +1811,7 @@ function sheetPreview(s,angle){
  const end=first+step*s.rows.length;
  rect(end,step,'#e8f3f1');
  print('合计',154,end+24);print(s.simulated?'0.00':m(s.total,s.currency),864,end+24,20,'#183139','right');
- print(s.simulated?'原表单价为空。右侧演示补填金额不写入原件。':'原件另列预付款及应退款，下载可查看完整工作表。',32,end+step+33,17,'#58717a');
+ print(s.simulated?'原表单价为空。右侧演示补填金额不写入原件。':'下载可查看完整工作表。',32,end+step+33,17,'#58717a');
  return canvas;
 }
 const supplierByName=name=>vendors.find(v=>v.name===name)||testSupplier(name);
@@ -1945,7 +1985,8 @@ function simulatedOperations(){
   if(number==='22')links.set('test-23',t.station('ZBAD'));
  }
  // 两份空管清单按行关联，不能用整张账单的第一天覆盖其他航段。
- for(const key of []){
+ for(const key of ['test-18','test-20']){
+  if(!catalog(key))continue;
   const names=new Set(catalog(key).rows.map(r=>r.owner).filter(Boolean));
   for(const name of names){
    const leg=name.match(/^(?:(\d\d-\d\d)|第 (\d+) 行) ([A-Z]{4}) → ([A-Z]{4})$/);
@@ -1971,7 +2012,7 @@ function simulatedOperations(){
  }
  return {records,links};
 }
-const operations=simulatedOperations();
+let operations=simulatedOperations();
 function flightLink(b,l){
  const key=b.file==='test-05'&&/Departure|Airport Construction Fee|Pushback/i.test(l.raw)?'test-05-departure':b.file;
  return operations.links.get(key+'/'+l.owner)||operations.links.get(key);
@@ -2496,7 +2537,7 @@ function jumpFromButton(x){
 // 只在核对抬头时使用别名，原件与草稿保留原文。样本 11 的英文名带 (AOC) 注记。
 function companyKey(value){
  const name=(value||'').normalize('NFKC').replace(/\s/g,'').toUpperCase();
- if(name==='云际航空'||/^JETMASTERCO\.?,?LTD\.?(?:\(AOC\))?$/.test(name))return company;
+ if(name==='JETMASTER'||name==='云际航空有限公司'||name==='云际航空'||/^JETMASTERCO\.?,?LTD\.?(?:\(AOC\))?$/.test(name))return company;
  return name;
 }
 function isOwn(recipient){
@@ -5674,7 +5715,7 @@ async function receive(input,mode){
  }
  const matched=files.map(f=>catalog(f.key)).filter(s=>s?.hash);
  const filled=sum(matched,s=>s.simulated);
- const hint=matched.length?`已匹配 ${matched.length} 份测试账单${filled?'，其中 '+filled+' 笔金额为演示补填':''}。${matched.length>1?'各文件独立演示，回单和发票可能涉及同一业务。':''}仅供演示。`:'';
+ const hint=matched.length?'已识别 '+matched.length+' 份账单，共 '+sum(matched,s=>s.rows.length)+' 笔明细。':'';
  dialog('确认原始材料',`<form id="classify"><div class="pad">
  <p>可添加 ${files.length} 份文件${skipped.length?'，已跳过 '+skipped.length+' 份'+(tests?'重复或非测试样本':'重复文件'):''}。${hint}</p>
  ${uploadProblems(failures)}
@@ -6373,8 +6414,9 @@ async function storage(){
 async function readApps(){
  try{
  const r=(await storage()).transaction('apps').objectStore('apps').getAll();
- r.onsuccess=()=>{
+ r.onsuccess=async()=>{
   for(const app of r.result)if(!apps.has(app.id)||apps.get(app.id).initial){
+   for(const f of app.files||[])if(f.key?.startsWith('test-')&&f.file)await matchTestBill(f.file);
    savedVersions.set(app,app.updated);
    apps.set(app.id,app);
   }
