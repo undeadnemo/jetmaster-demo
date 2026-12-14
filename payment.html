@@ -1620,18 +1620,22 @@ dialog:has(#fee-split)>header,#fee-split>:not(.sf-list){flex:none}
 .payments .heading .primary{background:#1677ff;border:0;height:34px;padding:0 14px;font-size:14px}
 .payments .tablewrap{overflow:auto}
 .payments table{width:100%;table-layout:auto;min-width:940px}
-.payments :is(th,td){font-size:14px;padding:14px 18px;white-space:nowrap;text-align:left;border-bottom:1px solid #edf1f6;font-variant-numeric:tabular-nums}
+.payments :is(th,td){font-size:14px;padding:14px 14px;white-space:nowrap;text-align:left;border-bottom:1px solid #edf1f6;font-variant-numeric:tabular-nums}
 .payments th{font-weight:500;color:#586a80;background:#f5f8fc}
 .payments tr:nth-child(even){background:#fafbfd}
 .payments tbody tr:hover{background:#eff6ff}
-.payments :is(th,td):last-child{text-align:right;font-weight:600}
-.payments .text.filelink{display:block;color:#1677ff;font-size:14px;font-weight:500;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.payments :is(th,td):nth-child(6){text-align:right;font-weight:600}
 .payments .tag.neutral{color:#546579;background:#eef2f7}
 .payments td:first-child{width:13%}
-.payments td:nth-child(2){width:25%}
-.payments .text.filelink{white-space:nowrap;padding:0;min-height:22px;line-height:22px}
+.payments td:nth-child(2){width:22%;white-space:normal;overflow-wrap:anywhere}
 .payments td small{margin-top:2px}
 .payments td{padding-block:12px}
+.payments :is(th,td):nth-child(7){position:sticky;right:0;text-align:center;width:78px;background:#fff;border-left:1px solid #edf1f6}
+.payments th:nth-child(7){background:#f5f8fc}
+.payments tr:nth-child(even) td:nth-child(7){background:#fafbfd}
+.payments tbody tr:hover td:nth-child(7){background:#eff6ff}
+.payments .payment-detail{color:#1677ff;font-size:14px;padding:4px 8px;white-space:nowrap}
+.payments .payment-detail:hover{background:#e6f2ff}
 </style></head>
 <body>
 <div id="root"></div><dialog id="modal" aria-labelledby="modal-title"></dialog><div id="toast" role="status"></div>
@@ -6469,14 +6473,14 @@ function homePage(){
  const rows=[...apps.values()].sort((a,b)=>b.updated-a.updated);
  return `<main class="scroll payments"><section>
  <div class="row heading"><h1>付款申请</h1><span>共 ${rows.length} 笔</span><i></i>${btn('new',ic('plus',16)+'发起付款','primary')}</div>
- <div class="tablewrap"><table><thead><tr><th>申请单号</th><th>申请标题</th><th>收款方</th><th>进度</th><th>最后更新</th><th>申请金额</th></tr></thead>
+ <div class="tablewrap"><table><thead><tr><th>申请单号</th><th>申请标题</th><th>收款方</th><th>进度</th><th>最后更新</th><th>申请金额</th><th>操作</th></tr></thead>
  <tbody>${rows.map(a=>`<tr>
  <td>B${String(parseInt(a.id.slice(0,8),16)%100000000).padStart(8,'0')}</td>
- <td>${btn('open',e(a.title||'未命名申请'),'text filelink',a.id)}<small>${a.items.length} 笔账单</small></td>
+ <td>${e(a.title||'未命名申请')}<small>${a.items.length} 笔账单</small></td>
  <td>${e(a.payee||'待填写')}</td>
  <td>${tag(a.status,a.status==='已付款'?'green':a.status==='草稿'?'neutral':'blue')}</td>
  <td>${new Date(a.updated).toLocaleString('sv-SE',{timeZone:businessZone}).slice(0,16)}</td>
- <td>${billTotal(a.items)}</td></tr>`).join('')||'<tr><td colspan="6">暂无付款申请</td></tr>'}</tbody>
+ <td>${billTotal(a.items)}</td><td>${btn('open','详情','text payment-detail',a.id)}</td></tr>`).join('')||'<tr><td colspan="7">暂无付款申请</td></tr>'}</tbody>
  </table></div></section></main>`;
 }
 function act(a,id,x){
