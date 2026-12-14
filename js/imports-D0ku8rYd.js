@@ -1,1 +1,0 @@
-import{Cr as e,Nn as t,Ur as n,Vn as r,or as i,zn as a}from"../jse/index-index-BdMbc_ck.js";import{t as o}from"./page-PEG-ZYY2.js";import{n as s}from"./soc-BoVVuMOi.js";var c=r({__name:`index`,setup(r){return(r,c)=>(i(),t(n(o),{title:`主数据导入`},{default:e(()=>[a(n(s))]),_:1}))}});export{c as default};

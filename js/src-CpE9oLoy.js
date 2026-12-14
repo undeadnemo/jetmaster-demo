@@ -1,1 +1,0 @@
-import{Fn as e,ii as t,or as n,sn as r}from"../jse/index-index-BdMbc_ck.js";var i={};function a(t,r){return n(),e(`div`)}var o=r(i,[[`render`,a]]),s=t({IFrameView:()=>o});export{s as t};

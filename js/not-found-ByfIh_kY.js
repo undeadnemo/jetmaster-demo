@@ -1,1 +1,0 @@
-import{t as e}from"./fallback-klJvAF5r.js";import{Nn as t,Ur as n,Vn as r,or as i}from"../jse/index-index-BdMbc_ck.js";var a=r({name:`Fallback404Demo`,__name:`not-found`,setup(r){return(r,a)=>(i(),t(n(e),{status:`404`}))}});export{a as default};

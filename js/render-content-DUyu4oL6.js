@@ -1,2 +1,0 @@
-import{Jr as e,Vn as t,Wn as n,Yr as r,Zr as i}from"../jse/index-index-BdMbc_ck.js";var a=t({name:`RenderContent`,props:{content:{default:void 0,type:[Object,String,Function]},renderBr:{default:!1,type:Boolean}},setup(t,{attrs:a,slots:o}){return()=>{if(!t.content)return null;if(!((r(t.content)||e(t.content))&&t.content!==null))if(t.renderBr&&i(t.content)){let e=t.content.split(`
-`),r=[];for(let[t,i]of e.entries())r.push(n(`p`,{key:t},i));return r}else return t.content;return n(t.content,{...a,props:{...t,...a}},o)}}});export{a as t};
