@@ -1,0 +1,1 @@
+import{Ln as e,cr as t,ln as n,oi as r}from"../jse/index-index-BZBC6aIh.js";var i={};function a(n,r){return t(),e(`div`)}var o=n(i,[[`render`,a]]),s=r({IFrameView:()=>o});export{s as t};

@@ -1,0 +1,1 @@
+import{Fn as e,Gr as t,Tr as n,Un as r,Vn as i,cr as a}from"../jse/index-index-BZBC6aIh.js";import{t as o}from"./page-CdzOfia_.js";import{n as s}from"./soc-CyHWBgin.js";var c=r({__name:`index`,setup(r){return(r,c)=>(a(),e(t(o),{title:`主数据导入`},{default:n(()=>[i(t(s))]),_:1}))}});export{c as default};

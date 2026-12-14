@@ -1,0 +1,1 @@
+import{Fn as e,Un as t,cr as n}from"../jse/index-index-BZBC6aIh.js";import{t as r}from"./order-management-BpMpEond.js";var i=t({name:`SalesHandoffQueue`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{"handoff-mode":``}))}});export{i as default};

@@ -1,0 +1,1 @@
+import{Ln as e,Pn as t,cr as n,dr as r,ln as i}from"../jse/index-index-BZBC6aIh.js";var a={},o={class:`payment-side-panel shared-approval-panel`};function s(i,a){return n(),e(`section`,o,[a[0]||(a[0]=t(`h2`,null,`审批路线`,-1)),r(i.$slots,`default`,{},void 0,!0)])}var c=i(a,[[`render`,s],[`__scopeId`,`data-v-02989ea6`]]);export{c as t};

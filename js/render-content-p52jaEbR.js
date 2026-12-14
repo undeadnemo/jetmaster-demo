@@ -1,2 +1,0 @@
-import{Br as e,In as t,Rr as n,zn as r,zr as i}from"../jse/index-index-CzI-U_h1.js";var a=t({name:`RenderContent`,props:{content:{default:void 0,type:[Object,String,Function]},renderBr:{default:!1,type:Boolean}},setup(t,{attrs:a,slots:o}){return()=>{if(!t.content)return null;if(!((i(t.content)||n(t.content))&&t.content!==null))if(t.renderBr&&e(t.content)){let e=t.content.split(`
-`),n=[];for(let[t,i]of e.entries())n.push(r(`p`,{key:t},i));return n}else return t.content;return r(t.content,{...a,props:{...t,...a}},o)}}});export{a as t};

@@ -1,1 +1,0 @@
-import{En as e}from"../jse/index-index-CzI-U_h1.js";import{C as t}from"./useMergeSemantic-CdCfukfN.js";function n(n){let[,,,,r]=t();return e(()=>r?.value?`${n.value}-css-var`:``)}var r=n;export{r as t};

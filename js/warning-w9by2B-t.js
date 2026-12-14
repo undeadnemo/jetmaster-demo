@@ -1,1 +1,0 @@
-import{nr as e}from"../jse/index-index-CzI-U_h1.js";import"./useMergeSemantic-CdCfukfN.js";function t(){}var n=Symbol(`WarningContext`);function r(t){e(n,t)}var i=()=>{let e=()=>{};return e.deprecated=t,e};export{r as n,i as t};

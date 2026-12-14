@@ -1,1 +1,0 @@
-import{An as e,in as t,qr as n,tr as r}from"../jse/index-index-CzI-U_h1.js";var i={};function a(t,n){return r(),e(`div`)}var o=t(i,[[`render`,a]]),s=n({IFrameView:()=>o});export{s as t};

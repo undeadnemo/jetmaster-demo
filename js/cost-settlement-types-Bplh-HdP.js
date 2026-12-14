@@ -1,0 +1,1 @@
+var e=[{label:`固定打包`,value:`FIXED_PACKAGE`},{label:`合同标准`,value:`CONTRACT_STANDARD`},{label:`变动据实`,value:`VARIABLE_ACTUAL`},{label:`自营账单`,value:`SELF_OPERATED_BILL`}];export{e as t};
