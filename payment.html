@@ -1719,7 +1719,35 @@ const billHashes={
   "949994b323b29e319db4ebc408cca6623c88a3cb1011976d8c23adc53be4e3a8": 82932,
   "f8b7e4db738499e6eacf2fbf14e94e86cce3afc0b49e06018c79d84d26831538": 79042,
   "4bca17bbfa06f77445347552388d43b963113297256e523dabcde9893b2caa9d": 12387,
-  "5f5ab35d78946617fdd96e4f8709f089281cf4e8739267ace60d226d583e6adb": 9816
+  "5f5ab35d78946617fdd96e4f8709f089281cf4e8739267ace60d226d583e6adb": 9816,
+  "2ac68a2d85edfb086db899380a6b3b0d8e81b95592cbfc5e7a0de335b2e6c27e": 12905,
+  "5264c428a895b1e08be2a9def2b608a28a910957c543261a5a79e63e2cb46e20": 644282,
+  "9b227104a9e4d09ccc0d271dfebf247a038971d0a040d2a8c5f27abd9a085a41": 706731,
+  "83a079f2f2bd78ebbf482d80128646b680e28b9812bbdbb62be9a12aee3d0d65": 694248,
+  "808d3e9de0a912e1df094c8f15720907b68117867689e18eb7ae31ed9f10e396": 403119,
+  "f2361bc8d0ca62076744bf95ea67e13e763fdf39660899bd074767aa825747b3": 477357,
+  "28165ba6e28136c80c8f501297fbf7f3d55fa05e7c4f98eddc0b065f415e8b23": 432282,
+  "cec05dbc04175b7cd09cc2af8c74744aa834dadb9fa9b28a322ca7a635e6b12a": 192314,
+  "4e162b567fc9b16d8dc1c98279be1a9ee371de7253739e3c6e805cf9e2aecec5": 2383428,
+  "ff6dcc6c1923013612ec2af38a2eee26d81ffdec2c79c93293e328ca825dc926": 466233,
+  "fb31ce69fbfc5a7a24d2d1af4e0ba26352b0f59ac364b75a7c251f88e1bd45cf": 288823,
+  "3730ffc25e57b0366b1657d92087ecd5415dad19467859ca22ee3e8c654e81c1": 665786,
+  "3038ddd56fd33c9b8299f3460fe832aacc11e04ccc7e5e8faf39e5bd719cd46c": 275892,
+  "77964634ee63b66e606a8d944aeb79da2df7a793ff89c36b95bd8726e3a473e6": 445486,
+  "16100c4b2594afcee395b8091480762084334551bceabab74353fa734ab3a819": 1687227,
+  "b017c4c22e5aeb3140b75740a5d4fbdf140338edfa56eae05eaf808b43deba5e": 615891,
+  "7fd9dddf7659ad554fdc9126a4fd5d565ca364d80637731e867deb2f8e78737c": 455979,
+  "9d2bd8d90449c0d91f1bdf3361faf479a1f839d617fea819f45afc7b0be57630": 392284,
+  "c486eacbe6130c127e4cd612d27641590e0ab87a44dbfb54f0b5594f893e0a0c": 970684,
+  "f7771a026b76bd0f5e31abecfc5e4a3706dda884ebe12b5d2f23f99e4b6d6061": 213091,
+  "917f68ddd41fa9fec5604454ba5934ef4d330561277490434491257b1b1c7c34": 369086,
+  "b705392009c23817e1e1936139bc69d4ca4864e206f552de3195e0901bd9ea31": 446905,
+  "8bccbc1053a77dfc5bda93c81f5865ba5f930b18af996a2750ba58732ba3d7a4": 282730,
+  "7a5f545460cf7de87c1effca2d1734c5ee1058a902036de88b66e8a168c82cb2": 168098,
+  "47c328a9b7ca121166fd0d5fc1fa5ede9798660ca36b5ab29020c44f04a3d1aa": 577758,
+  "194001d81a17aa898815514299f1f54191451718a0ff97fec39a57fd5bd7d994": 254441,
+  "5cd97503d8faee60933902e003ef9f401fdd4927beb99fc73bfa4f67310ca3d9": 14394,
+  "43c14405789c722d24000c8bb211e0934769e2d900a1f1d722413337ab71fee5": 13289
 };
 const testBills=[];
 const testSizes=new Set(Object.values(billHashes));
@@ -1738,11 +1766,11 @@ async function matchTestBill(file){
  s.hash=hash;
  s.bill=s.key;
  s.pages=[s.invoice?'发票':'账单'];
- s.targets=s.boxes.map(box=>box.map(n=>n/1000));
+ s.targets=s.boxes.map(box=>box?.map(n=>n/1000));
  s.simulated=0;
  s.total=sum(s.rows,row=>cents(row.amt));
  testBills.push(s);
- if(s.key==='test-18'||s.key==='test-20')operations=simulatedOperations();
+ if(/-(18|20)$/.test(s.key))operations=simulatedOperations();
  return s;
 }
 function testItem(s){
@@ -1752,7 +1780,7 @@ function testItem(s){
   id:uid(),key:s.key+'-'+i,target:i,raw:row.raw,amt:cents(row.amt),orig:cents(row.amt),simulated:row.simulated,
   subj:row.subj,type,owner:row.owner||owner,rule:s.rule,note:row.note||''
  }));
- const suffix=s.key==='test-05'?' · 主页':s.key==='test-06'?' · 续页':'';
+ const suffix=s.key.endsWith('-05')?' · 主页':s.key.endsWith('-06')?' · 续页':'';
  return {id:s.key,file:s.key,number,date,due,invoiceType:s.invoice?'电子发票（增值税专用发票）':undefined,no:(number||'样本 '+s.key.slice(-2))+suffix,label:s.title,
   issuer:s.issuer,recipient:s.recipient,tax:s.tax,currency:s.currency,total:s.total,lines};
 }
@@ -1901,7 +1929,7 @@ const invoicePage=f=>f.invoicePage||f.pages.indexOf('发票')+1||(f.extraRoles?.
 const invoiceCount=b=>invoiceFiles(b).filter(f=>!f.shared||f.billIds||sharedMatch(f)).length;
 // 兼容已保存的开票状态。境外商业账单按文件用途或样本类型判断，不按币种推断。
 const internationalBills=new Set(['03','04','05','06','07','08','11','12','14','15','25','28'].map(n=>'test-'+n));
-const isCommercialInvoice=f=>!f.proofSource&&(f.commercial??(internationalBills.has(f.key)||!!catalog(f.key)?.fuel));
+const isCommercialInvoice=f=>!f.proofSource&&(f.commercial??(internationalBills.has(f.key?.replace(/^orig-/,'test-'))||!!catalog(f.key)?.fuel));
 const invoiceLabels={'已开票':'已有发票',Invoice:'Invoice','待开票':'待开发票','无需开票':'无票'};
 function invoice(b,count=invoiceCount(b)){
  if(!b.file)return '无需开票';
@@ -1985,7 +2013,7 @@ function simulatedOperations(){
   if(number==='22')links.set('test-23',t.station('ZBAD'));
  }
  // 两份空管清单按行关联，不能用整张账单的第一天覆盖其他航段。
- for(const key of ['test-18','test-20']){
+ for(const key of ['test-18','test-20','orig-18','orig-20']){
   if(!catalog(key))continue;
   const names=new Set(catalog(key).rows.map(r=>r.owner).filter(Boolean));
   for(const name of names){
@@ -1994,7 +2022,7 @@ function simulatedOperations(){
    const [,md,n,from,to]=leg;
    const day=md||({3:'03-08',5:'03-05',6:'03-06',7:'03-07'})[n];
    if(!day)continue;
-   const reg=key==='test-20'?'B-2568':'VP-JMB';
+   const reg=key.endsWith('-20')?'B-2568':'VP-JMB';
    const t=trip(key+'-'+day+'-'+from+'-'+to,reg,from+' '+to,['2026-'+day]);
    links.set(key+'/'+name,t.legs[0]);
   }
@@ -2010,11 +2038,13 @@ function simulatedOperations(){
   r.name+='（'+r.itinerary+'）';
   r.label+='（'+r.itinerary+'）';
  }
+ for(const [k,v] of [...links])if(k.startsWith('test-')&&!links.has('orig-'+k.slice(5)))links.set('orig-'+k.slice(5),v);
+ links.set('orig-17',trip('orig-17','VP-JMC','ZJSY ZSSS',['2026-04-08']).legs[0]);
  return {records,links};
 }
 let operations=simulatedOperations();
 function flightLink(b,l){
- const key=b.file==='test-05'&&/Departure|Airport Construction Fee|Pushback/i.test(l.raw)?'test-05-departure':b.file;
+ const key=b.file?.endsWith('-05')&&/Departure|Airport Construction Fee|Pushback/i.test(l.raw)?'test-05-departure':b.file;
  return operations.links.get(key+'/'+l.owner)||operations.links.get(key);
 }
 function initFlightLinks(b){
@@ -6416,7 +6446,7 @@ async function readApps(){
  const r=(await storage()).transaction('apps').objectStore('apps').getAll();
  r.onsuccess=async()=>{
   for(const app of r.result)if(!apps.has(app.id)||apps.get(app.id).initial){
-   for(const f of app.files||[])if(f.key?.startsWith('test-')&&f.file)await matchTestBill(f.file);
+   for(const f of app.files||[])if(/^(test|orig)-/.test(f.key)&&f.file)await matchTestBill(f.file);
    savedVersions.set(app,app.updated);
    apps.set(app.id,app);
   }
