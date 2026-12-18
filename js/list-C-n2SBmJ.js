@@ -1,1 +1,0 @@
-import{Fn as e,or as t,sn as n}from"../jse/index-index-hSs2au5K.js";var r=n({__name:`list`,setup(n){return(n,r)=>(t(),e(`iframe`,{title:`付款申请`,src:`/jetmaster-demo/payment.html?v=20261214-original`,class:`jm-payment`}))}},[[`__scopeId`,`data-v-c0fdb3e6`]]);export{r as default};

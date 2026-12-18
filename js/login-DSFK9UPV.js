@@ -1,1 +1,0 @@
-import{Fn as e,or as t,sn as n}from"../jse/index-index-hSs2au5K.js";var r={},i={href:`#/operations/workbench`};function a(n,r){return t(),e(`a`,i,`进入 JetMaster`)}var o=n(r,[[`render`,a]]);export{o as default};

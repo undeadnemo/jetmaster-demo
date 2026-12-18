@@ -2265,7 +2265,7 @@ function render(sheetLeft=0){
  if(U.page==='desk'&&current()){syncDirectory();mountViewer();attachSplit()}
  if($('#funding'))funding();
  if($('#fee-summary'))bindSheetScroll(sheetLeft);else sheetSizes.disconnect();
- if($('#actual'))recheck();
+ if($('#actual'))recheck();if(U.page==='home')window.onList?.();
 }
 // 仅在进入核对页时备份一次，切换原件和付款事项都属于同一轮核对。
 let deskStart;
@@ -6861,6 +6861,13 @@ document.addEventListener('drop',async ev=>{
  const files=entries.length?(await Promise.all(entries.map(collect))).flat():[...ev.dataTransfer.files];
  await receive(files,{kind:'add',app});
 });
+window.jmRows=()=>[...apps.values()].map(a=>({
+ id:a.id,title:a.title||'未命名申请',applicationNo:'B'+String(parseInt(a.id.slice(0,8),16)%100000000).padStart(8,'0'),
+ status:a.status==='草稿'?'DRAFT':a.status==='已付款'?'PENDING_PAYMENT':'IN_APPROVAL',
+ executionStatus:a.status==='已付款'?'PAID':'UNPAID',supplierName:a.payee||'',paymentType:'NORMAL',applicantNameSnapshot:'林遥',
+ currencySummary:billTotal(a.items),paidCurrencySummary:a.status==='已付款'?billTotal(a.items):null,currency:'CNY',amount:'0',paidAmount:'0',
+ businessDate:new Date(a.updated).toLocaleDateString('sv-SE',{timeZone:businessZone}),createdAt:new Date(a.updated).toISOString(),submittedAt:a.status==='草稿'?null:new Date(a.updated).toISOString(),dueDate:a.dueDate
+})).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
 initialApplications();readApps();render();
 
 });

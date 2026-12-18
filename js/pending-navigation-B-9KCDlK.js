@@ -1,0 +1,1 @@
+import{er as e,rr as t}from"../jse/index-index-DpjFkmcz.js";import{o as n,s as r}from"./vue-router-wqggBI-q.js";function i(i,a,o){let s=()=>i()?(a(),!1):(o(),!0),c=e=>{i()&&(e.preventDefault(),e.returnValue=``)};n(s),r(s),t(()=>window.addEventListener(`beforeunload`,c)),e(()=>{window.removeEventListener(`beforeunload`,c),o()})}export{i as t};

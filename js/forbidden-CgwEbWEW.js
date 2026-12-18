@@ -1,0 +1,1 @@
+import{t as e}from"./fallback-BjKun78O.js";import{Nn as t,Ur as n,Vn as r,or as i}from"../jse/index-index-DpjFkmcz.js";var a=r({name:`Fallback403Demo`,__name:`forbidden`,setup(r){return(r,a)=>(i(),t(n(e),{status:`403`}))}});export{a as default};

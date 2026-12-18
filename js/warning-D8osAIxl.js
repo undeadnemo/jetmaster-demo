@@ -1,1 +1,0 @@
-import{sr as e}from"../jse/index-index-hSs2au5K.js";import"./useMergeSemantic-NN6cIAmG.js";function t(){}var n=Symbol(`WarningContext`);function r(t){e(n,t)}var i=()=>{let e=()=>{};return e.deprecated=t,e};export{r as n,i as t};

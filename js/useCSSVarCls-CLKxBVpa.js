@@ -1,0 +1,1 @@
+import{jn as e}from"../jse/index-index-DpjFkmcz.js";import{C as t}from"./useMergeSemantic-DRexil9k.js";function n(n){let[,,,,r]=t();return e(()=>r?.value?`${n.value}-css-var`:``)}var r=n;export{r as t};
