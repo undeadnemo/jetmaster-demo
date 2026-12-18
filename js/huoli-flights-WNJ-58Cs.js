@@ -1,1 +1,0 @@
-import{i as e}from"./request-DOIHt31P.js";var t=`/internal-tools/huoli-flights`,n={preview:()=>e.post(`${t}/preview`),getBatch:n=>e.get(`${t}/${encodeURIComponent(n)}`),commit:(n,r,i)=>e.post(`${t}/${encodeURIComponent(n)}/commit`,{rowNumbers:i},{headers:{"Idempotency-Key":r}})};export{n as t};
