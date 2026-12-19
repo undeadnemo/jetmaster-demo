@@ -1884,6 +1884,12 @@ async function matchTestBill(file){
  const known=testBills.find(s=>s.hash===hash||(awiFiles[hash]&&s.key==='test-awi-jm0601'));
  if(known)return known;
  const s=readBillData(buffer,hash);
+ // 机供采购按含税总额记一笔餐费，商品和税额仅在发票原件中展示。
+ if(batchFiles[hash]&&s.key==='test-jm15'){
+  const amount=sum(s.rows,row=>cents(row.amt));
+  s.rows=[{raw:'餐费',subj:'航食费',amt:amount/100}];
+  s.boxes=[null];
+ }
  s.hash=hash;
  s.bill=s.key;
  s.pages??=[s.invoice?'发票':'账单'];
