@@ -1814,6 +1814,24 @@ async function matchTestBill(file){
  if(/-(18|20)$/.test(s.key))operations=simulatedOperations();
  return s;
 }
+
+// JM-0601 全部费用归集至票面服务站，关联本机到达该站的航段。
+function linkAwiStation(trip,links){
+ const {key,fields}=awiStatement();
+ const info=Object.fromEntries(fields);
+ const stops=info.行程.split('-');
+ const journey=trip(key,info.飞机号,stops.join(' '),['2025-07-06',info.服务日期]);
+ const index=stops.lastIndexOf(info.地点)-1;
+ const leg=journey.legs[index];
+ if(!leg||leg.date!==info.服务日期)return;
+ const station=journey.station(info.地点,leg.date);
+ station.legId=leg.id;
+ station.route=stops.slice(index,index+2).join(' → ');
+ station.name+=' · '+info.地点;
+ station.label=station.period+' '+station.name+' · '+leg.reg+' · '+station.route;
+ station.search+=' '+searchKey(station.route+' '+leg.name);
+ links.set(key,station);
+}
 function testItem(s){
  const [[,number],[,date],[,due]]=s.fields;
  const [type,owner]=s.allocation;
@@ -2026,7 +2044,7 @@ function simulatedOperations(){
   return {journey,legs,station:(code,day=days[0])=>records.get(key+'/station/'+day+'/'+code)};
  }
  // 深圳样本沿用进出港日期，跨日行程在候选中同时显示起止日。
- links.set('test-awi-jm0601',trip('test-awi-jm0601','B3917','RJAA WSSL RJTT',['2025-07-06','2025-07-07']).station('RJTT','2025-07-07'));
+ linkAwiStation(trip,links);
  for(const b of dbills){
   const f=Object.fromEntries(catalog(b.doc).fields);
   const t=trip(b.doc,b.reg,[b.inLeg[1],b.inLeg[2],b.outLeg[2]].join(' '),[f.进港日期,f.出港日期]);
@@ -2106,7 +2124,7 @@ function initFlightLinks(b){
 function ownerCell(l){
  const record=operations.records.get(l.ownerId);
  if(!record)return e(l.owner||'待填写')+(l.owner&&flightType(l.type)?'<small class="amber">待匹配运控</small>':'');
- return `<span class="allocation-value" title="${e(record.label)}">${e(record.name)}<small>${e(record.period)} · ${e(record.reg)}</small></span>`;
+ return `<span class="allocation-value" title="${e(record.label)}">${e(record.name)}${record.route?'<small>'+e(record.route)+'</small>':''}<small>${e(record.period)} · ${e(record.reg)}</small></span>`;
 }
 
 function newLine(){return {id:uid(),raw:'',amt:0,subj:'',rule:'',type:'',owner:'',note:'',manual:true}}
@@ -3719,7 +3737,7 @@ function showOwner(button,record){
   if(button.value&&!button.hidden)caption.insertAdjacentHTML('beforeend','<small class="amber">待匹配运控</small>');
   return;
  }
- caption.innerHTML=`${e(record.name)}<small>${e(record.period)} · ${e(record.reg)}</small>`;
+ caption.innerHTML=`${e(record.name)}${record.route?'<small>'+e(record.route)+'</small>':''}<small>${e(record.period)} · ${e(record.reg)}</small>`;
 }
 function syncOwner(form,type,value='',id='',empty=''){
  const input=form.elements.owner,button=$('[data-kind=owner]',form),flight=flightType(type);
@@ -3782,7 +3800,7 @@ function pickFee(button){
   });
   if(!query.length&&!day&&(button.value||form?.id==='batch-form'))matches.unshift({id:'',name:form?.id==='batch-form'?'不修改':'清空选择'});
   list.innerHTML=matches.map((r,i)=>`<div id="fee-opt-${i}" data-index="${i}" role="option" aria-selected="${r.id===currentId}">
-    <span>${e(r.name)}${r.date?`<small>${e(r.period)} · ${e(r.reg)}${type==='航站'&&!r.name.includes('（')?' · '+e(r.itinerary):''}</small>`:''}</span>
+    <span>${e(r.name)}${r.date?`<small>${e(r.period)} · ${e(r.reg)}${type==='航站'&&!r.name.includes('（')?' · '+e(r.route||r.itinerary):''}</small>`:''}</span>
     ${r.id===currentId?ic('check',16):''}</div>`).join('')||'<p role="status">没有匹配的'+e(flight?type:'科目')+'</p>';
   list.scrollTop=0;index=-1;
   highlight(matches.length?Math.max(0,matches.findIndex(r=>r.id===currentId)):-1);
