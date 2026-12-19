@@ -1763,6 +1763,84 @@ const awiFiles={
  'eea4fbee521d6dc9950095815d39872610a3adae650cd62d4242d73bc917f67f':43586
 };
 Object.assign(billHashes,awiFiles);
+// 仅登记文件摘要和字节数，费用数据由本机从已匹配的 PDF 读取。
+const batchFiles={
+ "d862b75995fd2dd983c17c28db3fb4b8aedc32cd17d6b86f88c90f3ebd54f304": 432901,
+ "3308d409ac278e62e197e0f1fc64a69a8828d9c6e01819aa21e3241560f28dcf": 428796,
+ "e2eade2e75420d0c1bf35ba749817e462fe8820de17d13fdf64cd6891c0970fa": 454681,
+ "1f669a9aee42f159cf01bce232a60038e08ec3a0d4de89831c280b93e9b44853": 474380,
+ "754e946ddc8eef1ee23d8a9fe997a0f749fadfaa3412c272027af6173a4739fa": 854382,
+ "7065af8235497551763b65801602eb6e8e9c3b1620d0e764b222fc1161604ac7": 301496,
+ "0bc9d7b6ede2ee38d8bb3cc113de03b894f4a832aa169f6125512b374fa02c38": 996324,
+ "166db05cb1909c6a2ada3cf644036240ee93658f9bf3d96d304e05c12f3e45dc": 2106070,
+ "f8acfca05aaa751ab6d1c1029ef6fbb8c93318c59949e17ef26790367ec9c55e": 1026865,
+ "3194d1e152c869d8e0cbc7468100b27dc2b1b3904fced9a4ffb9e01f9c86c77d": 751380,
+ "5dd9813f67c32f96e3cc7eed6e0088f74ded6b23422f2c93d2e4f1c3dd6c2b50": 536222,
+ "8986e0adf8df51d1867003f8876aca9947bbf4bd352f02de14bf2d98fb7ac75d": 1020459,
+ "e1df153f70ad49d15ea9fdcde838d9352314f66b3fa74d680b3f1b74bd40e4e5": 1044837,
+ "f08835b9ad5af40274c61fb1351078c971847e541d9176c7b0d166b9686e8781": 1427393,
+ "9bf7bdb9937b0ad86c10e468957a12dc96cd3a895c41f747a01c9040c7cf2c3f": 1049622,
+ "6f63ba953f21d39e892883e527d77f5d2040c189ea0472dc853ca58bd665e1c5": 1075585,
+ "4d6d1f872988f449cfd54f19280778f3bace47cdf6d32a5a05d6d45b58512a91": 1218449,
+ "99c5b6f44f71dfab686fb3807d863069938e233fbbcbc1f379aed18f4bb75540": 1676184,
+ "d74a51bd2a036737fd8c80dcd0c704ebc8a4da963a62fac0f27c6dbd22a2011e": 1085841,
+ "a0a4e83a8343ae6cc782342a844d691b351b648e99f27791a7df83bc61644d29": 480557,
+ "967a858cd2598069cb940948bb6470915e266ec068300529033dccfd615b98db": 1528413,
+ "bed26cf8a7c3f304167252ff71cee2384dfc538e66379013dce0096f44ecd5bc": 513368,
+ "8b3aa51b949df9431e4344907ebafc35390bd5d99ce7698bf51f3f0f7f58541f": 2035200,
+ "a8e210593a67090d9a55263fb6c009a26e2898ebe033651544d30d82e455f888": 1195748,
+ "8082dbfa71f2d8cf5534ecef313f29a01ed42ea07b0290ada94c295cf75fcc65": 3650148,
+ "f586371e28b8a17d5c3193f83f9a824a5be89c344bfa5d01357520f4607bed3c": 1873151,
+ "bef5abeb12d086f8b3d8e391220292bc4802651138b78c3f50814262c10a1837": 3632092,
+ "b866fd082306b39ec7d0f1290bf2b7ad7269c864367690c83664b4045d38738e": 2867618,
+ "8f38b556286354d1b245b84c1159e1a1d3d3db9df62df7ffc7fbd52836b103bf": 516729,
+ "7322e61da86112a16c7fc5a75ce9568cfc2dd68b2dccf1c25629c7a0e84ecab1": 1715039,
+ "4bab65dec7c480c7c74b8787ed1162fe8295cd2977fcbda9c54a243bb7560a92": 2088247,
+ "cc3447882aeeb35ec0a96f0d4e1ab78a367f789756dfa580b7f7aa9b677766f4": 2443371,
+ "0d79d50277ecffb9f2844384a9171ac21ecaf54309f3342be60f61bde203fd86": 1800788,
+ "a21aed8c41fd8d8619d60d7a471803580d62c755c06aa801f415f4d5c9fd51d1": 2117714,
+ "21f2a47c5b92ac71a3e27e8553637ce84840977ca37fcf1639f2201f64631019": 1691423,
+ "80d918d4d4bbec033c43f5f5c1a9bf21ecdea35e516f29219ba70b1eaf731985": 281876,
+ "06c74e1096ee688222649d5a23a80d8af3ecfa4e4bf25e5ce9bd3dc626d4bf8f": 281843,
+ "c6645bdc73da9d70049c376e882aafbcf0f36027a9124f68c7238e066c0dec35": 281342,
+ "ebed204f685750803e26f78d2a3159876050590313019455d34971b8a023371a": 281453,
+ "88d59ca993e834cd3bed506bd12601eacde18e23f6b951cbe62b890894bfe009": 281587,
+ "5f012c3ce98d3e3f2536550bd8412cb9f69ee336fe3478a3c7a942577caa1ffd": 318443,
+ "620f0a887d34cff33ceae6241fc9db0d6105b1590599e5ab5a8e771baaf364c6": 549638,
+ "949e560bdbd204ce91728c0a77ee9dc0835785f3f3704208ee98f2cfc77615f8": 264759
+};
+Object.assign(billHashes,batchFiles);
+function linkBatchStations(trip,links,records,airports){
+ for(const s of testBills){
+  if(!batchFiles[s.hash])continue;
+  const info=Object.fromEntries(s.fields);
+  if(s.stationOnly){
+   const [code,date,end]=s.stationOnly;
+   const period=date===end?date:date+' 至 '+end;
+   const name=airports[code]?airports[code]+' · '+code:code;
+   const label=period+' '+name+' · '+info.飞机号;
+   const record={id:s.key+'/station/'+date+'/'+code,trip:s.key,type:'航站',date,end,period,name,reg:info.飞机号,itinerary:code,label,search:searchKey(label)};
+   records.set(record.id,record);
+   links.set(s.key,record);
+  }
+  s.legs.forEach(([route,day,code],index)=>{
+   const key=s.key+'/'+index;
+   const segment=trip(key,info.飞机号,route.replace('-',' '),[day]);
+   const leg=segment.legs[0];
+   const record=code?segment.station(code,day):leg;
+   if(code){
+    record.route=route.replace('-',' → ');
+    record.legId=leg.id;
+    if(record.name!==code)record.name+=' · '+code;
+    record.label=day+' '+record.name+' · '+leg.reg+' · '+record.route;
+    record.search+=' '+searchKey(record.route+' '+leg.name);
+   }
+   links.set(s.key+'/'+route+' '+day,record);
+   if(!index)links.set(s.key,record);
+  });
+ }
+}
+
 function awiStatement(){
  // 金额区域纵坐标以千分之一页高表示。无金额行和两项小计不参与计费。
  const details=[
@@ -1807,11 +1885,15 @@ async function matchTestBill(file){
  const s=readBillData(buffer,hash);
  s.hash=hash;
  s.bill=s.key;
- s.pages=[s.invoice?'发票':'账单'];
+ s.pages??=[s.invoice?'发票':'账单'];
  s.targets=s.boxes.map(box=>box?.map(n=>n/1000));
  s.simulated=0;
  s.total=sum(s.rows,row=>cents(row.amt));
  testBills.push(s);
+ if(batchFiles[hash]){
+  if(s.currency!=='CNY')internationalBills.add(s.key);
+  operations=simulatedOperations();
+ }
  if(/-(18|20)$/.test(s.key))operations=simulatedOperations();
  return s;
 }
@@ -2045,6 +2127,7 @@ function simulatedOperations(){
  }
  // 深圳样本沿用进出港日期，跨日行程在候选中同时显示起止日。
  linkAwiStation(trip,links);
+ linkBatchStations(trip,links,records,airports);
  for(const b of dbills){
   const f=Object.fromEntries(catalog(b.doc).fields);
   const t=trip(b.doc,b.reg,[b.inLeg[1],b.inLeg[2],b.outLeg[2]].join(' '),[f.进港日期,f.出港日期]);
