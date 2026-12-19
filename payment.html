@@ -1641,6 +1641,7 @@ dialog:has(#fee-split)>header,#fee-split>:not(.sf-list){flex:none}
 #line .grid>label:has(select[name="type"]),#line .grid>.allocation-field{grid-column:1/-1}
 #root:has(.widePage #fee-summary)>:is(.mast,.bar){display:none}
 #root main.scroll:has(.widePage #fee-summary){scrollbar-gutter:auto;overscroll-behavior:contain;background:white}
+#root.payment-viewport .page:is(.detail-page,.approval-page,.overview-page){max-width:none}
 #root .page.widePage{padding:0;max-width:none}
 #root .widePage #fee-summary{min-height:100dvh;margin:0;border:none;border-radius:0}
 </style>
@@ -5440,14 +5441,16 @@ function toggleSummaryGroups(button){
 let restorePaymentFrame;
 function syncSummaryModal(){
  const summary=$('.widePage #fee-summary');
- if(!summary){
+ const detail=U.page!=='home'&&!isNewDocument();
+ $('#root').classList.toggle('payment-viewport',detail);
+ if(!summary&&!detail){
   restorePaymentFrame?.();
   restorePaymentFrame=null;
   return;
  }
- summary.setAttribute('role','dialog');
- summary.setAttribute('aria-modal','true');
- summary.setAttribute('aria-label','核对汇总');
+ summary?.setAttribute('role','dialog');
+ summary?.setAttribute('aria-modal','true');
+ summary?.setAttribute('aria-label','核对汇总');
  // Keep the same document and draft. The top layer escapes transformed shell containers.
  const frame=window.frameElement;
  if(!frame || restorePaymentFrame)return;
