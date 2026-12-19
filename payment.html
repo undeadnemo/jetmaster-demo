@@ -1636,7 +1636,14 @@ dialog:has(#fee-split)>header,#fee-split>:not(.sf-list){flex:none}
 .payments tbody tr:hover td:nth-child(7){background:#eff6ff}
 .payments .payment-detail{color:#1677ff;font-size:14px;padding:4px 8px;white-space:nowrap}
 .payments .payment-detail:hover{background:#e6f2ff}
-</style></head>
+</style>
+<style>
+#root:has(.widePage #fee-summary)>:is(.mast,.bar){display:none}
+#root main.scroll:has(.widePage #fee-summary){scrollbar-gutter:auto;overscroll-behavior:contain;background:white}
+#root .page.widePage{padding:0;max-width:none}
+#root .widePage #fee-summary{min-height:100dvh;margin:0;border:none;border-radius:0}
+</style>
+</head>
 <body>
 <div id="root"></div><dialog id="modal" aria-labelledby="modal-title"></dialog><div id="toast" role="status"></div>
 <input hidden type="file" id="picker" multiple accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls"><input hidden type="file" id="folder" webkitdirectory multiple>
@@ -2300,6 +2307,7 @@ function render(sheetLeft=0){
  $('#root').innerHTML=header()+({desk,overview,detail:applicationDetail,review:summary,home:homePage}[U.page])();
  if(U.page==='desk'&&current()){syncDirectory();mountViewer();attachSplit()}
  if($('#funding'))funding();
+ syncSummaryModal();
  if($('#fee-summary'))bindSheetScroll(sheetLeft);else sheetSizes.disconnect();
  if($('#actual'))recheck();if(U.page==='home')window.onList?.();
 }
@@ -5322,6 +5330,48 @@ function toggleSummaryGroups(button){
  button.innerHTML=expandAllLabel(U.all);
  restoreSummaryTop(scroll,top);
 }
+
+let restorePaymentFrame;
+function syncSummaryModal(){
+ const summary=$('.widePage #fee-summary');
+ if(!summary){
+  restorePaymentFrame?.();
+  restorePaymentFrame=null;
+  return;
+ }
+ summary.setAttribute('role','dialog');
+ summary.setAttribute('aria-modal','true');
+ summary.setAttribute('aria-label','核对汇总');
+ // Keep the same document and draft. The top layer escapes transformed shell containers.
+ const frame=window.frameElement;
+ if(!frame || restorePaymentFrame)return;
+ const style=frame.ownerDocument.createElement('style');
+ style.textContent='iframe.jm-summary-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;z-index:2147483647!important;background:white}';
+ frame.ownerDocument.head.append(style);
+ frame.classList.add('jm-summary-modal');
+ if(frame.showPopover){
+  frame.popover='manual';
+  frame.showPopover();
+ }
+ const blocked=[];
+ for(let node=frame;node.parentElement;node=node.parentElement){
+  for(const sibling of node.parentElement.children){
+   if(sibling!==node && sibling instanceof parent.HTMLElement && !sibling.inert){
+    sibling.inert=true;
+    blocked.push(sibling);
+   }
+  }
+ }
+ restorePaymentFrame=()=>{
+  blocked.forEach(node=>node.inert=false);
+  frame.removeAttribute('popover');
+  frame.classList.remove('jm-summary-modal');
+  style.remove();
+ };
+}
+window.addEventListener('pagehide',()=>{restorePaymentFrame?.();restorePaymentFrame=null});
+window.addEventListener('pageshow',syncSummaryModal);
+
 function toggleSummaryWidth(){
  const page=$('.page'),scroll=$('main.scroll');
  U.wide=!U.wide;
@@ -5329,12 +5379,19 @@ function toggleSummaryWidth(){
  page.classList.toggle('widePage',U.wide);
  const button=$('[data-a=feeFull]',page);
  button.innerHTML=summaryWidthLabel();
+ if(!U.wide){
+  const section=$('#fee-summary');
+  for(const attr of ['role','aria-modal','aria-label'])section.removeAttribute(attr);
+ }
+ syncSummaryModal();
+ button.focus({preventScroll:true});
  restoreSummaryTop(scroll,U.wide?0:U.beforeWide||0);
 }
 function refreshSummary(){
  const scroll=$('main.scroll'),top=scroll.scrollTop,left=$('.summary-tabs').scrollLeft;
  const columnOffset=$('#fee-summary .tablewrap').scrollLeft;
  $('#fee-summary').outerHTML=summarySection();
+ syncSummaryModal();
  $('.summary-tabs').scrollLeft=left;
  bindSheetScroll(columnOffset);
  if(U.page!=='review')$('.bar').outerHTML=footer();
