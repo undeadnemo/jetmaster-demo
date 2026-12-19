@@ -1749,6 +1749,43 @@ const billHashes={
   "5cd97503d8faee60933902e003ef9f401fdd4927beb99fc73bfa4f67310ca3d9": 14394,
   "43c14405789c722d24000c8bb211e0934769e2d900a1f1d722413337ab71fee5": 13289
 };
+// PDF 与 PNG 对应同一张单据。只登记脱敏字段和摘要，不把原图放进站点。
+const awiFiles={
+ 'f69c57a53221a735fd94ad711c269560d1852b579807c1fb38f466ea81ab3f07':90184,
+ 'eea4fbee521d6dc9950095815d39872610a3adae650cd62d4242d73bc917f67f':43586
+};
+Object.assign(billHashes,awiFiles);
+function awiStatement(){
+ // 金额区域纵坐标以千分之一页高表示。无金额行和两项小计不参与计费。
+ const details=[
+  ['GROUND HANDLING FEE',500000,'地面服务费',298],
+  ['SLOT APPLICATION',20000,'地面代理费',325],
+  ['INTERNATIONAL TOURIST TAX',5000,'其他费用',405],
+  ['LANDING FEE',87400,'起降费',419],
+  ['PARKING FEE',15180,'停场费',445],
+  ['POTABLE WATER',20000,'地面服务费',472],
+  ['GARBAGE DISPOSAL',15000,'地面服务费',485],
+  ['PAX RAMP BUS',10000,'运输费',499],
+  ['DISBURSEMENT (10% OF 9-22)',15258,'地面代理费',592],
+  ['COMMISSION FEE (3% OF 1-23)',20636,'地面代理费',605],
+  ['AIRPORT FACILITY FEE',330000,'地面服务费',646],
+  ['DISBURSEMENT (10% OF 25-38)',33000,'地面代理费',820],
+  ['COMMISSION FEE (3% OF 25-39)',10890,'地面代理费',833],
+  ['TAX 10%',37389,'其他费用',847]
+ ];
+ return {key:'test-awi-jm0601',title:'B3917 东京羽田机场地面服务费',issuer:'AeroWorks International Co., Ltd',recipient:'JetMaster',currency:'JPY',
+  fields:[['账单编号','JM-0601'],['账单日期','2025-08-14'],['到期日','2025-09-13'],['飞机号','B3917'],['机型','GL7T'],['地点','RJTT'],['服务日期','2025-07-07'],['行程','RJAA-WSSL-RJTT']],
+  allocation:['航站','RJTT'],rule:'变动据实',
+  rows:details.map(([raw,amt,subj])=>({raw,amt,subj})),
+  boxes:details.map(([,amt,,y])=>[amt>=100000?550:560,y-6,amt>=100000?63:53,12])};
+}
+function readBillData(buffer,hash){
+ if(awiFiles[hash])return awiStatement();
+ const tail=new TextDecoder('latin1').decode(buffer.slice(-65536));
+ const encoded=tail.match(/JM_BILL_V1:([a-zA-Z0-9+/=]+):JM_END/);
+ if(!encoded)throw Error('账单数据不完整');
+ return JSON.parse(new TextDecoder().decode(bytes(encoded[1])));
+}
 const testBills=[];
 const testSizes=new Set(Object.values(billHashes));
 async function matchTestBill(file){
@@ -1757,12 +1794,9 @@ async function matchTestBill(file){
  const digest=await crypto.subtle.digest('SHA-256',buffer);
  const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
  if(billHashes[hash]!==file.size)return;
- const known=testBills.find(s=>s.hash===hash);
+ const known=testBills.find(s=>s.hash===hash||(awiFiles[hash]&&s.key==='test-awi-jm0601'));
  if(known)return known;
- const tail=new TextDecoder('latin1').decode(buffer.slice(-65536));
- const encoded=tail.match(/JM_BILL_V1:([a-zA-Z0-9+/=]+):JM_END/);
- if(!encoded)throw Error('账单数据不完整');
- const s=JSON.parse(new TextDecoder().decode(bytes(encoded[1])));
+ const s=readBillData(buffer,hash);
  s.hash=hash;
  s.bill=s.key;
  s.pages=[s.invoice?'发票':'账单'];
@@ -1929,6 +1963,7 @@ const invoicePage=f=>f.invoicePage||f.pages.indexOf('发票')+1||(f.extraRoles?.
 const invoiceCount=b=>invoiceFiles(b).filter(f=>!f.shared||f.billIds||sharedMatch(f)).length;
 // 兼容已保存的开票状态。境外商业账单按文件用途或样本类型判断，不按币种推断。
 const internationalBills=new Set(['03','04','05','06','07','08','11','12','14','15','25','28'].map(n=>'test-'+n));
+internationalBills.add('test-awi-jm0601');
 const isCommercialInvoice=f=>!f.proofSource&&(f.commercial??(internationalBills.has(f.key?.replace(/^orig-/,'test-'))||!!catalog(f.key)?.fuel));
 const invoiceLabels={'已开票':'已有发票',Invoice:'Invoice','待开票':'待开发票','无需开票':'无票'};
 function invoice(b,count=invoiceCount(b)){
@@ -1984,6 +2019,7 @@ function simulatedOperations(){
   return {journey,legs,station:(code,day=days[0])=>records.get(key+'/station/'+day+'/'+code)};
  }
  // 深圳样本沿用进出港日期，跨日行程在候选中同时显示起止日。
+ links.set('test-awi-jm0601',trip('test-awi-jm0601','B3917','RJAA WSSL RJTT',['2025-07-06','2025-07-07']).station('RJTT','2025-07-07'));
  for(const b of dbills){
   const f=Object.fromEntries(catalog(b.doc).fields);
   const t=trip(b.doc,b.reg,[b.inLeg[1],b.inLeg[2],b.outLeg[2]].join(' '),[f.进港日期,f.出港日期]);
