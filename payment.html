@@ -1875,6 +1875,29 @@ function readBillData(buffer,hash){
 }
 const testBills=[];
 const testSizes=new Set(Object.values(billHashes));
+function demoRegistration(reg){
+ return ({'VP-JMA':'B5739','VP-JMB':'B4826','VP-JMC':'B5739'})[reg]??reg?.replace(/^B-(?=\d{4}$)/,'B');
+}
+// 仅按已核验样本的单号复用原付款页的明细和规则，金额始终取自上传的脱敏原件。
+function applyOriginalLines(s){
+ const source=samples.find(x=>x.bill&&x.key===s.fields[0][1]);
+ if(!source)return;
+ const original=knownItem(source.key);
+ const rows=original.lines.map(line=>{
+  const target=line.target, input=s.rows[target];
+  const siblings=original.lines.filter(l=>l.target===target);
+  // 机场费已含贵宾室或临时费用，拆出凭证金额后保留剩余金额。
+  const amt=siblings[0]===line?cents(input.amt)-sum(siblings.slice(1),l=>l.amt):line.amt;
+  return {raw:line.raw,subj:line.subj,rule:line.rule,amt:amt/100,target,
+   owner:source.fuel?input.owner:s.legs[0][0]+' '+s.legs[0][1],note:line.note};
+ });
+ if(rows.some(r=>r.amt<0)||sum(rows,r=>cents(r.amt))!==sum(s.rows,r=>cents(r.amt)))throw Error('原件金额与拆分明细不一致');
+ if(!source.fuel){
+  s.allocation=['航段',rows[0].owner];
+  s.legs=s.legs.map(([route,day])=>[route,day,'']);
+ }
+ s.rows=rows;
+}
 async function matchTestBill(file){
  if(!testSizes.has(file.size)||!crypto.subtle)return;
  const buffer=await file.arrayBuffer();
@@ -1884,6 +1907,7 @@ async function matchTestBill(file){
  const known=testBills.find(s=>s.hash===hash||(awiFiles[hash]&&s.key==='test-awi-jm0601'));
  if(known)return known;
  const s=readBillData(buffer,hash);
+ if(batchFiles[hash])applyOriginalLines(s);
  // 机供采购按含税总额记一笔餐费，商品和税额仅在发票原件中展示。
  if(batchFiles[hash]&&s.key==='test-jm15'){
   const amount=sum(s.rows,row=>cents(row.amt));
@@ -1934,10 +1958,11 @@ function linkAwiStation(trip,links){
 }
 function testItem(s){
  const [[,number],[,date],[,due]]=s.fields;
- const [type,owner]=s.allocation;
+ const [type,value]=s.allocation;
+ const owner=type==='飞机'?demoRegistration(value):value;
  const lines=s.rows.map((row,i)=>({
-  id:uid(),key:s.key+'-'+i,target:i,raw:row.raw,amt:cents(row.amt),orig:cents(row.amt),simulated:row.simulated,
-  subj:row.subj,type,owner:row.owner||owner,rule:s.rule,note:row.note||''
+  id:uid(),key:s.key+'-'+i,target:row.target??i,raw:row.raw,amt:cents(row.amt),orig:cents(row.amt),simulated:row.simulated,
+  subj:row.subj,type,owner:row.owner||owner,rule:row.rule??s.rule,defaultRule:row.rule,note:row.note||''
  }));
  const suffix=s.key.endsWith('-05')?' · 主页':s.key.endsWith('-06')?' · 续页':'';
  return {id:s.key,file:s.key,number,date,due,invoiceType:s.invoiceType??(s.invoice?'电子发票（增值税专用发票）':undefined),no:(number||'样本 '+s.key.slice(-2))+suffix,label:s.title,
@@ -2126,6 +2151,7 @@ function simulatedOperations(){
  const route=codes=>codes.map(k=>airports[k]||k).join(' → ');
  // 同一天同一行程内的同一航站共用一个对象，不同业务日的经停分别入列。
  function trip(key,reg,stops,days){
+  reg=demoRegistration(reg);
   const codes=stops.split(' '),itinerary=route(codes);
   function add(type,id,date,name,end=date,airportCodes=stops){
    const period=date===end?date:date+' 至 '+end;
