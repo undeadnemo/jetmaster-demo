@@ -1890,12 +1890,22 @@ async function matchTestBill(file){
   s.rows=[{raw:'餐费',subj:'航食费',amt:amount/100}];
   s.boxes=[null];
  }
+ // 差旅电子普通发票只读票面，费用由经办人核对录入。
+ if(batchFiles[hash]&&/^test-jm(30|33|34|35|38|40|41|42)$/.test(s.key)){
+  s.invoice=true;
+  s.invoiceType='电子发票（普通发票）';
+  s.pages=s.pages.map(page=>page==='账单'?'发票':page);
+  s.tax=sum(s.rows.filter(row=>row.raw==='增值税'),row=>cents(row.amt));
+  s.faceAmount=sum(s.rows,row=>cents(row.amt));
+  s.rows=[];
+  s.boxes=[];
+ }
  s.hash=hash;
  s.bill=s.key;
  s.pages??=[s.invoice?'发票':'账单'];
  s.targets=s.boxes.map(box=>box?.map(n=>n/1000));
  s.simulated=0;
- s.total=sum(s.rows,row=>cents(row.amt));
+ s.total=s.faceAmount??sum(s.rows,row=>cents(row.amt));
  testBills.push(s);
  if(batchFiles[hash]){
   if(s.currency!=='CNY')internationalBills.add(s.key);
@@ -1930,7 +1940,7 @@ function testItem(s){
   subj:row.subj,type,owner:row.owner||owner,rule:s.rule,note:row.note||''
  }));
  const suffix=s.key.endsWith('-05')?' · 主页':s.key.endsWith('-06')?' · 续页':'';
- return {id:s.key,file:s.key,number,date,due,invoiceType:s.invoice?'电子发票（增值税专用发票）':undefined,no:(number||'样本 '+s.key.slice(-2))+suffix,label:s.title,
+ return {id:s.key,file:s.key,number,date,due,invoiceType:s.invoiceType??(s.invoice?'电子发票（增值税专用发票）':undefined),no:(number||'样本 '+s.key.slice(-2))+suffix,label:s.title,
   issuer:s.issuer,recipient:s.recipient,tax:s.tax,currency:s.currency,total:s.total,lines};
 }
 const testPayee='多供应商汇总';
@@ -5931,109 +5941,45 @@ async function receive(input,mode){
   if(failures.length)return filesDialog('failed');
   toast('已关联当前事项，未重复计费'+(skipped.length?'，跳过 '+skipped.length+' 份重复文件':''));return;
  }
- const containsBills=A.items.some(b=>b.file&&!invoiceOnly(b))||files.some(f=>catalog(f.key)?.bill&&!catalog(f.key).fuel);
- const pending=tests?[]:A.items.filter(b=>!b.file);
- const hasBillFile=files.some(f=>!f.key&&/账单/.test(f.name));
+ const containsBills=A.items.some(b=>b.file&&!invoiceOnly(b))||files.some(f=>f.pages.includes('账单')||!f.key&&/账单/.test(f.name));
+ const roles=files.map(f=>{
+  if(f.key){
+   if(f.shared&&containsBills)return '共用发票';
+   return f.pages.includes('账单')?'账单':f.pages.includes('发票')?'独立发票':'公共附件';
+  }
+  if(/登机|出差申请|往返订单|沟通|凭证|voucher|receipt/i.test(f.name)&&!/账单|发票/.test(f.name))return '凭证';
+  const role=suggestRole(f);
+  if(role==='独立发票'&&(/汇总发票/.test(f.name)||containsBills&&!/单独|独立/.test(f.name)))return '配套发票';
+  return role;
+ });
  const paired=role=>role==='配套发票'||role==='凭证';
- function classifyFile(f,i){
-  const known=f.key&&f.key!=='dzfp',s=catalog(f.key);
-  const match=s?.hash?`${s.rows.length} 笔明细${s.simulated?' · '+s.simulated+' 笔演示补填':''}`:`${f.pages.length} 页`;
-  const recognizedInvoice=canLinkInvoice(f);
-  const available=recognizedInvoice?['独立发票','共用发票','配套发票']:['账单','独立发票','配套发票','共用发票','境外 Invoice','凭证','公共附件'];
-  let role=recognizedInvoice?(f.shared&&containsBills?'共用发票':'独立发票'):suggestRole(f);
-  if(!f.key&&/凭证|voucher|receipt/i.test(f.name)&&!/账单|发票/.test(f.name))role='凭证';
-  if(!f.key&&role==='独立发票'&&!/单独|独立/.test(f.name)&&(hasBillFile||containsBills))role='配套发票';
-  return `<div class="classify row">
-   <div class="grow"><b>${e(f.name)}</b><div class="upload-state"><small>${match}</small><span class="source-state" data-index="${i}"></span></div></div>
-   ${s?.hash?`<b class="match-amount">${moneyFor(s,s.total)}</b>`:''}
-   ${known&&!recognizedInvoice?[...new Set(f.pages)].map(t=>tag(t,tint(t))).join(' '):`<label>文件用途<select name="role${i}">${options(available,role)}</select></label>
-   <label>独立账单数<input name="count${i}" type="number" min="1" max="500" step="1" required value="1"></label>`}
-   <label class="destination" hidden><span>关联事项</span><select name="target${i}" disabled></select></label>
-  </div><fieldset class="upload-link" disabled hidden><legend>关联账单</legend><div class="bill-picker"></div><small>已关联的账单会移至本发票。可在「附件/票据关联」中调整。</small></fieldset>`
- }
  const matched=files.map(f=>catalog(f.key)).filter(s=>s?.hash);
- const filled=sum(matched,s=>s.simulated);
- const hint=matched.length?'已识别 '+matched.length+' 份账单，共 '+sum(matched,s=>s.rows.length)+' 笔明细。':'';
+ const bills=matched.filter(s=>s.pages.includes('账单'));
+ const hint=bills.length?'已识别 '+bills.length+' 份账单，共 '+sum(bills,s=>s.rows.length)+' 笔明细。':'';
  dialog('确认原始材料',`<form id="classify"><div class="pad">
- <p>可添加 ${files.length} 份文件${skipped.length?'，已跳过 '+skipped.length+' 份'+(tests?'重复或非测试样本':'重复文件'):''}。${hint}</p>
+ <p>可添加 ${files.length} 份文件${skipped.length?'，已跳过 '+skipped.length+' 份':''}。${hint}</p>
  ${uploadProblems(failures)}
- ${failures.length?'<p class="muted">失败文件不计入申请，可在「全部附件」中重新上传。</p>':''}
- ${matched.length===files.length&&!matched.some(s=>s.invoice)?'':'<p class="muted">一张发票对应多张账单时，选择「共用发票」并勾选账单。配套发票和凭证不单独计费。混合 PDF 可逐页标注，每张发票只标首页。</p>'}
- ${files.map(classifyFile).join('')}
+ ${files.map((f,i)=>{
+  const s=catalog(f.key),role=roles[i];
+  const match=s?.hash&&role==='账单'?s.rows.length+' 笔明细':f.pages.length+' 页';
+  return `<div class="classify row">
+   <div class="grow"><b>${e(f.name)}</b><div class="upload-state"><small>${match}</small>${uploadState(role,!!f.key)}</div></div>
+   ${s?.hash?`<b class="match-amount">${moneyFor(s,s.total)}</b>`:''}
+   ${tag(role.includes('发票')?'发票':role)}
+  </div>`;
+ }).join('')}
  </div>${actions('开始核对')}</form>`,true);
- const form=$('#classify');
- const roleOf=i=>form.elements['role'+i]?.value||(files[i].pages.includes('账单')?'账单':files[i].pages.includes('发票')?'独立发票':'公共附件');
- const states=$$('.source-state',form);
- const countOf=i=>roleOf(i)==='账单'?Math.min(500,Number(form.elements['count'+i]?.value||1)):1;
- const linkBlocks=$$('.upload-link',form),pickers=new Map();
- function syncTargets(){
-  // 以文件及其账单序号关联，附件排在账单前也能找到目标。
-  const choices=(tests?[]:A.items).filter(b=>b.file).map(b=>[b.id,src(b).name+(b.label?' · '+b.label:'')]);
-  const bills=tests?[]:A.items.filter(billCandidate).map(billOption);
-  files.forEach((f,i)=>{
-   const role=roleOf(i),input=form.elements['count'+i];
-   states[i].innerHTML=uploadState(role,!!f.key);
-   if(input){input.disabled=role!=='账单';input.parentNode.hidden=input.disabled}
-   if(!['账单','独立发票','境外 Invoice'].includes(role))return;
-   const n=countOf(i);
-   const sample=catalog(f.key);
-   for(let j=1;j<=n;j++){
-    const id=i+'-'+j,name=f.name+(n>1?' · 账单 '+j:'');
-    choices.push([id,name]);
-    if(role==='账单'&&!isCommercialInvoice(f)){
-     const amount=sample?.hash?sample.total:sample?.bill?sum(sample.rows,r=>cents(r.amt)):null;
-     bills.push({id,name,unit:currencyOf(sample||f),amount,number:dbills.find(row=>row.doc===f.key)?.no});
-    }
-   }
-  });
-  files.forEach((f,i)=>{
-   const role=roleOf(i),attach=paired(role),target=form.elements['target'+i],label=target.parentNode;
-   const bind=pending.length&&(['独立发票','境外 Invoice'].includes(role)||role==='账单'&&countOf(i)===1);
-   const block=linkBlocks[i];
-   block.hidden=block.disabled=role!=='共用发票';
-   if(!block.hidden){
-    if(!pickers.has(i)){
-     const terms=invoiceTerms(f);
-     const auto=f.key==='dzfp'&&bills.every(b=>b.unit===terms.unit&&b.amount>0)&&sum(bills,b=>b.amount)===terms.amt;
-     const embedded=new Set(files.flatMap(x=>x.pages.includes('发票')?sampleInvoiceBills[x.key]||[]:[]));
-     const defaults=auto?bills.filter(b=>!embedded.has(b.number)&&!A.files.some(x=>x.billIds?.includes(b.id))).map(b=>b.id):[];
-     pickers.set(i,mountBillPicker($('.bill-picker',block),terms,defaults));
-    }
-    pickers.get(i).setRows(bills);
-   }
-   label.hidden=target.disabled=!attach&&!bind;
-   if(target.disabled)return;
-   const prev=target.value;
-   target.required=attach&&role!=='凭证';
-   $('span',label).textContent=attach?'关联付款事项':'付款事项';
-   const list=attach?choices:pending.map(b=>[b.id,b.label+' · '+moneyFor(b,linesTotal(b))]);
-   target.innerHTML=`<option value="">${role==='凭证'?'公共凭证（不单独计费）':attach?(list.length?'请选择关联事项':'请先添加账单或独立发票'):'新建付款事项'}</option>`+
-    list.map(([key,name])=>`<option value="${e(key)}">${e(name)}</option>`).join('');
-   if(list.some(([key])=>key===prev))target.value=prev;
-   else if(list.length===1&&(attach||files.length===1))target.value=list[0][0];
-  });
- }
- form.onchange=ev=>{if(/^(role|count)/.test(ev.target.name))syncTargets()};
- syncTargets();
- form.onsubmit=ev=>{
+ $('#classify').onsubmit=ev=>{
   ev.preventDefault();
   if(app!==A||(!tests&&!canEdit()))return;
   if(tests){
    useApp(blank());
    if(failures.length)setUploadFailures(failures);
   }
-  const fd=new FormData(form),targets=new Map(A.items.map(b=>[b.id,b])),bound=new Set();
-  for(const [i,f] of files.entries()){
-   const target=fd.get('target'+i);
-   if(!target||paired(roleOf(i)))continue;
-   if(bound.has(target))return toast('每个手动事项只能选择一份主原件');
-   if(f.key&&currencyOf(catalog(f.key))!==currencyOf(targets.get(target)))return toast('原件与手动明细币种不同，请重新选择关联事项');
-   bound.add(target);
-  }
   // 上传只补全空白信息，保留当前草稿及已选的收款账户。
-  const samplesInUpload=files.filter((f,i)=>!paired(roleOf(i))&&roleOf(i)!=='共用发票').map(f=>catalog(f.key)).filter(s=>s?.bill||s?.key==='dzfp');
+  const samplesInUpload=files.filter((f,i)=>!paired(roles[i])&&roles[i]!=='共用发票').map(f=>catalog(f.key)).filter(s=>s?.bill||s?.key==='dzfp');
   const template=samplesInUpload.find(s=>s.bill)||samplesInUpload[0];
-  if(matched.length&&matched.length===files.length){
+  if(matched.length&&matched.length===files.filter((f,i)=>!paired(roles[i])).length){
    prefillTests(matched);
   }else if(!A.items.length&&!matched.length&&template&&samplesInUpload.every(s=>!!s.fuel===!!template.fuel)){
    if(!A.title)A.title=template.fuel?'航油费':template.key==='dzfp'?'航空地面服务费':'深圳机场地面服务费';
@@ -6045,33 +5991,17 @@ async function receive(input,mode){
   A.files.push(...files);
   let first;
   files.forEach((f,i)=>{
-   const role=roleOf(i);
+   const role=roles[i];
    if(f.owner&&!A.files.some(x=>catalog(x.key)?.bill===f.owner))delete f.owner;
-   if(paired(role)||role==='公共附件'||role==='共用发票')return;
-   f.shared=false;
-   if(!f.key)setPrimaryRole(f,role);
-   const n=countOf(i),draft=targets.get(fd.get('target'+i));
-   for(let k=1;k<=n;k++){
-    const b=draft||(catalog(f.key)?.bill?knownItem(f.key):manualItem(f,n>1?'账单 '+k:role));
-    if(draft)bindOriginal(b,f);else A.items.push(b);
-    targets.set(i+'-'+k,b);first??=b;
-   }
-  });
-  files.forEach((f,i)=>{
-   const role=roleOf(i);
-   if(role==='共用发票'){
-    const data=pickers.get(i).read(),items=data.ids.map(key=>targets.get(key)).filter(Boolean);
-    moveBillLinks(f,data,items);
-    first??=items[0];
-    log(null,f.name+' · 共用发票关联 '+items.length+' 张账单');
+   if(paired(role)){
+    f.pages.fill(role==='凭证'?'凭证':'发票');
     return;
    }
-   if(!paired(role))return;
-   const b=targets.get(fd.get('target'+i));
-   f.shared=false;f.owner=b?.id;
-   f.pages.fill(role==='凭证'?'凭证':'发票');
-   if(!b)return;
-   if(role==='配套发票'){f.currency=f.key?'CNY':currencyOf(b);b.inv='已开票'}
+   if(role==='公共附件'||role==='共用发票')return;
+   f.shared=false;
+   if(!f.key)setPrimaryRole(f,role);
+   const b=catalog(f.key)?.bill?knownItem(f.key):manualItem(f,role);
+   A.items.push(b);
    first??=b;
   });
   initSampleTickets(A,files);
@@ -6091,21 +6021,20 @@ function confirmSource(b,f,complete){
  if(unit!==currencyOf(b))return toast('原件币种与手动明细不同，请选择 '+currencyOf(b)+' 原件');
  ask('补充原件',`<p class="grow">${e(f.name)}</p>
  <p>${e(b.label)} · ${b.lines.length} 笔明细，合计 ${moneyFor(b,linesTotal(b))}</p>
- ${known?tag(role):select('文件用途','role',['账单','独立发票','境外 Invoice'],role,'')}
+ ${tag(role)}
  <div class="source-state">${uploadState(role,known)}</div>
  <p class="muted">保留已录入的明细，原件不再生成新事项。</p>`,'确认关联',fd=>{
-  if(!known)setPrimaryRole(f,fd.get('role')||role);
+  if(!known)setPrimaryRole(f,role);
   f.shared=false;A.files.push(f);bindOriginal(b,f);complete();focusItem(b.id);
  });
- const roleInput=$('#modal [name=role]');
- if(roleInput)roleInput.onchange=()=>$('.source-state',$('#modal')).innerHTML=uploadState(roleInput.value,false);
+
 }
 function bindOriginal(b,f){
  b.file=f.id;
  const sample=catalog(f.key);
  if(sample){
   const fields=Object.fromEntries(sample.fields||[]);
-  b.total=f.key==='dzfp'?tickets.dzfp.amt:sum(sample.rows,r=>cents(r.amt));
+  b.total=f.key==='dzfp'?tickets.dzfp.amt:sample.faceAmount??sum(sample.rows,r=>cents(r.amt));
   b.issuer=sample.issuer;b.recipient=sample.recipient;
   b.number=fields.账单编号||fields.发票号;b.date=fields.账单日期||fields.开票日期;b.due=fields.到期日;
  }
