@@ -2322,7 +2322,7 @@ function render(sheetLeft=0){
  if(!current()&&A.items.length){U.bill=A.items[0].id;U.file=current().file;U.p=1}
  if(!canEdit()&&U.page==='detail')U.page='review';
  if(U.page==='desk'&&!current()&&!canEdit())U.page='review';
- $('#root').innerHTML=header()+({desk,overview,detail:applicationDetail,review:summary,home:homePage}[U.page])();
+ $('#root').innerHTML=header()+({desk,overview,view:applicationDetail,detail:applicationDetail,review:summary,home:homePage}[U.page])();
  if(U.page==='desk'&&current()){syncDirectory();mountViewer();attachSplit()}
  if($('#funding'))funding();
  syncSummaryModal();
@@ -2375,6 +2375,11 @@ function approvalActions(){
  return btn('return','退回修改','outline')+btn('approve','同意并流转','primary large');
 }
 function footer(){
+ if(U.page==='view'){
+  const fuel=A.status==='航油审阅';
+  return `<footer class="bar row"><i></i>${applicationTotal()}
+   ${btn('go',fuel?'查看航油原件':'查看审批','soft',fuel?'desk':'review')}</footer>`;
+ }
  if(U.page==='review'&&finance()){
   const files=(A.proof||[]).map(f=>f.name).join('、');
   return `<footer class="bar row finance-footer">
@@ -3494,12 +3499,12 @@ function invoiceLinks(id){
 
 function fuelRecord(){
  const data=samples.filter(s=>s.fuel);
- return {...blank(),payee:data[0].issuer,status:'航油审阅',company:data[0].recipient,files:data.map(sampleFile),items:data.map(s=>({
-  id:s.key,file:s.key,no:s.key,reg:s.key,fuel:true,lines:[],total:sum(s.rows,x=>cents(x.amt))
+ return {...blank(),...supplierFields(data[0].issuer),status:'航油审阅',company:data[0].recipient,files:data.map(sampleFile),items:data.map(s=>({
+  ...knownItem(s.key),id:s.key,no:s.key,reg:s.key,fuel:true
  }))};
 }
 function fuelFooter(){
- return `<footer class="bar row">${btn('home',ic('arrow-left')+'返回列表','outline')}<i></i><div class="bar-total">发票合计（USD）<strong>${billTotal()}</strong></div></footer>`
+ return `<footer class="bar row">${btn('go',ic('arrow-left')+'返回申请详情','outline','view')}<i></i><div class="bar-total">发票合计（USD）<strong>${billTotal()}</strong></div></footer>`
 }
 function fuelRates(l){
  const [price,unit]=l.invoiceRate.split(' '),[standard,u]=l.contractRate.split(' ');
@@ -6108,7 +6113,7 @@ function approvalRows(preview){
   const status={'提交申请':'已提交','审批同意':'同意','退回修改':'已退回','付款':'已付款'}[x.action]||x.action;
   return {...steps[index],...x,name:x.who,status};
  });
- const pos=canEdit()?0:finance()?1:A.status==='负责人审批'?2:A.status==='待付款'?3:4;
+ const pos=canEdit()?0:finance()||A.status==='航油审阅'?1:A.status==='负责人审批'?2:A.status==='待付款'?3:4;
  const current=[A.status==='已退回'?'待修改':'待提交','审批中','审批中','待付款'][pos];
  return done.concat(steps.slice(pos).map((step,i)=>({...step,status:i?'未开始':current})));
 }
@@ -6163,8 +6168,7 @@ function documentSidebar(){
 }
 
 function applicationFields(){
- // 审核时标题已在单据页头显示，申请内容仅供查阅。
- if(finance()){
+ if(!canEdit()){
   const info=(label,value,cl='')=>`<dl class="${cl}"><dt>${label}</dt><dd>${e(value||'—')}</dd></dl>`;
   return `<div class="grid fields">
    ${info('付款公司',A.company,'field-company')}
@@ -6187,7 +6191,7 @@ function applicationFields(){
 function applicationDetail(){
  const hasBills=A.items.length>0;
  return `<main class="scroll detail-scroll"><div class="page detail-page ${U.wide?'widePage':''}">
- <div class="detail-columns${finance()&&U.stacked?' stacked':''}">
+ <div class="detail-columns${!canEdit()&&U.stacked?' stacked':''}">
   <div class="detail-main">
    <section class="block">
     ${documentHeading()}
@@ -6626,7 +6630,7 @@ function useApp(a){
  // 空白申请在首次填写、上传或保存时才进入列表。
  U.resume=null;U.comment='';U.file=null;U.bill=null;U.p=1;U.zoom=0;U.rotate=0;U.group='付款事项';U.all=true;U.target=null;
  U.filter='';U.wide=false;U.business=false;
- if(!canEdit())return go('review');
+ if(!canEdit())return go(finance()?'review':'view');
  const b=issues()[0]||A.items[0];
  if(b){U.bill=b.id;U.file=b.file}
  go('detail');
@@ -6675,7 +6679,7 @@ function act(a,id,x){
  case 'pickFee':return pickFee(x);
  case 'home':return go('home');
  case 'go':return go(id);
- case 'open':if(apps.get(id)?.status==='航油审阅'){A=apps.get(id);return focusItem(A.items[0].id)}return useApp(apps.get(id));
+ case 'open':return useApp(apps.get(id));
  case 'new':return useApp(blank());
  case 'layout':
   U.stacked=x.closest('.detail-columns,.columns').classList.toggle('stacked');
