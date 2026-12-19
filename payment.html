@@ -528,7 +528,7 @@ button.gm-type:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--pine);
 .gm-query{width:clamp(165px,18vw,235px);max-width:100%}
 .gm-grid{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 110px minmax(180px,34%);gap:16px;padding:10px 20px}
 .gm-heading{position:sticky;top:0;background:#f6f8fa;color:var(--dim);font-size:12.5px;z-index:1;font-weight:600;border-block:1px solid var(--edge)}
-.gm-price,.gm-heading>span:nth-child(2){text-align:right}
+.gm-price,.gm-heading>span:nth-child(3){text-align:right}
 .gm-material{min-height:66px;border-bottom:1px solid #e7edf1;font-size:13px}
 .gm-material:hover{background:#f8fbfe}
 .gm-material[draggable=true]{cursor:grab}
@@ -1611,6 +1611,22 @@ dialog:has(#fee-split)>header,#fee-split>:not(.sf-list){flex:none}
 #fee-choices small{display:block;font-size:12px;margin-top:2px;font-weight:400}
 #fee-choices p{padding:12px 8px;color:var(--dim);font-size:13px;text-align:center}
 @media(max-width:480px){.fee-search input{font-size:16px}.ops-filter{padding:6px;gap:4px}.ops-filter input{width:124px}}
+.gm-scope{flex-direction:column;gap:6px}
+.gm-scope .gm-inbox{padding:7px 12px;min-height:36px}
+.gm-scope .gm-none{background:#f3f7fc;border-color:#a8bed9;color:#405e82}
+.gm-scope .gm-none:is(:hover,[aria-pressed=true]){background:#e4efff;color:#1555ac;border-color:#398df6}
+.gm-card{padding:9px 12px;gap:3px;margin-bottom:7px}
+.gm-card .gm-card-title{gap:6px;width:100%;display:flex;align-items:center}
+.gm-card .gm-card-title b{flex:1;-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+.gm-card-title .gm-type{flex:none}
+.gm-face{padding-top:5px;margin-top:1px}
+.gm-face strong{font-size:14px}
+.gm-material{min-height:55px}
+.gm-meta{margin:0;min-width:0}
+.gm-source .gm-open{gap:0;width:100%;display:flex;justify-content:flex-start;min-height:30px;padding:0;color:var(--ink);font-size:13px;text-align:left}
+.gm-source .gm-open:hover{color:#1268d8;text-decoration:underline}
+@media(min-width:631px){.gm-price,.gm-heading>span:nth-child(3){margin-right:10px}.gm-grid{grid-template-columns:minmax(0,1fr) 136px 111px minmax(165px,34%);gap:10px;padding:8px 16px}}
+@media(min-width:631px) and (max-width:1100px){.gm-grid{grid-template-columns:minmax(0,1fr) 97px 104px minmax(145px,34%);gap:6px;padding-inline:9px}}
 </style><style>body:has(.payments){background:transparent}
 .payments{padding:16px;color:#334155;font-size:14px}
 .payments section{background:white;border-radius:16px;overflow:hidden;border:1px solid #e3e9f0}
@@ -3084,11 +3100,13 @@ function stageCharges(row,draft,types,rows){
  }
  return [row.manual];
 }
+const NO_TICKET='__no_ticket__';
 function paymentGroups(){
  const cards=paymentCards(),byId=new Map(cards.map(c=>[c.id,c]));
  // 按原件 ID 生成行。账单仍独立核算，兼容历史草稿里单独改过归属的凭证页。
  const bills=A.items.filter(b=>b.file&&hasRole(src(b),'账单')).map(b=>{
   const original=cards.filter(c=>c.members.has(b.id)).map(c=>c.id);
+  if(!original.length&&b.inv==='无需开票')original.push(NO_TICKET);
   return {b,original,selection:original};
  });
  const rows=[];
@@ -3100,7 +3118,7 @@ function paymentGroups(){
   const proofs=[];
   for(const page of proofPages(f)){
    const ref=f.proofInvoices?.[page];
-   const original=ref!=null?(byId.has(ref)?[ref]:[]):parents.length?null:source?[source.id]:[];
+   const original=ref!=null?(ref===NO_TICKET||byId.has(ref)?[ref]:[]):parents.length?null:source?[source.id]:[];
    proofs.push({page,original,selection:original});
   }
   const row={index:rows.length,f,page:convertiblePage(f),items,parents,proofs,parts:[...items,...proofs]};
@@ -3126,7 +3144,7 @@ function paymentGroups(){
  const history=[];
  function assign(row,value){
   const follow=value==='follow'&&!row.items.length&&row.parents.length>0;
-  if(value&&!follow&&(!byId.has(value)||!allowed(row,byId.get(value))))return false;
+  if(value!==NO_TICKET&&value&&!follow&&(!byId.has(value)||!allowed(row,byId.get(value))))return false;
   const before=row.parts.map(p=>p.selection);
   const next=value?[value]:[];
   // 同一文件内凭证回到随账单模式，独立凭证则写入所选票据。一次撤销恢复整份文件。
@@ -3171,13 +3189,13 @@ function paymentGroups(){
    }else cards.push(card);
    byId.set(id,card);
   }
-  const oldIds=association(row).ids.filter(key=>byId.has(key));
+  const oldIds=association(row).ids.filter(key=>key===NO_TICKET||byId.has(key));
   const own=byId.get(id);
   row.items=hasRole(draft,'账单')?row.charges.map(({item:b})=>{
    const existing=row.items.find(p=>p.b===b);
    const original=bills.find(p=>p.b===b)?.original||[];
    // 凭证允许跨币种，恢复账单时只继承币种匹配的关联。
-   const selected=existing?.selection??oldIds.filter(key=>currencyOf(b)===byId.get(key).terms.unit);
+   const selected=existing?.selection??oldIds.filter(key=>key===NO_TICKET||currencyOf(b)===byId.get(key).terms.unit);
    const self=own&&currencyOf(b)===own.terms.unit&&(!previous||!existing);
    return {b,original,selection:selected.length?selected:self?[id]:[]};
   }):[];
@@ -3231,7 +3249,12 @@ function paymentGroups(){
     setBillLinks(file,card.terms,items);
    }
   }
-  for(const {f,proofs,draft} of changes){
+  for(const {f,items,proofs,draft} of changes){
+   for(const {b,selection,original} of items){
+    if(equal(selection,original))continue;
+    if(selection.includes(NO_TICKET))b.inv='无需开票';
+    else if(b.inv==='无需开票'){delete b.inv;delete b.reason}
+   }
    for(const p of proofs){
     if(!draft&&equal(p.original,p.selection))continue;
     const map=f.proofInvoices??={};
@@ -3240,7 +3263,7 @@ function paymentGroups(){
    }
   }
   log(null,'调整票据关联 · '+changes.map(row=>{
-   const names=association(row).ids.map(id=>byId.get(id).ref).join('、');
+   const names=association(row).ids.map(id=>id===NO_TICKET?'无票':byId.get(id).ref).join('、');
    const target=row.parts.length?' → '+(names||'未关联票据'):'';
    return row.f.name+(row.changeLabel?' '+row.changeLabel:'')+target;
   }).join('；'));
@@ -3265,7 +3288,7 @@ function ticketPanel({cards,rows}){
      <input type="search" class="gm-query" placeholder="搜索文件名" aria-label="搜索账单或凭证文件名">
     </div>
     <div class="gm-list">
-     <div class="gm-grid gm-heading"><span>原始文件</span><span>账单金额</span><span>关联票据</span></div>
+     <div class="gm-grid gm-heading"><span>原始文件</span><span>内容类型</span><span>账单金额</span><span>关联票据</span></div>
      <div class="gm-rows"></div>
     </div>
    </section>
@@ -3346,7 +3369,7 @@ function mountTicketPanel(groups,onUpdate){
  // 卡片和关联选项共用文件名，同名文件才加序号。关联和拖拽仍按原件 ID 处理。
  const labels=new Map();
  function updateLabels(){
-  labels.clear();
+  labels.clear();labels.set(NO_TICKET,'无票');
   const counts=new Map();
   for(const {f} of cards)counts.set(f.name,(counts.get(f.name)||0)+1);
   cards.forEach(({id,f},i)=>labels.set(id,counts.get(f.name)>1?(i+1)+' · '+f.name:f.name));
@@ -3365,10 +3388,9 @@ function mountTicketPanel(groups,onUpdate){
   }
   return `<div class="gm-card">
     <button type="button" class="gm-select" data-slot="${index}" aria-pressed="${scope===id}" title="${name}" aria-label="筛选 ${name}"></button>
-    <span class="gm-card-title preview-name"><b>${name}</b>${previewButton(f,invoicePage(f)||1)}</span>
-    ${contentControl(groups.byFile.get(doc(id)),true)}
-    <span class="gm-face"><strong>${hasAmount?m(terms.amt,terms.unit):'票面金额待填'}</strong>${note}</span>
-    <span class="gm-card-meta"><span>关联文件 ${fileCount} 份</span>${ready?`<span>合计 ${m(subtotal,terms.unit)}</span>`:''}</span>
+    <span class="gm-card-title preview-name"><b>${name}</b>${contentControl(groups.byFile.get(doc(id)),true)}${previewButton(f,invoicePage(f)||1)}</span>
+    <span class="gm-face"><strong>${hasAmount?'票面 '+m(terms.amt,terms.unit):'票面金额待填'}</strong>${note}</span>
+    <span class="gm-card-meta"><span>关联文件 ${fileCount} 份</span>${ready?`<span>账单合计 ${m(subtotal,terms.unit)}</span>`:''}</span>
    </div>`;
  }
  function renderCards(){
@@ -3380,6 +3402,9 @@ function mountTicketPanel(groups,onUpdate){
   box('[data-slot="all"]').setAttribute('aria-pressed',scope===null);
   box('.gm-scope').innerHTML=`<button class="gm-inbox" data-slot="-1" aria-pressed="${scope===''}" data-empty="${!count}">
    ${ic('inbox',18)}未关联票据<b>${count} 份</b>${ic('chevron-right',15)}
+  </button>
+  <button class="gm-inbox gm-none" data-slot="none" aria-pressed="${scope===NO_TICKET}">
+   ${ic('file-text',18)}无票<b>${rows.filter(r=>links.get(r).ids.includes(NO_TICKET)).length} 份</b>${ic('chevron-right',15)}
   </button>`;
   left.innerHTML=cards.map((c,i)=>searchKey(c.f.name).includes(word)?cardHtml(c,i):'').join('')||
    empty(cards.length?'未找到票据':'暂无发票或 Invoice');
@@ -3392,9 +3417,9 @@ function mountTicketPanel(groups,onUpdate){
   if(!editable)return `<span class="gm-read ${pending?'amber':''}">${e(names)}</span>`;
   const opt=(key,text,disabled=false)=>`<option value="${e(key)}" ${key===value?'selected':''} ${disabled?'disabled':''}>${e(text)}</option>`;
   const follow=!row.items.length&&row.parents.length?opt('follow','随账单 · '+(row.parents[0].selection.map(id=>labels.get(id)).join('、')||'未关联票据')):'';
-  const select=`<select class="gm-assign" aria-label="${e(row.f.name+' 关联票据')}" title="${e(names)}" ${!cards.length?'disabled':''}>
+  const select=`<select class="gm-assign" aria-label="${e(row.f.name+' 关联票据')}" title="${e(names)}">
    ${mixed?opt('many',pending?'部分未关联':'已关联 '+ids.length+' 份票据',true):''}
-   ${follow}${opt('','未关联票据')}
+   ${follow}${opt('','未关联票据')}${opt(NO_TICKET,'无票')}
    ${cards.map(c=>{
     const wrong=!allowed(row,c);
     return opt(c.id,labels.get(c.id)+(wrong?' · 币种不同':''),wrong);
@@ -3409,10 +3434,9 @@ function mountTicketPanel(groups,onUpdate){
   const prices=bills.length?bills.every(b=>b.total)?[...totalsByCurrency(bills)].map(([unit,n])=>m(n,unit)):['待填写']:['—'];
   return `<div class="gm-grid gm-material" data-row="${row.index}" data-dirty="${modified(row)}" data-pending="${links.get(row).pending}" draggable="${editable}">
    <div class="gm-source">${editable?grip:''}
-    <span class="gm-text">${previewName(f)}
-     <span class="gm-meta">${contentControl(row)}${items.length>1?`<small>${items.length} 张账单</small>`:''}</span>
-    </span>
+    <span class="gm-text">${previewName(f)}</span>
    </div>
+   <span class="gm-meta">${contentControl(row)}${items.length>1?`<small>${items.length} 张账单</small>`:''}</span>
    <span class="gm-price ${items.length?'':'muted'}">${prices.join('<br>')}</span>
    ${choice(row)}
   </div>`;
@@ -3432,10 +3456,10 @@ function mountTicketPanel(groups,onUpdate){
   const section=(arr,title)=>arr.length?(title?`<div class="gm-divider">${title} · ${arr.length} 份</div>`:'')+arr.map(rowHtml).join(''):'';
   const split=scope===null&&pending.length>0;
   list.innerHTML=section(pending,split?'未关联票据':'')+section(linked,split?'已关联票据':'')||
-    empty(!rows.some(r=>r.parts.length)?'暂无账单或凭证':word||type?'未找到符合条件的文件':scope===''?'没有未关联的文件':'这张票据尚未关联文件');
+    empty(!rows.some(r=>r.parts.length)?'暂无账单或凭证':word||type?'未找到符合条件的文件':scope===''?'没有未关联的文件':scope===NO_TICKET?'暂无无票文件，请在全部文件中拖入或选择无票':'这张票据尚未关联文件');
  }
  function renderBoard(){
-  if(scope&&!byId.has(scope))scope=null;
+  if(scope&&scope!==NO_TICKET&&!byId.has(scope))scope=null;
   for(const r of rows)links.set(r,association(r));
   updateLabels();renderCards();renderRows();
   const pending=rows.filter(modified).length;
@@ -3453,7 +3477,7 @@ function mountTicketPanel(groups,onUpdate){
   if(!assign(row,destination)){hint.textContent='币种不同，请选择与账单同币种的票据。';return}
   renderBoard();
  }
- const slot=button=>cards[Number(button.dataset.slot)]?.id||'';
+ const slot=button=>button.dataset.slot==='none'?NO_TICKET:cards[Number(button.dataset.slot)]?.id||'';
  function changeType(control){
   const row=rows[control.dataset.roleRow];
   const panel=control.closest('.gm-cards,.gm-rows,.attachment-results');
@@ -5485,7 +5509,7 @@ function syncSummaryModal(){
  const summary=$('.widePage #fee-summary');
  const detail=U.page!=='home'&&!isNewDocument();
  $('#root').classList.toggle('payment-viewport',detail);
- if(!summary&&!detail){
+ if(!summary&&!detail&&!$('#modal[open] .attachments')){
   restorePaymentFrame?.();
   restorePaymentFrame=null;
   return;
@@ -5522,6 +5546,7 @@ function syncSummaryModal(){
 }
 window.addEventListener('pagehide',()=>{restorePaymentFrame?.();restorePaymentFrame=null});
 window.addEventListener('pageshow',syncSummaryModal);
+new MutationObserver(syncSummaryModal).observe($('#modal'),{attributes:true,attributeFilter:['open'],childList:true});
 
 function toggleSummaryWidth(){
  const page=$('.page'),scroll=$('main.scroll');
@@ -5553,7 +5578,7 @@ function previewButton(f,page=1){
  return btn('previewAttachment',ic('eye',14)+'预览','text preview-button',f.id,'预览 '+f.name,`aria-haspopup="dialog" data-page="${page}"`);
 }
 function previewName(f,page){
- return `<span class="preview-name"><span class="gm-filename" title="${e(f.name)}">${fileNameParts(f.name)}</span>${previewButton(f,page)}</span>`;
+ return btn('previewAttachment',fileNameParts(f.name),'text gm-filename gm-open',f.id,'预览 '+f.name,`aria-haspopup="dialog" data-page="${page||1}"`);
 }
 // 独立弹窗保留附件管理的筛选、滚动位置和未保存的关联，不进入费用编辑。
 function previewAttachment(f,number){
@@ -5663,10 +5688,10 @@ function attachmentLink(f,groups,row,card){
   if(row.items.length||state.follows){
    bills=row.parents.filter(link=>link.selection.length).map(link=>link.b);
   }else{
-   bills=[...new Set(state.ids.flatMap(id=>groups.members(groups.byId.get(id))))];
+   bills=[...new Set(state.ids.filter(id=>id!==NO_TICKET).flatMap(id=>groups.members(groups.byId.get(id))))];
   }
  }
- const numbers=bills.map(paymentItemNumber);
+ const numbers=state.ids.length===1&&state.ids[0]===NO_TICKET?['无票']:bills.map(paymentItemNumber);
  const pending=state.pending;
  let label=numbers.length>1?numbers.length+' 笔账单':numbers[0];
  if(!label){
@@ -5674,7 +5699,7 @@ function attachmentLink(f,groups,row,card){
   else if(ticket)label=card.primary||f.parked?'独立计费':'未关联';
   else label='仅关联票据';
  }
- const title=numbers.join('、')||state.ids.map(id=>groups.byId.get(id).ref).join('、')||card?.ref||'查看未关联文件';
+ const title=numbers.join('、')||state.ids.map(id=>id===NO_TICKET?'无票':groups.byId.get(id).ref).join('、')||card?.ref||'查看未关联文件';
  const partial=pending&&numbers.length?'<small class="amber">部分待关联</small>':'';
  return `<button class="attachment-link" data-ticket-file="${e(f.id)}" data-pending="${pending}" ${ticket?'data-ticket-card':''} title="${e(title)}" aria-label="${e(f.name+' · '+label+'，查看票据关联')}">${e(label)}${ic('chevron-right',14)}</button>${partial}`;
 }
@@ -5691,6 +5716,7 @@ function attachmentRow(f,groups){
  const changedCard=card&&groups.changedCard(card);
  const adjusted=changedCard||row&&groups.modified(row);
  const proofNotes=adjusted?[]:Object.entries(f.proofInvoices||{}).filter(([p])=>proofPages(f).includes(Number(p))).map(([p,key])=>{
+  if(key===NO_TICKET)return '凭证第 '+p+' 页 · 无票';
   const invoice=key&&doc(key);
   return '凭证第 '+p+' 页 · '+(invoice?groupReference(invoice):'未关联票据');
  });
