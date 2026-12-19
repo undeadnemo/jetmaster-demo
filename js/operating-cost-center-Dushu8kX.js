@@ -1,2 +1,426 @@
-import{Cn as e,Cr as t,En as n,Fn as r,Mn as i,Mr as a,Nn as o,Pn as s,Pr as c,Qr as l,Rn as u,Sn as ee,Ur as d,Vn as f,Zn as p,_n as m,bn as h,br as te,cr as g,er as ne,jn as _,ln as v,or as y,rr as b,sn as x,ti as S,wn as C,wr as w,xn as T,zn as E}from"../jse/index-index-DpjFkmcz.js";import{f as re,i as D}from"./request-D9ykIiNp.js";import{t as ie}from"./use-access-DWuBTfrq.js";import{l as O,u as k}from"./vue-router-wqggBI-q.js";import{n as ae}from"./input-DFbpGWNc.js";import{t as oe}from"./alert-B_EwZWz3.js";import{t as A}from"./button-DD9J9Grg.js";import{n as se}from"./select-Cfz2SvO6.js";import{t as ce}from"./drawer-B8282-B3.js";import{t as le}from"./spin-C8uhzLA-.js";import{t as ue}from"./tag-sKlesVD1.js";import{t as j}from"./finance-DnClKHdp.js";import{i as M}from"./time-CvSl6DQk.js";import{n as N,r as de}from"./async-resource-vw-DA8MQ.js";import{i as fe,n as P,o as F}from"./attribution-model-Cr8XIooI.js";import{h as pe,i as me}from"./model-MjCa8FRd.js";import{t as he}from"./cost-settlement-types-Bplh-HdP.js";import{t as I}from"./cost-settlement-rules-DWmv84ZB.js";import{t as ge}from"./attribution-picker-CvwxSNJc.js";var L=`/finance/operating-costs`,_e={summaries:e=>D.get(`${L}/customer-allocations`,{params:{ids:e.join(`,`)}}),workspace:e=>D.get(`${L}/${e}/customer-allocation`),save:(e,t,n)=>D.put(`${L}/${e}/customer-allocation`,t,{headers:{"Idempotency-Key":n}}),action:(e,t,n,r)=>D.post(`${L}/${e}/customer-allocation/${t}`,n,{headers:{"Idempotency-Key":r}})},ve={class:`allocation-drawer-title`},ye={class:`allocation-summary`},be={class:`allocation-section`},xe={class:`allocation-section allocation-actions`},Se={key:0,class:`allocation-section`},Ce={class:`allocation-history`},we=x(f({__name:`customer-allocation-drawer`,props:{cost:{}},emits:[`close`,`changed`],setup(e,{emit:a}){let l=e,ee=a,{hasAccessByCodes:f}=ie(),p=c(),m=c(),h=c(``),v=c(!1),b=c(!1),x=c(``),C=c(!1),w=c(!1),T=c(!1),D=0,O=``,k=``,j=_(()=>p.value?.detail),M=_(()=>new Set(j.value?.allowedActions??[])),fe=_(()=>f([`finance:cost-allocation:draft`])&&(!j.value||M.value.has(`SAVE_DRAFT`))),P=_(()=>!C.value&&f([`finance:cost-allocation:submit`])&&M.value.has(`SUBMIT`)),F=_(()=>!C.value&&f([`finance:cost-allocation:confirm`])&&M.value.has(`CONFIRM`)),he=_(()=>p.value?.customers.map(e=>({value:e.id,label:`${e.name}（${e.code}）`}))??[]);async function I(){let e=l.cost?.id;if(!e)return;let t=++D;v.value=!0,x.value=``;try{let n=await _e.workspace(e);if(t!==D)return;p.value=n;let r=n.detail?.lines??[];m.value=r.length===1&&r[0]?.targetType===`CUSTOMER`?r[0].customerId??void 0:void 0,h.value=``,C.value=!1,T.value=!1,O=``,k=``}catch(e){t===D&&(x.value=N(e,`客户分摊读取失败`))}finally{t===D&&(v.value=!1)}}function ge(e=!1){if(!b.value){if(!e&&(C.value||h.value.trim())){w.value=!0;return}ee(`close`)}}async function L(e){let t=p.value;if(!t||b.value||T.value)return;if(x.value=``,e===`save`&&!m.value){x.value=`请选择客户`;return}let n={version:j.value?.allocation.version??0,reason:h.value.trim()},r=e===`save`?{...n,customerId:m.value??0}:n,i=JSON.stringify([t.operatingCostId,e,r]);i!==O&&(O=i,k=re()),b.value=!0;let a=D;try{let r=e===`save`?await _e.save(t.operatingCostId,{...n,customerId:m.value??0},k):await _e.action(t.operatingCostId,e,n,k);if(a!==D)return;p.value={...t,detail:r},C.value=!1,h.value=``,O=``,k=``,ee(`changed`)}catch(e){if(a!==D)return;x.value=N(e,`客户分摊操作失败，输入已保留`),(de(e)===409||String(x.value).includes(`版本`)||String(x.value).includes(`状态`))&&(T.value=!0)}finally{b.value=!1}}return te(()=>l.cost?.id,()=>{D++,p.value=void 0,w.value=!1,l.cost&&I()},{immediate:!0}),ne(()=>D++),(a,c)=>(y(),o(d(ce),{open:!!e.cost,class:`cost-allocation-drawer sj-mission-control`,"data-jetmaster-theme":`mission-control-dark`,size:680,closable:!b.value,"mask-closable":!b.value,onClose:c[7]||(c[7]=e=>ge())},{title:t(()=>[i(`div`,ve,[i(`strong`,null,S(e.cost?.itemName)+` · 客户分摊`,1)])]),default:t(()=>[E(d(le),{spinning:v.value},{default:t(()=>[x.value?(y(),o(d(oe),{key:0,message:x.value,type:`error`,"show-icon":``},null,8,[`message`])):s(``,!0),!v.value&&(!p.value||T.value)?(y(),o(d(A),{key:1,disabled:b.value,onClick:I},{default:t(()=>[...c[8]||(c[8]=[u(`重新读取（放弃当前输入）`,-1)])]),_:1},8,[`disabled`])):s(``,!0),p.value?(y(),r(n,{key:2},[i(`section`,ye,[i(`div`,null,[c[9]||(c[9]=i(`small`,null,`原始成本 / 客户承担金额`,-1)),i(`strong`,null,S(p.value.currency)+` `+S(d(pe)(p.value.amount)),1)]),i(`div`,null,[c[10]||(c[10]=i(`small`,null,`分摊状态`,-1)),E(d(ue),null,{default:t(()=>[u(S(j.value?d(me)(j.value.allocation.status):`未保存`),1)]),_:1})]),i(`div`,null,[c[11]||(c[11]=i(`small`,null,`成本编号`,-1)),i(`strong`,null,S(p.value.costNo),1)])]),i(`section`,be,[c[12]||(c[12]=i(`h3`,null,`客户承担`,-1)),E(d(se),{value:m.value,options:he.value,"show-search":``,"option-filter-prop":`label`,placeholder:`选择客户`,"aria-label":`承担客户`,disabled:!fe.value||b.value||T.value,style:{width:`100%`},"onUpdate:value":c[0]||(c[0]=e=>{m.value=typeof e==`number`?e:void 0,C.value=!0})},null,8,[`value`,`options`,`disabled`])]),i(`section`,xe,[i(`label`,null,[c[13]||(c[13]=u(`修订 / 动作原因`,-1)),E(d(ae).TextArea,{value:h.value,"onUpdate:value":c[1]||(c[1]=e=>h.value=e),maxlength:500,disabled:b.value||T.value,placeholder:`选填`},null,8,[`value`,`disabled`])]),i(`div`,null,[fe.value?(y(),o(d(A),{key:0,disabled:b.value||T.value,onClick:c[2]||(c[2]=e=>L(`save`))},{default:t(()=>[...c[14]||(c[14]=[u(`保存草稿`,-1)])]),_:1},8,[`disabled`])):s(``,!0),P.value?(y(),o(d(A),{key:1,disabled:b.value||T.value,type:`primary`,onClick:c[3]||(c[3]=e=>L(`submit`))},{default:t(()=>[...c[15]||(c[15]=[u(`提交分摊`,-1)])]),_:1},8,[`disabled`])):s(``,!0),F.value?(y(),o(d(A),{key:2,disabled:b.value||T.value,type:`primary`,onClick:c[4]||(c[4]=e=>L(`confirm`))},{default:t(()=>[...c[16]||(c[16]=[u(`确认分摊`,-1)])]),_:1},8,[`disabled`])):s(``,!0)])]),j.value?(y(),r(`section`,Se,[c[17]||(c[17]=i(`h3`,null,`不可变修订`,-1)),i(`ul`,Ce,[(y(!0),r(n,null,g(j.value.revisions,e=>(y(),r(`li`,{key:e.id},[i(`b`,null,`V`+S(e.revisionNo)+` · `+S(d(me)(e.status))+` · `+S(p.value.currency)+` `+S(d(pe)(e.costAmount)),1),i(`span`,null,S(e.createdByName)+` · `+S(e.reason),1)]))),128))])])):s(``,!0)],64)):s(``,!0),w.value?(y(),o(d(oe),{key:3,message:`放弃未保存的修改？`,type:`warning`},{action:t(()=>[E(d(A),{onClick:c[5]||(c[5]=e=>w.value=!1)},{default:t(()=>[...c[18]||(c[18]=[u(`继续编辑`,-1)])]),_:1}),E(d(A),{onClick:c[6]||(c[6]=e=>ge(!0))},{default:t(()=>[...c[19]||(c[19]=[u(`放弃修改`,-1)])]),_:1})]),_:1})):s(``,!0)]),_:1},8,[`spinning`])]),_:1},8,[`open`,`closable`,`mask-closable`]))}}),[[`__scopeId`,`data-v-cd32bfcb`]]),Te={key:0,class:`attribution-common`},Ee={class:`attribution-branch-kind`},De={class:`attribution-branch-text`},Oe=x(f({__name:`attribution-summary`,props:{value:{},labels:{},emptyText:{},primaryDimension:{},clues:{type:Boolean}},setup(e){let t=e,a=_(()=>t.primaryDimension?{common:``,inline:``,branches:F(t.value,t.labels,t.primaryDimension,t.clues)}:t.clues?{common:``,inline:``,branches:[]}:P(t.value,t.labels));return(t,o)=>a.value.branches.length?(y(),r(n,{key:0},[a.value.common?(y(),r(`span`,Te,S(a.value.common),1)):s(``,!0),(y(!0),r(n,null,g(a.value.branches,e=>(y(),r(`span`,{key:`key`in e?String(e.key):e.kind,class:`attribution-branch`},[i(`span`,Ee,S(e.kind),1),i(`span`,De,S(e.text),1)]))),128))],64)):(y(),r(n,{key:1},[u(S(a.value.inline||(e.clues?`—`:e.primaryDimension?`请选择归属对象`:e.emptyText||`调整归属`)),1)],64))}}),[[`__scopeId`,`data-v-84fbb6b2`]]),ke={class:`cost-page sj-mission-control sj26-page`,"data-jetmaster-theme":`mission-control-dark`},Ae={class:`page-head`},je={class:`head-actions`},Me=[`href`],Ne={class:`filter-workbench sj26-filter-card`,"aria-label":`成本筛选`},Pe={class:`filter-toolbar`},Fe={class:`search-field`},Ie={class:`period-field`},Le={class:`filter-actions`},Re=[`aria-expanded`],ze={key:0,class:`data`},Be=[`disabled`],Ve={key:0,class:`filter-advanced`},He=[`value`],Ue=[`value`],We={key:1,class:`feedback`,role:`alert`},Ge={key:0,class:`batch-toolbar`},Ke=[`checked`],qe={key:1,class:`batch-toolbar manager-toolbar`},Je={key:2,class:`role-note`},Ye=[`aria-busy`],Xe={key:0,class:`empty`,role:`alert`},Ze={key:1,class:`empty`,role:`alert`},Qe={key:2,class:`table-scroll`},$e=[`checked`],et=[`value`,`aria-label`],tt=[`onClick`],nt={class:`data`},rt=[`title`],it={key:1,class:`data`},at=[`onClick`],ot={class:`expense-group`},st={class:`data`},ct={class:`data created-at`},lt={class:`money data`},ut={class:`cost-primary-attribution`},dt={class:`cost-matching-clues`},ft=[`onClick`],pt={key:1},mt={key:2},ht={class:`tag`},gt={key:0},_t=[`onClick`],vt={key:1},yt={key:0},bt=[`colspan`],xt={key:1},St=[`colspan`],Ct={key:3,class:`pagination`},wt=[`disabled`],Tt=[`disabled`],Et=[`disabled`],Dt={key:4,role:`alert`},Ot={"data-sj-drawer":``},R=`统一成本台账暂未接入此功能`,kt=x(f({name:`OperatingCostCenter`,__name:`index`,setup(t){let f=c({}),x=c(!1),re=c({}),D=c();function ae(e){f.value=e.attribution,re.value=e.labels,x.value=!1}let oe=[[`companyId`,`公司`,`attributionCompanyId`],[`customerId`,`客户`,`attributionCustomerId`],[`aircraftId`,`飞机`,`attributionAircraftId`],[`tripId`,`行程`,`attributionTripId`],[`flightId`,`航段`,`attributionFlightId`],[`stationId`,`航站`,`attributionStationId`]];function A(e){return{...Object.fromEntries(oe.flatMap(([t,,n])=>{let r=e[n]||e.attribution?.[t];return r?[[t,r]]:[]})),...e.attribution?.relatedFlightIds?.length?{relatedFlightIds:[...e.attribution.relatedFlightIds]}:{}}}let se=_(()=>oe.map(([e,t,n])=>({field:e,label:t,value:D.value?.attributionLabels?.[e]||D.value?.[n],source:D.value?.attribution?.[e]?`明确选择`:D.value?.[n]?`终审唯一关联`:`未关联或无法唯一确定`}))),ce=null;te(D,async e=>{e?(ce=document.activeElement,await p(),document.querySelector(`[aria-label="成本六维快照"] button`)?.focus()):(ce?.focus(),ce=null)});function le(e){e.key===`Escape`&&(D.value=void 0),e.key===`Tab`&&(e.preventDefault(),document.querySelector(`[aria-label="成本六维快照"] button`)?.focus())}let ue=k(),P=O(),{hasAccessByCodes:F}=ie(),L=_(()=>F([`finance:operating-cost:read`])),ve=_(()=>F([`finance:payment:detail`])),ye=_(()=>F([`finance:reimbursement:read`])),be=_(()=>F([`finance:self-operated-bill:read`]));function xe(e){return he.find(t=>t.value===e.settlementType)?.label??`待分类`}function Se(e){return e.settlementStatus===`SETTLED`?`已结算`:e.settlementStatus===`BILLED`?`已入自营账单`:`未结算`}let Ce=v(`lucide:search`),Te=v(`lucide:list-filter`),Ee=v(`lucide:external-link`),De=v(`lucide:download`),kt=v(`lucide:circle-check`),z=c(`finance`),B=_(()=>z.value!==`applicant`),V=c([]),At=_(()=>K.value.length>0&&K.value.every(e=>V.value.includes(e.id)));function jt(){V.value=At.value?[]:K.value.map(e=>e.id)}let Mt=_(()=>F([`finance:cost-allocation:read`])),Nt=c(null),H=c({}),U=c(``),Pt=c(!1),Ft=0;async function It(e,t){let n=++Ft;if(U.value=``,Pt.value=!1,!(!Mt.value||!e.length)){Pt.value=!0;try{let r=await _e.summaries(e.map(e=>e.id));t===$&&n===Ft&&(H.value=Object.fromEntries(r.map(e=>[e.operatingCostId,e])))}catch(e){t===$&&n===Ft&&(U.value=N(e,`客户分摊摘要读取失败`))}finally{t===$&&n===Ft&&(Pt.value=!1)}}}function Lt(){It(K.value,$)}let Rt=v(`lucide:x`),W=c(!1),G=a({operatingCompanyId:``,keyword:``,businessDateFrom:``,businessDateTo:``,sourceType:``,dimensionType:``}),zt={COMPANY:`公司成本`,AIRCRAFT:`飞机成本`,TRIP:`行程成本`,FLIGHT:`航班`,STATION:`航站成本`,CUSTOMER:`客户成本`},Bt=c([]),K=c([]),q=c({});async function Vt(e,t){if(!ve.value)return;let n=[...new Set(e.filter(e=>e.sourceType===`PAYMENT_APPLICATION`).map(e=>e.sourceId))];for(let e=0;e<n.length;e+=4){if(t!==$)return;await Promise.allSettled(n.slice(e,e+4).map(async e=>{try{let n=await j.getPaymentApplication(e);t===$&&(q.value[e]=n.application.title||`—`)}catch(n){t===$&&(q.value[e]=de(n)===403?`无权查看申请标题`:`申请标题读取失败`)}}))}}let Ht=c(0),J=c(1),Ut=c(20),Y=c(!1),X=c(``),Z=c(``),Wt=c(!1),Gt=_(()=>[G.sourceType,G.dimensionType,G.operatingCompanyId,...Object.values(f.value)].filter(Boolean).length),Kt=_(()=>Object.values(G).some(Boolean)||Object.values(f.value).some(Boolean)),qt=_(()=>Math.max(1,Math.ceil(Ht.value/Ut.value))),Q={},$=0;async function Jt(){let e=++$;if(X.value=``,Wt.value=!L.value,V.value=[],L.value){Y.value=!0;try{let t=await j.getOperatingCosts({...Q,page:J.value,size:Ut.value});if(e!==$)return;let n=I.billLinks(),r=new Set(I.settledBills());K.value=t.items.map(e=>{if(e.sourceType===`EXPENSE_REIMBURSEMENT`)return e;let t=I.costType(e.sourceId,e.sourceItemId),i=n[e.id];return{...e,settlementType:t??e.settlementType,selfBillSourceId:i??e.selfBillSourceId,settlementStatus:i?r.has(i)?`SETTLED`:`BILLED`:t===`SELF_OPERATED_BILL`?`UNSETTLED`:e.settlementStatus}}),H.value={},It(t.items,e),Ht.value=t.total,q.value={},Vt(t.items,e)}catch(t){if(e!==$)return;Wt.value=de(t)===403,X.value=N(t,`成本明细加载失败，请重试。`)}finally{e===$&&(Y.value=!1)}}}function Yt(){if(Z.value=``,G.businessDateFrom&&G.businessDateTo&&G.businessDateFrom>G.businessDateTo){Z.value=`业务日期开始日期不能晚于结束日期。`;return}Q={attributionCompanyId:f.value.companyId??void 0,attributionCustomerId:f.value.customerId??void 0,attributionAircraftId:f.value.aircraftId??void 0,attributionTripId:f.value.tripId??void 0,attributionFlightId:f.value.flightId??void 0,attributionStationId:f.value.stationId??void 0,operatingCompanyId:G.operatingCompanyId||void 0,keyword:G.keyword.trim()||void 0,businessDateFrom:G.businessDateFrom||void 0,businessDateTo:G.businessDateTo||void 0,sourceType:G.sourceType||void 0,dimensionType:G.dimensionType||void 0},J.value=1,Jt()}function Xt(){f.value={},re.value={},Object.assign(G,{operatingCompanyId:``,keyword:``,businessDateFrom:``,businessDateTo:``,sourceType:``,dimensionType:``}),Yt()}function Zt(e){J.value=e,Jt()}function Qt(e){e.sourceType===`PAYMENT_APPLICATION`&&ve.value&&ue.push(`/finance/payment-application/${encodeURIComponent(e.sourceId)}`),e.sourceType===`EXPENSE_REIMBURSEMENT`&&ye.value&&ue.push({path:`/finance/reimbursements`,query:{document:e.sourceId}})}b(async()=>{let e=typeof P.query.flightId==`string`?P.query.flightId:``;e&&(f.value={flightId:e},Q={...Q,attributionFlightId:e}),await Jt();let t=typeof P.query.sourceItemId==`string`?P.query.sourceItemId:``;if(t&&(D.value=K.value.find(e=>e.sourceItemId===t)),L.value)try{Bt.value=await j.getOperatingCostCompanies()}catch(e){Z.value=N(e,`账务主体目录读取失败`)}}),ne(()=>{$+=1});function $t(){let e=[[`航班号`,`费用名称`,`费用分组`,`业务日期`,`币种`,`金额`,`供应商`],...K.value.map(e=>[e.sourceReference,e.itemName,e.expenseGroupName,e.businessDate,e.currency,e.amount,e.supplierName])].map(e=>e.map(e=>`"`+String(e??``).replaceAll(`"`,`""`)+`"`).join(`,`)).join(`\r
-`);return`data:text/csv;charset=utf-8,`+encodeURIComponent(`﻿`+e)}return(t,a)=>(y(),r(`main`,ke,[i(`header`,Ae,[a[21]||(a[21]=i(`div`,null,[i(`h1`,null,`成本中心`),i(`span`,null,`按航班、供应商或业务日期查询成本明细`)],-1)),i(`div`,je,[i(`label`,null,[a[19]||(a[19]=u(`当前视角`,-1)),w(i(`select`,{"onUpdate:modelValue":a[0]||(a[0]=e=>z.value=e)},[...a[18]||(a[18]=[i(`option`,{value:`finance`},`财务`,-1),i(`option`,{value:`manager`},`客户经理`,-1),i(`option`,{value:`applicant`},`申请人`,-1)])],512),[[h,z.value]])]),L.value?(y(),r(`a`,{key:0,class:`primary`,href:$t(),download:`JetMaster-成本明细.csv`},[E(d(De)),a[20]||(a[20]=u(`导出明细`,-1))],8,Me)):s(``,!0)])]),i(`section`,Ne,[i(`div`,Pe,[i(`label`,Fe,[a[22]||(a[22]=i(`span`,null,`模糊检索`,-1)),i(`div`,null,[E(d(Ce)),w(i(`input`,{"onUpdate:modelValue":a[1]||(a[1]=e=>G.keyword=e),maxlength:`100`,onKeyup:e(Yt,[`enter`]),placeholder:`来源单据、成本项、供应商、客户或归属对象`},null,544),[[T,G.keyword]])])]),i(`label`,Ie,[a[24]||(a[24]=i(`span`,null,`业务日期`,-1)),i(`div`,null,[w(i(`input`,{"onUpdate:modelValue":a[2]||(a[2]=e=>G.businessDateFrom=e),"aria-label":`业务日期开始`,type:`date`},null,512),[[T,G.businessDateFrom]]),a[23]||(a[23]=i(`i`,null,`至`,-1)),w(i(`input`,{"onUpdate:modelValue":a[3]||(a[3]=e=>G.businessDateTo=e),"aria-label":`业务日期结束`,type:`date`},null,512),[[T,G.businessDateTo]])])]),i(`div`,Le,[i(`button`,{class:l([`filter-trigger`,{active:W.value}]),"aria-expanded":W.value,type:`button`,onClick:a[4]||(a[4]=e=>W.value=!W.value)},[E(d(Te)),a[25]||(a[25]=u(`筛选条件 `,-1)),Gt.value?(y(),r(`b`,ze,S(Gt.value),1)):s(``,!0)],10,Re),Kt.value?(y(),r(`button`,{key:0,class:`reset`,type:`button`,onClick:Xt},[E(d(Rt)),a[26]||(a[26]=u(`清除`,-1))])):s(``,!0),i(`button`,{class:`primary`,disabled:Y.value||!L.value,type:`button`,onClick:Yt},` 查询 `,8,Be)])]),W.value?(y(),r(`div`,Ve,[i(`label`,null,[a[28]||(a[28]=i(`span`,null,`成本维度`,-1)),w(i(`select`,{"onUpdate:modelValue":a[5]||(a[5]=e=>G.dimensionType=e)},[a[27]||(a[27]=i(`option`,{value:``},`全部`,-1)),(y(),r(n,null,g(zt,(e,t)=>i(`option`,{key:t,value:t},S(e),9,He)),64))],512),[[h,G.dimensionType]])]),i(`label`,null,[a[30]||(a[30]=i(`span`,null,`账务主体`,-1)),w(i(`select`,{"onUpdate:modelValue":a[6]||(a[6]=e=>G.operatingCompanyId=e)},[a[29]||(a[29]=i(`option`,{value:``},`全部主体`,-1)),(y(!0),r(n,null,g(Bt.value,e=>(y(),r(`option`,{key:e.id,value:e.id},S(e.name),9,Ue))),128))],512),[[h,G.operatingCompanyId]])]),i(`label`,null,[a[32]||(a[32]=i(`span`,null,`成本来源`,-1)),w(i(`select`,{"onUpdate:modelValue":a[7]||(a[7]=e=>G.sourceType=e)},[...a[31]||(a[31]=[i(`option`,{value:``},`全部来源`,-1),i(`option`,{value:`PAYMENT_APPLICATION`},`付款单费用`,-1),i(`option`,{value:`EXPENSE_REIMBURSEMENT`},`费用报销`,-1)])],512),[[h,G.sourceType]])]),(y(!0),r(n,null,g([`供应商`,`客户`,`账期`,`发票状态`,...B.value?[`结算类型`,`结算方式`,`标签状态`,`二次确认`,`账单状态`]:[],`最低金额`,`最高金额`],e=>(y(),r(`label`,{key:e},[i(`span`,null,S(e),1),i(`select`,{disabled:``,title:R},[...a[33]||(a[33]=[i(`option`,null,`未接入`,-1)])])]))),128)),i(`button`,{type:`button`,class:`secondary`,onClick:a[8]||(a[8]=e=>x.value=!0)},` 组合归属筛选`),i(`span`,null,S(d(fe)(f.value,re.value)),1)])):s(``,!0),Z.value?(y(),r(`p`,We,S(Z.value),1)):s(``,!0)]),z.value===`finance`?w((y(),r(`section`,Ge,[i(`span`,null,[i(`input`,{checked:At.value,"aria-label":`选择本页全部成本`,type:`checkbox`,onChange:jt},null,40,Ke),u(`已选 `+S(V.value.length)+` 条`,1)]),i(`label`,null,[a[35]||(a[35]=u(`结算类型`,-1)),i(`select`,{disabled:``,title:R},[...a[34]||(a[34]=[i(`option`,null,`变动`,-1)])])]),i(`label`,null,[a[37]||(a[37]=u(`结算方式`,-1)),i(`select`,{disabled:``,title:R},[...a[36]||(a[36]=[i(`option`,null,`变动据实`,-1)])])]),i(`label`,null,[a[39]||(a[39]=u(`客户`,-1)),i(`select`,{disabled:``,title:R},[...a[38]||(a[38]=[i(`option`,null,`未接入`,-1)])])]),i(`label`,null,[a[40]||(a[40]=u(`账期`,-1)),i(`input`,{type:`month`,disabled:``,title:R})]),i(`button`,{class:`primary`,disabled:``,title:R,type:`button`},[E(d(kt)),a[41]||(a[41]=u(`批量打标 `,-1))])],512)),[[ee,V.value.length]]):z.value===`manager`?w((y(),r(`section`,qe,[i(`span`,null,`已选 `+S(V.value.length)+` 条变动费用`,1),a[43]||(a[43]=i(`strong`,null,`仅“待二次确认”的变动成本需要处理`,-1)),i(`button`,{class:`primary`,disabled:``,title:R,type:`button`},[E(d(kt)),a[42]||(a[42]=u(`确认所选费用 `,-1))])],512)),[[ee,V.value.length]]):(y(),r(`section`,Je,` 申请人视角仅展示业务成本和发票信息，结算标签、客户账期与账单状态已隐藏。 `)),i(`section`,{class:`table-panel sj26-table-card`,"aria-busy":Y.value},[i(`header`,null,[i(`div`,null,[i(`h2`,null,S(Kt.value?`当前组合筛选 · 成本明细`:`全部成本 · 明细`),1)]),i(`span`,null,S(Ht.value)+` 条`,1)]),Wt.value?(y(),r(`div`,Xe,` 没有成本中心查看权限。 `)):X.value?(y(),r(`div`,Ze,[u(S(X.value),1),i(`button`,{class:`secondary`,type:`button`,onClick:Jt},` 重试 `)])):(y(),r(`div`,Qe,[i(`table`,{class:l([`sj26-table`,{compact:!B.value}])},[i(`thead`,null,[i(`tr`,null,[i(`th`,null,[i(`input`,{checked:At.value,"aria-label":`选择本页全部成本`,type:`checkbox`,onChange:jt},null,40,$e)]),a[48]||(a[48]=i(`th`,null,`来源单据`,-1)),a[49]||(a[49]=i(`th`,null,`费用名称`,-1)),a[50]||(a[50]=i(`th`,null,`费用分组`,-1)),a[51]||(a[51]=i(`th`,null,`业务日期`,-1)),a[52]||(a[52]=i(`th`,null,`创建时间（北京时间）`,-1)),a[53]||(a[53]=i(`th`,null,`金额`,-1)),a[54]||(a[54]=i(`th`,null,`供应商`,-1)),a[55]||(a[55]=i(`th`,null,`归属对象`,-1)),a[56]||(a[56]=i(`th`,null,`匹配线索`,-1)),a[57]||(a[57]=i(`th`,null,`发票状态`,-1)),B.value?(y(),r(n,{key:0},[a[44]||(a[44]=i(`th`,null,`客户`,-1)),a[45]||(a[45]=i(`th`,null,`结算类型 / 方式`,-1)),a[46]||(a[46]=i(`th`,null,`标签 / 二次确认`,-1)),a[47]||(a[47]=i(`th`,null,`账单状态`,-1))],64)):s(``,!0)])]),i(`tbody`,null,[(y(!0),r(n,null,g(K.value,e=>(y(),r(`tr`,{key:e.id},[i(`td`,null,[w(i(`input`,{"onUpdate:modelValue":a[9]||(a[9]=e=>V.value=e),value:e.id,"aria-label":`选择${e.itemName}`,type:`checkbox`},null,8,et),[[m,V.value]])]),i(`td`,null,[e.sourceType===`PAYMENT_APPLICATION`&&ve.value||e.sourceType===`EXPENSE_REIMBURSEMENT`&&ye.value?(y(),r(`button`,{key:0,class:`link source-link`,type:`button`,onClick:t=>Qt(e)},[i(`strong`,nt,S(e.sourceReference),1),i(`small`,{title:q.value[e.sourceId]},S(e.sourceType===`EXPENSE_REIMBURSEMENT`?`费用报销单`:q.value[e.sourceId]??`读取申请标题…`),9,rt),E(d(Ee))],8,tt)):(y(),r(`b`,it,S(e.sourceReference),1))]),i(`td`,null,[i(`b`,null,[i(`button`,{class:`cost-item-link`,type:`button`,onClick:t=>D.value=e},S(e.itemName),9,at)])]),i(`td`,ot,S(e.expenseGroupName||`未分组`),1),i(`td`,st,S(e.businessDate||`—`),1),i(`td`,ct,S(e.recordedAt?d(M)(e.recordedAt,`Asia/Shanghai`,{mode:`detail`}).text:`—`),1),i(`td`,lt,S(e.currency)+` `+S(d(pe)(e.amount)),1),i(`td`,null,S(e.supplierName||`—`),1),i(`td`,ut,[E(Oe,{value:A(e),labels:e.attributionLabels,"primary-dimension":e.primaryAttributionDimension,"empty-text":`未归属`},null,8,[`value`,`labels`,`primary-dimension`])]),i(`td`,dt,[E(Oe,{value:{flightId:A(e).flightId,relatedFlightIds:A(e).relatedFlightIds},labels:e.attributionLabels,"primary-dimension":e.primaryAttributionDimension,clues:``},null,8,[`value`,`labels`,`primary-dimension`])]),i(`td`,null,[i(`select`,{class:`invoice-select`,disabled:``,title:R},[...a[58]||(a[58]=[i(`option`,null,`未接入`,-1)])])]),B.value?(y(),r(n,{key:0},[i(`td`,null,[Mt.value&&H.value[e.id]?.costItemId?(y(),r(`button`,{key:0,class:`customer-allocation-link`,type:`button`,onClick:t=>Nt.value=e},S(H.value[e.id]?.customerNames||`选择客户`),9,ft)):(y(),r(`span`,pt,S(Mt.value?Pt.value?`正在读取…`:U.value?`读取失败`:`暂不可分摊`:`无分摊权限`),1)),H.value[e.id]?.status?(y(),r(`small`,mt,S(d(me)(H.value[e.id]?.status??``)),1)):s(``,!0)]),i(`td`,null,[i(`span`,ht,S(xe(e)),1),e.settlementType===`SELF_OPERATED_BILL`?(y(),r(`small`,gt,S(Se(e)),1)):s(``,!0)]),a[59]||(a[59]=i(`td`,null,[i(`span`,{class:`tag`},`未接入`)],-1)),i(`td`,null,[e.selfBillSourceId&&be.value?(y(),r(`button`,{key:0,class:`link`,type:`button`,onClick:t=>d(ue).push(`/finance/self-operated-bills/${e.selfBillSourceId}`)},` 查看自营账单 `,8,_t)):(y(),r(`span`,vt,S(e.settlementType===`SELF_OPERATED_BILL`?Se(e):`—`),1))])],64)):s(``,!0)]))),128)),Y.value?(y(),r(`tr`,yt,[i(`td`,{class:`empty`,colspan:B.value?15:11,role:`status`},` 正在加载成本明细… `,8,bt)])):K.value.length?s(``,!0):(y(),r(`tr`,xt,[i(`td`,{class:`empty`,colspan:B.value?15:11},` 当前组合筛选无匹配成本，请调整筛选条件。 `,8,St)]))])],2)])),!Wt.value&&!X.value?(y(),r(`footer`,Ct,[i(`span`,null,`第 `+S(J.value)+` / `+S(qt.value)+` 页`,1),i(`label`,null,[a[61]||(a[61]=u(`每页`,-1)),w(i(`select`,{"onUpdate:modelValue":a[10]||(a[10]=e=>Ut.value=e),disabled:Y.value,onChange:a[11]||(a[11]=e=>Zt(1))},[...a[60]||(a[60]=[i(`option`,{value:20},`20 条`,-1),i(`option`,{value:50},`50 条`,-1),i(`option`,{value:100},`100 条`,-1)])],40,wt),[[h,Ut.value,void 0,{number:!0}]])]),i(`button`,{disabled:Y.value||J.value<=1,type:`button`,onClick:a[12]||(a[12]=e=>Zt(J.value-1))},` 上一页`,8,Tt),i(`button`,{disabled:Y.value||J.value>=qt.value,type:`button`,onClick:a[13]||(a[13]=e=>Zt(J.value+1))},` 下一页 `,8,Et)])):s(``,!0)],8,Ye),x.value?(y(),o(ge,{key:3,current:f.value,onClose:a[14]||(a[14]=e=>x.value=!1),onConfirm:ae},null,8,[`current`])):s(``,!0),U.value?(y(),r(`p`,Dt,[u(S(U.value)+` `,1),i(`button`,{type:`button`,onClick:Lt},`重试`)])):s(``,!0),E(we,{cost:Nt.value,onClose:a[15]||(a[15]=e=>Nt.value=null),onChanged:Lt},null,8,[`cost`]),D.value?(y(),r(`div`,{key:5,class:`cost-detail-overlay`,role:`dialog`,"aria-modal":`true`,"aria-label":`成本六维快照`,onKeydown:le,onClick:a[17]||(a[17]=C(e=>D.value=void 0,[`self`]))},[i(`section`,Ot,[i(`header`,null,[i(`h2`,null,S(D.value.itemName),1),i(`p`,null,`费用分组：`+S(D.value.expenseGroupName||`未分组`),1),i(`button`,{type:`button`,onClick:a[16]||(a[16]=e=>D.value=void 0)},`关闭`)]),i(`dl`,null,[(y(!0),r(n,null,g(se.value,e=>(y(),r(n,{key:e.field},[i(`dt`,null,S(e.label),1),i(`dd`,null,[u(S(e.value||`未归属`),1),i(`small`,null,S(e.source),1)])],64))),128))]),i(`p`,null,` 成本入账时间：`+S(d(M)(D.value.recordedAt,`UTC`,{mode:`detail`}).text)+` UTC `,1),i(`p`,null,` 解析版本 `+S(D.value.attributionVersion)+` · `+S(D.value.attributionResolvedAt?d(M)(D.value.attributionResolvedAt,`UTC`).fullText:`历史单维记录`),1)])],32)):s(``,!0)]))}}),[[`__scopeId`,`data-v-d1b36a73`]]);export{kt as default};
+import { Mn as _createElementVNode, bn as _vModelSelect, wr as _withDirectives, Rn as _createTextVNode, or as _openBlock, Fn as _createElementBlock, Pn as _createCommentVNode, Ur as _unref, zn as _createVNode, xn as _vModelText, Cn as _withKeys, ti as _toDisplayString, Qr as _normalizeClass, cr as _renderList, En as _Fragment } from "../jse/index-index-DpjFkmcz.js"
+
+const _hoisted_1 = {
+  class: "cost-page sj-mission-control sj26-page",
+  "data-starjet-theme": "mission-control-dark"
+}
+const _hoisted_2 = { class: "page-head" }
+const _hoisted_3 = { class: "head-actions" }
+const _hoisted_4 = { key: 0 }
+const _hoisted_5 = ["href"]
+const _hoisted_6 = {
+  class: "filter-workbench sj26-filter-card",
+  "aria-label": "成本筛选"
+}
+const _hoisted_7 = { class: "filter-toolbar" }
+const _hoisted_8 = { class: "search-field" }
+const _hoisted_9 = { class: "period-field" }
+const _hoisted_10 = { class: "filter-actions" }
+const _hoisted_11 = ["aria-expanded"]
+const _hoisted_12 = {
+  key: 0,
+  class: "data"
+}
+const _hoisted_13 = ["disabled"]
+const _hoisted_14 = {
+  key: 0,
+  class: "filter-advanced"
+}
+const _hoisted_15 = { key: 0 }
+const _hoisted_16 = { key: 1 }
+const _hoisted_17 = ["onUpdate:modelValue"]
+const _hoisted_18 = ["value"]
+const _hoisted_19 = ["aria-busy"]
+const _hoisted_20 = {
+  key: 0,
+  class: "empty",
+  role: "alert"
+}
+const _hoisted_21 = {
+  key: 1,
+  class: "empty"
+}
+const _hoisted_22 = {
+  key: 2,
+  class: "table-scroll"
+}
+const _hoisted_23 = { class: "sj26-table" }
+const _hoisted_24 = { key: 0 }
+const _hoisted_25 = { key: 1 }
+const _hoisted_26 = {
+  key: 3,
+  class: "pagination"
+}
+const _hoisted_27 = ["disabled"]
+const _hoisted_28 = ["disabled"]
+const _hoisted_29 = ["disabled"]
+
+import { Pr as ref, jn as computed, rr as onMounted, Qn as onActivated } from "../jse/index-index-DpjFkmcz.js";
+import { ln as createIconifyIcon } from "../jse/index-index-DpjFkmcz.js";
+import { i as requestClient } from "./request-D9ykIiNp.js";
+
+
+export default Object.assign({__scopeId:"data-v-d1b36a73",name:'OperatingCostCenter'}, {
+  setup(__props) {
+
+// 付款页保存的金额以分为单位。只读同源演示库，不加载原件预览或创建示例单据。
+async function paidApplications() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open('jetmaster-demo-payment-v3', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('apps', {keyPath:'id'});
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const cursor = db.transaction('apps').objectStore('apps').openCursor();
+      const paid = [];
+      cursor.onerror = () => reject(cursor.error);
+      cursor.onsuccess = () => {
+        const entry = cursor.result;
+        if (!entry) return resolve(paid);
+        const app = entry.value;
+        if (app.status === '已付款') paid.push(app);
+        entry.continue();
+      };
+      db.close();
+    };
+  });
+}
+
+const beijingDay = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'});
+function applicationDay(time) {
+  return time ? beijingDay.format(new Date(time)) : '';
+}
+
+function completedCosts(documents, payments, reimbursements) {
+  // 同一来源有明细时覆盖审批摘要，避免同时累计申请总额和费用行。
+  const groups = new Map();
+  for (const d of documents) {
+    if (d.status !== 'APPROVED' || !['PAYMENT','REIMBURSEMENT'].includes(d.documentType)) continue;
+    groups.set(d.documentNo, [{
+      no:d.documentNo, source:d.documentType==='PAYMENT'?'付款申请':'费用报销',
+      title:d.title, item:d.title, date:applicationDay(d.submittedAt),
+      supplier:d.counterparty, applicant:d.applicant, currency:d.currency, amount:d.amount,
+    }]);
+  }
+  for (const app of payments) {
+    const no='B'+String(parseInt(app.id.slice(0,8),16)%100000000).padStart(8,'0');
+    const rows=[];
+    for (const bill of app.items) {
+      const common={no,source:'付款申请',title:app.title,applicant:app.applicant,
+        supplier:bill.issuer||app.supplier||app.payee,date:app.applicationDate,
+        currency:bill.currency||(bill.fuel?'USD':'CNY'),bill:bill.number||bill.no};
+      const lines=bill.lines||[];
+      if (!lines.length && bill.total!=null) rows.push({...common,item:bill.label||app.title,amount:(bill.total/100).toFixed(2)});
+      for (const l of lines) rows.push({...common,item:l.raw,subject:l.subj,amount:(l.amt/100).toFixed(2),
+        type:l.type,owner:l.owner,rule:l.rule,businessDate:l.owner?.match(/^\d{4}-\d\d-\d\d/)?.[0]||bill.date});
+    }
+    if(rows.length) groups.set(no,rows);
+  }
+  for (const {document:d,items} of reimbursements) {
+    if(d.status!=='APPROVED'||!items?.length) continue;
+    groups.set(d.id,items.map(l=>({no:d.id,source:'费用报销',title:d.title,item:l.productName||l.category,
+      subject:l.category,date:d.reimbursementDate,businessDate:l.expenseDate,applicant:d.applicantName,
+      currency:l.currency,amount:l.amount})));
+  }
+  return [...groups.values()].flat().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+
+function exportCosts(columns,rows) {
+  const cell = value => {
+    const text=String(value??'');
+    const prefix=/^\s*[=+@-]/.test(text)&&!/^[-+]?\d+(\.\d+)?$/.test(text)?"'":'';
+    return '"'+prefix+text.replaceAll('"','""')+'"';
+  };
+  const data=[Object.values(columns), ...rows.map(row=>Object.keys(columns).map(key=>row[key]))];
+  return 'data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+data.map(row=>row.map(cell).join(',')).join('\r\n'));
+}
+
+const DownloadIcon=createIconifyIcon('lucide:download'),SearchIcon=createIconifyIcon('lucide:search');
+const FilterIcon=createIconifyIcon('lucide:list-filter'),XIcon=createIconifyIcon('lucide:x');
+const filters=ref({}),applied=ref({}),filterOpen=ref(false),busy=ref(false),error=ref('');
+const costs=ref([]),size=ref(20),page=ref(1),role=ref('finance');
+const fields={no:'来源单据',source:'成本来源',title:'申请标题',item:'费用名称',subject:'费用科目',date:'申请日期',
+  currency:'币种',amount:'金额',supplier:'供应商 / 收款方',applicant:'申请人',bill:'账单编号',businessDate:'业务日期',
+  type:'归集类型',owner:'归集对象',rule:'结算规则'};
+const columns=computed(()=>Object.fromEntries(Object.entries(fields).filter(([key])=>
+  (role.value!=='applicant'||key!=='rule') && (['no','source','item','date','currency','amount','supplier'].includes(key)
+    ||costs.value.some(row=>row[key]&&(key!=='title'||row.title!==row.item))))));
+const choices=computed(()=>Object.keys(columns.value).filter(key=>['source','subject','currency','supplier','type','rule'].includes(key)));
+const activeFilterCount=computed(()=>[...choices.value,'start','end'].filter(key=>filters.value[key]).length);
+const hasFilter=computed(()=>Object.values(applied.value).some(Boolean));
+const filtered=computed(()=>costs.value.filter(row=>{
+  const q=applied.value;
+  return (!q.from||row.date>=q.from)&&(!q.to||row.date<=q.to)
+    && (!q.start||row.businessDate>=q.start)&&(!q.end||row.businessDate<=q.end)
+    && choices.value.every(key=>!q[key]||row[key]===q[key])
+    && (!q.keyword||Object.keys(columns.value).some(key=>String(row[key]??'').toLowerCase().includes(q.keyword.trim().toLowerCase())));
+}));
+const total=computed(()=>filtered.value.length);
+const pages=computed(()=>Math.max(1,Math.ceil(total.value/size.value)));
+const rows=computed(()=>filtered.value.slice((page.value-1)*size.value,page.value*size.value));
+function changePage(value){page.value=value}
+async function loadCosts(){
+  if(busy.value)return;
+  busy.value=true;
+  error.value='';
+  try{
+    const documents=[];
+    let result, current=1;
+    do {
+      result=await requestClient.get('/workflow/center',{params:{tab:'DONE',status:'APPROVED',page:current++,size:100}});
+      documents.push(...result.rows);
+    }while(result.rows.length&&documents.length<result.total);
+    const reimbursements=JSON.parse(sessionStorage.getItem('soc:reimbursement-preview:1')||'[]');
+    costs.value=completedCosts(documents,await paidApplications(),reimbursements);
+    page.value=Math.min(page.value,pages.value);
+  }catch{
+    costs.value=[];
+    error.value='读取已完成申请失败';
+  }finally{busy.value=false}
+}
+function queryCosts(){applied.value={...filters.value};page.value=1;loadCosts()}
+function resetFilters(){filters.value={};queryCosts()}
+
+onMounted(loadCosts);
+onActivated(loadCosts);
+
+return (_ctx, _cache) => {
+  return (_openBlock(), _createElementBlock("main", _hoisted_1, [
+    _createElementVNode("header", _hoisted_2, [
+      _cache[14] || (_cache[14] = _createElementVNode("div", null, [
+        _createElementVNode("h1", null, "成本中心"),
+        _createElementVNode("span", null, "已通过的付款与报销申请，按费用明细列示，无明细时显示申请总额")
+      ], -1 /* CACHED */)),
+      _createElementVNode("div", _hoisted_3, [
+        (costs.value.some(row=>row.rule))
+          ? (_openBlock(), _createElementBlock("label", _hoisted_4, [
+              _cache[12] || (_cache[12] = _createTextVNode("当前视角", -1 /* CACHED */)),
+              _withDirectives(_createElementVNode("select", {
+                "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((role).value = $event)),
+                onChange: resetFilters
+              }, [...(_cache[11] || (_cache[11] = [
+                _createElementVNode("option", { value: "finance" }, "财务", -1 /* CACHED */),
+                _createElementVNode("option", { value: "manager" }, "客户经理", -1 /* CACHED */),
+                _createElementVNode("option", { value: "applicant" }, "申请人", -1 /* CACHED */)
+              ]))], 544 /* NEED_HYDRATION, NEED_PATCH */), [
+                [_vModelSelect, role.value]
+              ])
+            ]))
+          : _createCommentVNode("v-if", true),
+        (total.value && !busy.value)
+          ? (_openBlock(), _createElementBlock("a", {
+              key: 1,
+              download: "JetMaster-成本明细.csv",
+              class: "primary",
+              href: exportCosts(columns.value,filtered.value)
+            }, [
+              _createVNode(_unref(DownloadIcon)),
+              _cache[13] || (_cache[13] = _createTextVNode("导出明细", -1 /* CACHED */))
+            ], 8 /* PROPS */, _hoisted_5))
+          : _createCommentVNode("v-if", true)
+      ])
+    ]),
+    _createElementVNode("section", _hoisted_6, [
+      _createElementVNode("div", _hoisted_7, [
+        _createElementVNode("label", _hoisted_8, [
+          _cache[15] || (_cache[15] = _createElementVNode("span", null, "模糊检索", -1 /* CACHED */)),
+          _createElementVNode("div", null, [
+            _createVNode(_unref(SearchIcon)),
+            _withDirectives(_createElementVNode("input", {
+              "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => ((filters.value.keyword) = $event)),
+              maxlength: "100",
+              onKeyup: _withKeys(queryCosts, ["enter"]),
+              placeholder: "单号、费用、供应商或申请人"
+            }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
+              [_vModelText, filters.value.keyword]
+            ])
+          ])
+        ]),
+        _createElementVNode("label", _hoisted_9, [
+          _cache[17] || (_cache[17] = _createElementVNode("span", null, "申请日期", -1 /* CACHED */)),
+          _createElementVNode("div", null, [
+            _withDirectives(_createElementVNode("input", {
+              "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => ((filters.value.from) = $event)),
+              "aria-label": "申请日期开始",
+              type: "date"
+            }, null, 512 /* NEED_PATCH */), [
+              [_vModelText, filters.value.from]
+            ]),
+            _cache[16] || (_cache[16] = _createElementVNode("i", null, "至", -1 /* CACHED */)),
+            _withDirectives(_createElementVNode("input", {
+              "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => ((filters.value.to) = $event)),
+              "aria-label": "申请日期结束",
+              type: "date"
+            }, null, 512 /* NEED_PATCH */), [
+              [_vModelText, filters.value.to]
+            ])
+          ])
+        ]),
+        _createElementVNode("div", _hoisted_10, [
+          _createElementVNode("button", {
+            class: _normalizeClass(['filter-trigger', { active: filterOpen.value }]),
+            "aria-expanded": filterOpen.value,
+            type: "button",
+            onClick: _cache[4] || (_cache[4] = $event => (filterOpen.value = !filterOpen.value))
+          }, [
+            _createVNode(_unref(FilterIcon)),
+            _cache[18] || (_cache[18] = _createTextVNode("筛选条件 ", -1 /* CACHED */)),
+            (activeFilterCount.value)
+              ? (_openBlock(), _createElementBlock("b", _hoisted_12, _toDisplayString(activeFilterCount.value), 1 /* TEXT */))
+              : _createCommentVNode("v-if", true)
+          ], 10 /* CLASS, PROPS */, _hoisted_11),
+          (hasFilter.value)
+            ? (_openBlock(), _createElementBlock("button", {
+                key: 0,
+                class: "reset",
+                type: "button",
+                onClick: resetFilters
+              }, [
+                _createVNode(_unref(XIcon)),
+                _cache[19] || (_cache[19] = _createTextVNode("清除", -1 /* CACHED */))
+              ]))
+            : _createCommentVNode("v-if", true),
+          _createElementVNode("button", {
+            class: "primary",
+            disabled: busy.value,
+            type: "button",
+            onClick: queryCosts
+          }, " 查询 ", 8 /* PROPS */, _hoisted_13)
+        ])
+      ]),
+      (filterOpen.value)
+        ? (_openBlock(), _createElementBlock("div", _hoisted_14, [
+            (columns.value.businessDate)
+              ? (_openBlock(), _createElementBlock("label", _hoisted_15, [
+                  _cache[20] || (_cache[20] = _createElementVNode("span", null, "业务日期开始", -1 /* CACHED */)),
+                  _withDirectives(_createElementVNode("input", {
+                    type: "date",
+                    "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => ((filters.value.start) = $event))
+                  }, null, 512 /* NEED_PATCH */), [
+                    [_vModelText, filters.value.start]
+                  ])
+                ]))
+              : _createCommentVNode("v-if", true),
+            (columns.value.businessDate)
+              ? (_openBlock(), _createElementBlock("label", _hoisted_16, [
+                  _cache[21] || (_cache[21] = _createElementVNode("span", null, "业务日期结束", -1 /* CACHED */)),
+                  _withDirectives(_createElementVNode("input", {
+                    type: "date",
+                    "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => ((filters.value.end) = $event))
+                  }, null, 512 /* NEED_PATCH */), [
+                    [_vModelText, filters.value.end]
+                  ])
+                ]))
+              : _createCommentVNode("v-if", true),
+            (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(choices.value, (key) => {
+              return (_openBlock(), _createElementBlock("label", { key: key }, [
+                _createElementVNode("span", null, _toDisplayString(columns.value[key]), 1 /* TEXT */),
+                _withDirectives(_createElementVNode("select", {
+                  "onUpdate:modelValue": $event => ((filters.value[key]) = $event)
+                }, [
+                  _cache[22] || (_cache[22] = _createElementVNode("option", { value: undefined }, "全部", -1 /* CACHED */)),
+                  (_openBlock(true), _createElementBlock(_Fragment, null, _renderList([...new Set(costs.value.map(row=>row[key]).filter(Boolean))], (value) => {
+                    return (_openBlock(), _createElementBlock("option", {
+                      key: value,
+                      value: value
+                    }, _toDisplayString(value), 9 /* TEXT, PROPS */, _hoisted_18))
+                  }), 128 /* KEYED_FRAGMENT */))
+                ], 8 /* PROPS */, _hoisted_17), [
+                  [_vModelSelect, filters.value[key]]
+                ])
+              ]))
+            }), 128 /* KEYED_FRAGMENT */))
+          ]))
+        : _createCommentVNode("v-if", true)
+    ]),
+    _createElementVNode("section", {
+      class: "table-panel sj26-table-card",
+      "aria-busy": busy.value
+    }, [
+      _createElementVNode("header", null, [
+        _createElementVNode("div", null, [
+          _createElementVNode("h2", null, _toDisplayString(hasFilter.value?'当前组合筛选 · 成本明细':'全部成本 · 明细'), 1 /* TEXT */)
+        ]),
+        _createElementVNode("span", null, _toDisplayString(total.value) + " 条", 1 /* TEXT */)
+      ]),
+      (error.value)
+        ? (_openBlock(), _createElementBlock("div", _hoisted_20, [
+            _createTextVNode(_toDisplayString(error.value) + " ", 1 /* TEXT */),
+            _createElementVNode("button", { onClick: loadCosts }, "重试")
+          ]))
+        : (!total.value)
+          ? (_openBlock(), _createElementBlock("div", _hoisted_21, _toDisplayString(busy.value?'加载中…':hasFilter.value?'没有符合条件的成本明细':'暂无已完成的申请'), 1 /* TEXT */))
+          : (_openBlock(), _createElementBlock("div", _hoisted_22, [
+              _createElementVNode("table", _hoisted_23, [
+                _createElementVNode("thead", null, [
+                  _createElementVNode("tr", null, [
+                    (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(columns.value, (label, key) => {
+                      return (_openBlock(), _createElementBlock("th", {
+                        key: key,
+                        class: _normalizeClass({money:key==='amount'})
+                      }, _toDisplayString(label), 3 /* TEXT, CLASS */))
+                    }), 128 /* KEYED_FRAGMENT */))
+                  ])
+                ]),
+                _createElementVNode("tbody", null, [
+                  (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(rows.value, (row, index) => {
+                    return (_openBlock(), _createElementBlock("tr", { key: index }, [
+                      (_openBlock(true), _createElementBlock(_Fragment, null, _renderList(columns.value, (label, key) => {
+                        return (_openBlock(), _createElementBlock("td", {
+                          key: key,
+                          class: _normalizeClass({money:key==='amount'})
+                        }, [
+                          (key==='no')
+                            ? (_openBlock(), _createElementBlock("strong", _hoisted_24, _toDisplayString(row.no), 1 /* TEXT */))
+                            : (key==='amount')
+                              ? (_openBlock(), _createElementBlock("strong", _hoisted_25, _toDisplayString(Number(row.amount).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})), 1 /* TEXT */))
+                              : (_openBlock(), _createElementBlock(_Fragment, { key: 2 }, [
+                                  _createTextVNode(_toDisplayString(row[key]||'—'), 1 /* TEXT */)
+                                ], 64 /* STABLE_FRAGMENT */))
+                        ], 2 /* CLASS */))
+                      }), 128 /* KEYED_FRAGMENT */))
+                    ]))
+                  }), 128 /* KEYED_FRAGMENT */))
+                ])
+              ])
+            ])),
+      (total.value)
+        ? (_openBlock(), _createElementBlock("footer", _hoisted_26, [
+            _createElementVNode("span", null, "第 " + _toDisplayString(page.value) + " / " + _toDisplayString(pages.value) + " 页", 1 /* TEXT */),
+            _createElementVNode("label", null, [
+              _cache[24] || (_cache[24] = _createTextVNode("每页", -1 /* CACHED */)),
+              _withDirectives(_createElementVNode("select", {
+                "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => ((size).value = $event)),
+                disabled: busy.value,
+                onChange: _cache[8] || (_cache[8] = $event => (changePage(1)))
+              }, [...(_cache[23] || (_cache[23] = [
+                _createElementVNode("option", { value: 20 }, "20 条", -1 /* CACHED */),
+                _createElementVNode("option", { value: 50 }, "50 条", -1 /* CACHED */),
+                _createElementVNode("option", { value: 100 }, "100 条", -1 /* CACHED */)
+              ]))], 40 /* PROPS, NEED_HYDRATION */, _hoisted_27), [
+                [
+                  _vModelSelect,
+                  size.value,
+                  void 0,
+                  { number: true }
+                ]
+              ])
+            ]),
+            _createElementVNode("button", {
+              disabled: busy.value || page.value <= 1,
+              type: "button",
+              onClick: _cache[9] || (_cache[9] = $event => (changePage(page.value - 1)))
+            }, " 上一页", 8 /* PROPS */, _hoisted_28),
+            _createElementVNode("button", {
+              disabled: busy.value || page.value >= pages.value,
+              type: "button",
+              onClick: _cache[10] || (_cache[10] = $event => (changePage(page.value + 1)))
+            }, " 下一页 ", 8 /* PROPS */, _hoisted_29)
+          ]))
+        : _createCommentVNode("v-if", true)
+    ], 8 /* PROPS */, _hoisted_19)
+  ]))
+}
+}
+
+})
