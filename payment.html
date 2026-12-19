@@ -5819,6 +5819,12 @@ function filesDialog(filter='',target=''){
   switchTab(ev.key==='Home'?nav[0]:ev.key==='End'?nav[1]:nav.find(button=>button!==ev.target));
  };
  results.onclick=ev=>{
+  const remove=ev.target.closest('[data-a=remove]');
+  if(remove){
+   ev.stopPropagation();
+   if(!dirty&&!remove.disabled)removeSource(remove.dataset.id,null,null,{filter,query:search.value,top:scroller.scrollTop});
+   return;
+  }
   const link=ev.target.closest('[data-ticket-file]');
   if(link){switchTab(nav[1]);reveal(link.dataset.ticketFile,link.hasAttribute('data-ticket-card'))}
  };
@@ -6106,13 +6112,13 @@ function redirectProofs(id,next=''){
   if(key===id)file.proofInvoices[page]=next;
  }
 }
-function removeSource(id,replacement,complete){
+function removeSource(id,replacement,complete,list){
  const f=doc(id);
  if(!canEdit()||!f)return;
  const group=A.items.filter(b=>b.file===id),act=replacement?'替换':'移除';
  if(f.shared&&replacement?.key&&!canLinkInvoice(replacement))return toast('请使用单独的发票文件替换共用发票');
  if(replacement?.key&&replacement.key!==f.key&&!(f.shared&&canLinkInvoice(replacement))&&(Boolean(catalog(replacement.key).bill)!==Boolean(group.length)||group.length>1||f.owner))return toast('该文件用途不同，请单独添加');
- ask(act+'文件',`<p>${e(f.name)}</p>${replacement?'<p>换成 '+e(replacement.name)+'</p>':''}${group.length?'该文件下 '+group.length+' 笔账单的费用将'+(replacement?'重新录入。':'同时移除，补充材料将转为公共附件。'):f.shared?(replacement?'将保留关联的账单，请重新核对票面信息。':'将解除所有账单与这张发票的关联，保留账单及费用。'):'将同步更新材料关联。'}${f.parked?'<p class="amber">暂停计费的原独立事项和明细也会移除。</p>':''}`,'确认'+act,()=>{
+ function applyChange(){
   const index=A.files.indexOf(f);
   if(replacement){
    if(!replacement.key){replacement.pages[0]=f.pages[0];replacement.commercial=f.commercial;replacement.owner=f.owner;replacement.shared=f.shared;replacement.lineId=f.lineId}
@@ -6149,12 +6155,25 @@ function removeSource(id,replacement,complete){
    const valid=row=>!row.info||(row.kind==='replace'?doc(row.info):A.items.some(b=>b.id===row.info));
    A.failedUploads=A.failedUploads.filter(valid);
   }
-  log(null,act+' '+f.name);U.file=null;U.p=1;U.wide=false;
+  log(null,act+' '+f.name);
+  if(list){
+   if(!current()||U.file===id){U.file=current()?.file;U.p=1;U.target=null}
+   render();
+   filesDialog(list.filter);
+   const search=$('.attachment-tools input');
+   search.value=list.query;
+   search.oninput();
+   $('.attachment-scroll').scrollTop=list.top;
+   return;
+  }
+  U.file=null;U.p=1;U.wide=false;
   if(replacement&&group.length)focusItem(A.items.find(b=>b.file===replacement.id).id);
   else if(U.page==='detail'||!A.items.length)go(U.page);
   else focusItem((current()||A.items[0]).id);
   toast('已'+act+'，合计已更新');
- },true)
+ }
+ if(list)return applyChange();
+ ask(act+'文件',`<p>${e(f.name)}</p>${replacement?'<p>换成 '+e(replacement.name)+'</p>':''}${group.length?'该文件下 '+group.length+' 笔账单的费用将'+(replacement?'重新录入。':'同时移除，补充材料将转为公共附件。'):f.shared?(replacement?'将保留关联的账单，请重新核对票面信息。':'将解除所有账单与这张发票的关联，保留账单及费用。'):'将同步更新材料关联。'}${f.parked?'<p class="amber">暂停计费的原独立事项和明细也会移除。</p>':''}`,'确认'+act,applyChange,true)
 }
 
 
