@@ -1863,7 +1863,6 @@ function prefillTests(incoming){
  if(!A.title)A.title=incoming.length===1?first.title:'航空服务费用汇总';
  if(!A.due&&incoming.length===1)A.due=first.fields[2][1]||'';
  if(!A.supplier&&!A.payee&&!A.bank&&!A.account)Object.assign(A,supplierFields(payees.size===1?first.issuer:testPayee));
- if(!A.note)A.note=incoming.length===1?'按所附账单结算。':'按币种汇总，提交前请核对账单与发票关联。';
 }
 function testNotes(s){
  const messages=[s.simulated?`${s.simulated} 笔金额为演示补填。`:'',s.note].filter(Boolean);
