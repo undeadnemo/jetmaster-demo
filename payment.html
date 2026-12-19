@@ -2499,7 +2499,7 @@ function header(){if(U.page==='home')return '';
   <strong>核对费用</strong><span class="truncate desk-title">${e(A.title||'新付款申请')}</span><i></i>${attachmentEntry()}
  </header>`;
  return `<header class="mast row">
- ${U.page!=='home'?btn('home',ic('arrow-left',16)+'返回列表','soft return-list'):''}
+ ${deskOpen?btn('go',ic('arrow-left',16)+'返回审批详情','soft','review'):btn('home',ic('arrow-left',16)+'返回列表','soft return-list')}
  ${U.page==='detail'&&isNewDocument()?'<h1 class="create-title" style="margin:0;font-size:18px;font-weight:650">新建付款申请</h1>':''}
  ${deskOpen?`<span class="desk-name">核对费用</span><span class="truncate desk-title">${e(A.title||'新付款申请')}</span>${attachmentEntry()}`:''}
  <i></i>
