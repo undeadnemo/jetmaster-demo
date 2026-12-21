@@ -1,0 +1,2237 @@
+<!doctype html><html lang="zh-CN"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>费用报销 · 按人核标版</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#173139;font:14px/1.55 system-ui,"PingFang SC",sans-serif}header,main,footer,.row{display:flex;align-items:center;gap:12px}header{background:white;border-bottom:1px solid #dce6e8;padding:14px 4%}header b{font-size:17px}svg{width:32px;fill:#087966}main{display:block;max-width:1110px;margin:24px auto;padding:0 16px}article,dialog{background:white;border:1px solid #dce6e8;border-radius:14px;box-shadow:0 6px 24px #183a4306}section,footer{padding:18px 24px}section+section,footer{border-top:1px solid #e1e9eb}h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:16px}small,.dim{font-size:13px;color:#627982}i{flex:1}button,select,input{font:inherit;color:inherit;border:1px solid #cedde1;background:white;padding:7px 12px;border-radius:7px;cursor:pointer}button:hover{border-color:#398bf2;color:#126bce}.primary{background:#3185ee;color:white;border-color:transparent;font-weight:600}.primary:hover{background:#1768cd;color:white}.link{color:#1978e9;border:0;padding:6px;background:transparent}.tag{font-size:12px;background:#e3f5ef;color:#067661;padding:3px 9px;border-radius:5px}.route{background:#f3f8f8;margin-top:16px;padding:14px 16px;border-radius:9px;flex-wrap:wrap}.route b{font-size:16px}.tabs{display:flex;gap:4px;background:#f0f4f6;border-radius:9px;padding:4px}.tabs button{background:none;border:0;padding:6px 14px}.tabs .on{background:white;color:#136ddc;box-shadow:0 1px 5px #102c421a;font-weight:650}.tools{flex-wrap:wrap}#hint{margin:12px 0}.scroll{overflow:auto;border:1px solid #dce6e8;border-radius:9px}table{width:100%;border-collapse:collapse;min-width:695px;text-align:center;font-variant-numeric:tabular-nums}th{font-size:13px;color:#516b75;font-weight:550;background:#f5f8fa}td,th{padding:10px 5px;border-bottom:1px solid #e6edef}tr:last-child td{border:0}td:first-child,th:first-child{text-align:left;padding-left:15px}td:last-child,th:last-child{text-align:right;padding-right:16px}td small{display:block;font-size:12px}td select{padding:4px;border:0;background:#f2f6f7;font-size:13px}.cell{background:#eff9f6;border:1px solid #cce9df;width:100%;min-width:68px;padding:6px 2px;font-weight:600;color:#087660}.cell small{font-weight:400;color:#518679}.empty{background:white;color:#94a8ae;border:1px dashed #d4dfe2;height:51px;font-size:18px}.cell:hover{background:#ebf4ff;border-color:#69a8ff}.sum{font-size:22px;color:#007964;font-weight:bold}.summary{background:#f5f9fa;border-radius:9px;padding:12px 18px;margin-top:16px;justify-content:space-between;flex-wrap:wrap}.summary b{display:block;font-size:17px}.summary div:last-child{text-align:right}dialog{padding:22px;width:min(420px,96vw);color:inherit;box-shadow:0 20px 80px #09293732}dialog::backdrop{background:#102c3960}dialog .row{margin:12px 0}dialog input{width:65px;text-align:center;padding:6px}dialog p{margin:10px 0}dialog button{padding:6px 11px}#error{color:#ba4b0c}footer{flex-wrap:wrap}details{margin-top:14px}summary{cursor:pointer;color:#526f79}#calc{line-height:2}button:disabled{opacity:.45;cursor:default}@media(max-width:880px){section,footer{padding:14px}main{margin:12px auto;padding:0 8px}.row{gap:8px}.tools button{font-size:13px;padding:6px}.route{padding:10px}td{padding:8px 3px}}
+.person{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #dee7eb;border-radius:8px;margin:8px 0;cursor:pointer}.person:has(:checked){background:#eff9f6;border-color:#a5dacf}.person input,dialog input[type=checkbox]{width:16px;height:16px;accent-color:#087966;vertical-align:middle}#box{max-width:96vw}</style>
+<style>
+main{max-width:1190px}body{font-variant-numeric:tabular-nums}section{padding:19px 24px}.row{flex-wrap:wrap}.tabs{max-width:100%;overflow:auto;white-space:nowrap}h2{font-size:22px}h3{margin:0}td,th{padding:11px 9px}td small{margin-top:3px}.left{text-align:left}td.num,th.num{text-align:right}tr.selected{background:#eff9f6;box-shadow:inset 3px 0 #087966}.name{color:#1466c3;font-weight:650;padding:0}.selected .name,.green{color:#067662}.warn,.warn small{color:#ac480e}.cell.warn{border-color:#f3c8a5;background:#fff6eb}.line{margin:21px 0 12px}.ledger{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #dce6e8;border-radius:9px;overflow:hidden}.day{padding:14px 16px;min-width:0}.day+.day{border-left:1px solid #e1eaec}.day .row{gap:6px}.entry{display:flex;align-items:center;width:100%;border:0;background:none;padding:7px 0;font-size:13px;text-align:left}.entry:hover{color:#136ddc;text-decoration:underline}.day .row:first-child{padding-bottom:9px;margin-bottom:4px;border-bottom:1px solid #e1eaec}.day.off{background:#f7f9fa;color:#78909a}.entry span{margin-left:auto}.quiet{color:#58717b;font-size:13px}.route{margin-top:12px}.route b{font-size:14px}.hint{margin-top:9px}.amount{font-size:16px}.cell{min-height:56px;padding:7px}.sum{font-size:21px}.empty{color:#607e87}dialog{width:min(480px,96vw)}dialog input[type=number]{width:110px}dialog select{max-width:100%}button:focus-visible{outline:3px solid #7cbafa}dialog .row:last-child{margin-bottom:0}.person:has(:disabled){background:#f6f8f9;color:#778c94;cursor:default}#box{max-height:93vh}.upload{position:relative}.file{overflow-wrap:anywhere;max-width:250px}footer small{flex-basis:100%}.dim{line-height:1.7}.ruler{border-top:1px solid #e1e9eb;margin:15px 0}.scroll table{min-width:780px}table.compact{min-width:580px}
+@media(max-width:880px){.ledger{grid-template-columns:repeat(2,1fr)}.day{border:1px solid #e1eaec;padding:10px}section{padding:14px}.tabs button{padding:6px 10px}header{gap:6px;flex-wrap:wrap}header small{font-size:11px}h2{font-size:19px}.tools i{display:none}}
+@media(max-width:540px){.ledger{grid-template-columns:1fr}header svg{width:22px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#f4f8f9;min-width:84px}.tabs{width:100%;justify-content:space-between}.tools .tabs button{padding:6px}.route i{display:none}.route{gap:8px}.line{margin-top:15px}}
+</style>
+<style>
+main{max-width:1270px;margin:16px auto}body{background:#f2f6f7}section{padding:16px 22px}h2{font-size:19px}button,input,select{border-radius:6px}input,select{min-width:0;max-width:100%;padding:7px 8px}input[type=checkbox]{accent-color:#087966;width:16px;height:16px;vertical-align:middle}
+.steps{display:flex;gap:16px;align-items:center}.steps button{border:none;display:flex;gap:9px;align-items:center;color:#536c75;padding:5px 0}.steps b{display:grid;place-items:center;background:#eaf0f2;border-radius:50%;width:25px;height:25px;font-size:13px}.steps .active{color:#087966;font-weight:650}.active b{background:#087966;color:white}.steps span{width:44px;border-top:1px solid #cedde1}
+.base{display:grid;grid-template-columns:1fr 1.65fr 1.2fr 1.2fr;gap:16px;margin-top:14px}label.field{font-size:13px;color:#526c75;display:grid;gap:5px}label.field>*{font-size:14px;color:#173139;width:100%;text-align:left}.line{margin:0 0 12px}.summary{display:flex;gap:16px}.grid input,.grid select{background:#f7f9fa;border-color:transparent;font-size:13px;padding:5px}.grid input:hover,.grid select:hover{border-color:#80bcef}.grid td{padding:5px}.grid th{white-space:nowrap}.steps{flex-shrink:0}.grid td:first-child{padding-left:13px}.grid td:last-child{padding-right:12px}.grid{min-width:980px}.grid input[type=datetime-local]{width:174px}.grid button{font-size:13px}.grid .link{padding:3px}.num{white-space:nowrap}.sub{font-size:12px;color:#607781}.soft{border:0;background:#eef5f7;color:#335963}.err{background:#fff2e7}.hint{margin:10px 0 0}.lab{font-size:12px;color:#647983;font-weight:400}.wrap{overflow-wrap:anywhere}footer{padding:15px 22px;position:relative;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 -4px 12px #15313b05;z-index:2}.primary{padding:9px 18px}dialog{width:min(540px,96vw)}dialog.wide{width:min(770px,96vw)}dialog input{width:auto}dialog .base{grid-template-columns:1fr 1fr;gap:12px}dialog h3{margin-bottom:14px}dialog .person{margin:0;padding:8px 10px}.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;margin:10px 0}.people label{font-size:13px}.people small{font-size:11px}.alloc{border-top:1px solid #dde8eb;margin-top:12px;padding-top:8px}.alloc .row{margin:5px 0}.alloc input[type=number]{width:112px}.drop{border:1px dashed #93b8cc;background:#f6fafc;padding:13px;text-align:center;display:block;border-radius:8px;cursor:pointer;color:#1767bb}.drop:hover,.drag{background:#e4f2ff}.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;font-size:13px;background:#eff5f8;border-radius:6px;max-width:100%;overflow-wrap:anywhere}.chip button{padding:0;background:none;border:none}.cell{min-height:51px;font-size:14px}.cell.empty{font-size:18px}.cell small{font-size:12px;color:#477163}.cell:disabled{border:none;background:#f6f8f9;color:#72848a}.line small{font-size:13px}.notice{color:#9a460e;background:#fff6eb;padding:10px 12px;margin-top:10px;border-radius:7px;font-size:13px}.ticket td:first-child{max-width:260px;overflow-wrap:anywhere}.ticket{min-width:680px}.filebar{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap}.amount{white-space:nowrap}.row{gap:10px}.subtle{border:0;color:#63777e;padding:4px}.subtle:hover{color:#a43e1d}.inline{display:inline-flex;gap:5px;align-items:center}.hint a{color:#136ddc}
+@media(max-width:800px){.base{grid-template-columns:1fr 1fr;gap:8px}.steps{width:100%;justify-content:space-between;gap:4px}.steps span{width:12px}.steps button{gap:4px;font-size:13px}.steps b{width:20px;height:20px}section,footer{padding:12px}.sum{font-size:18px}footer{position:static}.grid td:first-child,.grid th:first-child{position:sticky;left:0;background:#f5f9fa;min-width:76px}.alloc .row{gap:5px}dialog{padding:14px}.summary{gap:8px}.steps+ i{display:none}h2{font-size:17px}.line{gap:6px}}
+</style>
+<style>
+main{max-width:1260px}
+#selection:empty{display:none}
+#selection section{border-top:1px solid #dce6e8;padding-top:21px;padding-bottom:22px}
+#selection .scroll{max-height:70vh}
+.plan{width:100%;min-width:100%;border-collapse:separate;border-spacing:0}
+.plan th,.plan td{white-space:nowrap;text-align:center;padding:6px 10px}
+.plan .who,.plan .count{width:155px}
+.plan .who{position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 #dae5ea}
+.plan thead{position:sticky;top:0;z-index:3}
+.plan th.who{background:#f5f8fa}
+.plan th{font-weight:600;height:40px}
+.plan .who,.plan tr .count{text-align:center;padding:5px 10px}
+.plan label{display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.plan input[type=checkbox]{margin:0;cursor:pointer;accent-color:var(--tone)}
+.plan label:has(:disabled){opacity:.55;cursor:default}
+.plan .pick{padding:0;min-width:96px;color:#789198}
+.plan .pick label{min-height:35px}
+.plan .pick.on,.plan th.date{background:var(--tint)}
+.plan th.date{color:var(--tone)}
+.plan tbody tr:hover td{background:#edf5f7}
+.plan td.pick label:hover{background:#dfeef7}
+.plan .count{font-size:13px;border-left:1px solid #dce6e8}
+.plan .tally td{background:#f5f8fa;color:#516b75;font-size:13px;padding:9px 4px}
+.plan .link{padding:0}
+.plan .who b{display:inline-block;margin-left:22px}
+.plan .pick small{font-size:12px}
+.plan td.amountCell{white-space:nowrap;min-width:115px}
+.plan td.amountCell .num{font-weight:650}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.roster li{display:flex;align-items:center;border-radius:6px;background:#eff5fa;max-width:100%;padding:0 4px 0 10px}
+.roster button{border:none;background:none;padding:5px 2px;font-size:14px;color:#23455a;font-weight:500;overflow-wrap:anywhere}
+.roster .dismiss{padding:4px 6px;color:#71858f;font-size:16px}
+.roster button:hover{color:#106bcf}.roster .dismiss:hover{color:#af3515}
+#box.chooser{width:min(636px,96vw);padding:25px 24px 22px;border-radius:10px;border:0;color:#242b34;max-height:96dvh}
+#box.chooser h3{margin:0 0 20px;font-size:17px}
+.chooser .panes{height:clamp(280px,57vh,422px);display:grid;grid-template-columns:1fr 1fr;border:1px solid #cfd6de;border-radius:7px;overflow:hidden}
+.chooser .pane{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.chooser .pane+.pane{border-left:1px solid #d7dde3}
+.chooser .search{display:flex;align-items:center;gap:6px;border:1px solid #cfd6de;border-radius:6px;margin:16px 16px 0;padding:0 10px}
+.chooser .search:focus-within{border-color:#265fff;box-shadow:0 0 0 1px #265fff}
+.chooser .search input{outline:none;width:100%;padding:6px 0;border:0;text-align:left;cursor:text}
+.chooser svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;fill:none;flex:none}
+.chooser .search svg{color:#686f7b}
+.crumbs{display:flex;align-items:center;gap:7px;padding:9px 16px;color:#707683;font-size:14px;flex-wrap:wrap}
+.crumbs span:last-child{color:#252c34}
+.chooser button.link{padding:2px 4px;color:#235fe9}
+.chooser .crumbs button{padding:0}
+.chooser .directory{overflow:auto;flex:1;padding:0 8px 8px;min-height:0;overscroll-behavior:contain}
+.chooser .contact{display:flex;align-items:center;gap:7px;border-radius:5px;padding:8px;min-height:46px}
+.chooser .contact:hover{background:#f0f3f6}
+.chooser .contact label,.chooser .identity{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;min-width:0;overflow-wrap:anywhere}
+.chooser .identity{cursor:default}
+.chooser .contact label:has(:disabled){color:#87919a;cursor:default}
+.chooser .contact small{font-size:12px;color:#84919d}
+.chooser .contact input{accent-color:#2569eb;margin:0;flex:none}
+.chooser .avatar{width:32px;height:32px;border-radius:50%;background:#e5efff;color:#2864ad;display:inline-grid;place-items:center;flex:none;font-size:13px}
+.chooser .avatar.dept{background:#5f63f8;color:white}
+.chooser .person-label{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.chooser .person-label small{display:block;margin-top:2px}
+.chooser .count{margin:20px 16px 12px;font-size:15px}
+.chooser .contact .remove{background:none;color:#778591;border:none;padding:1px 6px;font-size:18px}
+.chooser .contact .remove:hover{color:#d33e26}
+.chooser .picker-actions{display:flex;align-items:center;gap:12px;margin-top:22px}
+.chooser .picker-actions button{padding:5px 13px;min-width:78px}
+.chooser .picker-actions .primary{background:#2069e8;font-weight:500}
+.chooser .picker-actions button:disabled{opacity:1;background:#babfc5;color:white}
+.chooser .import-area{padding:15px;overflow:auto}
+.chooser .import-area textarea{border:1px solid #cbd6de;border-radius:6px;resize:vertical;width:100%;padding:8px;font:inherit;min-height:115px}
+.chooser .import-area select{width:100%}
+.chooser .import-area .row{margin:10px 0}
+.chooser .no-match{padding:12px;color:#647481;line-height:1.8}
+@media(max-width:560px){
+ #box.chooser{padding:15px 10px}.chooser .panes{grid-template-columns:54% 46%;height:60dvh}
+ .chooser .directory{padding:0 3px 5px}.chooser .contact{padding:7px 4px;gap:3px;min-height:42px;font-size:13px}
+ .chooser .contact label,.chooser .identity{gap:5px}.chooser .avatar{width:24px;height:24px}
+ .chooser .dept{display:none}.chooser .search{margin:10px 7px 0;padding:0 5px}
+ .chooser .crumbs,.chooser .import-area{padding:8px 6px;font-size:12px}.chooser .count{margin:15px 9px}
+ .chooser .picker-actions{gap:6px;margin-top:13px}.chooser .picker-actions button{min-width:56px;padding:6px 9px}
+ .chooser .contact button.link{font-size:12px;flex:none}.chooser .key{display:none}
+}
+.suggest{color:#117962;font-size:13px}
+@media(max-width:700px){.plan .pick{min-width:78px}.plan .who,.plan .count{min-width:85px}.plan .who b{margin-left:0}.jump{gap:10px}.jump button{font-size:13px}}
+</style>
+<style>
+#rt{display:grid;grid-template-columns:22% 17% minmax(0,1fr) 25%;min-height:0;flex:1;border-block:1px solid var(--edge);font-size:14px}
+#rt>*{min-width:0;overflow:auto;padding:18px}
+#rt aside{background:#f7fafa}
+#rt aside:last-child{display:flex;flex-direction:column;border-left:1px solid var(--edge);padding:0;overflow:hidden}
+#rt h3{font-size:16px;margin:0}
+#rt details{padding:16px 0 10px;border-bottom:1px solid var(--edge);margin-bottom:8px}
+#rt summary{cursor:pointer;font-weight:600}
+#rt details>small{display:block;margin:4px 0 10px 16px}
+#rt [data-rt=go]{width:100%;background:transparent;color:inherit;text-align:left;display:flex;gap:8px;align-items:center;padding:11px 8px;font-size:13px;white-space:normal}
+#rt details>[data-rt=go]{margin-left:18px;width:calc(100% - 18px)}
+#rt [data-rt=go].hover{background:#1677e8;color:white;outline:none}
+#rt [data-rt=go].hover small{color:white}
+#rt #rt-pool .rt-doc.row{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px;margin-top:8px}
+#rt #rt-pool .rt-doc.row .rt-file{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+#rt .compactBill{display:flex;gap:12px;align-items:center;padding:13px 0}
+#rt .compactBill>div{flex:1;min-width:0}
+#rt .compactBill .rt-file{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#rt .compactBill .row{gap:6px}
+#rt .compactBill .money{font-weight:650;color:var(--ink);white-space:nowrap;padding:4px}
+#rt .compactBill .backFile{padding:2px 5px}
+@media(hover:hover){#rt .compactBill:not(:hover):not(:focus-within) .backFile{opacity:0}}
+#rt .rt-tools button:disabled{opacity:.45;cursor:default}
+#rt .rt-item.dragging{opacity:.45}
+#rt [data-rt=go] span{flex:1}
+#rt [data-rt=go]:hover,#rt [data-rt=go].chosen{background:#e2efff;color:#156bce}
+#rt section{border-left:1px solid var(--edge);padding:20px 24px}
+#rt .row{gap:8px;flex-wrap:wrap}
+.rt-drop,.rt-empty{text-align:center;padding:10px;border:1px dashed #bdd2dc;border-radius:7px;margin:16px 0;color:#60777f;font-size:13px}
+#rt .rt-types{border-left:1px solid var(--edge);background:white}
+#rt .rt-types [data-cat]{white-space:normal;text-align:left;overflow-wrap:anywhere}
+#rt .rt-types h3{margin-bottom:14px}
+#rt .rt-types button{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;width:100%;color:inherit;background:transparent;font-size:14px;padding:8px 10px;font-weight:600}
+#rt .rt-types button:hover{background:#f1f6fa}
+#rt .rt-types button[aria-pressed=true]{background:#e4f0ff;color:#1166c9}
+#rt .rt-types button.hover{background:#cde6ff}
+#rt .rt-types button+button{margin-top:5px}
+#rt .rt-types button small{color:inherit;font-weight:400}
+#rt section .rt-list-title{margin:6px 0 12px;color:#59727b;font-size:13px;overflow-wrap:anywhere}
+#rt .rt-item .row{flex-wrap:nowrap}
+#rt .rt-item .rt-file{font-size:14px;color:#173139}
+#rt .rt-item .text{padding:0;font-size:12px}
+#rt .rt-item .rt-meta{font-size:12px;color:#627883;margin-left:18px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+@media(max-width:1050px){#rt .rt-types button{padding:8px 4px;font-size:13px}}
+#rt .rt-item[draggable=true]{cursor:grab;position:relative;padding-left:22px}
+#rt .rt-item>.gm-grip{position:absolute;left:0;top:16px;cursor:grab}
+#rt .rt-item:hover>.gm-grip{color:var(--pine)}
+#rt [data-drop].rt-target{outline:2px dashed #4f9d8e;outline-offset:-3px;background-color:#effaf7}
+#rt .gm-grip{display:inline-block;user-select:none}
+#rt .gm-grip:active{cursor:grabbing}
+#rt [data-drop].rt-target.hover{background:#86eaca38;color:var(--pine);outline:1px dashed #4f9d8e;box-shadow:inset 0 0 0 2px var(--pine)}
+#rt [data-drop].rt-target.hover small{color:inherit}
+.rt-item{border-top:1px solid #e7edef;padding:10px 0;line-height:1.8}
+.rt-item>small{display:inline-block;margin-right:16px}.rt-item>.row>span{max-width:45%;overflow-wrap:anywhere}
+#rt .rt-file{display:block;min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;padding:3px 0;background:transparent;color:#435e6b;font-weight:500;font-size:13px}
+#rt .rt-file:hover{color:#1677ef;text-decoration:underline}
+.rt-file svg{vertical-align:middle}
+.rt-tools{display:grid;gap:9px;padding:16px;border-bottom:1px solid var(--edge)}
+.rt-tools select{flex:1;min-width:0;font-size:13px}
+.rt-pool{overflow:auto;padding:0 14px}
+.rt-doc{background:white;border:1px solid var(--edge);margin:10px 0;padding:10px;border-radius:7px;overflow-wrap:anywhere}
+.rt-doc:has(:checked),#rt .hover{outline:2px solid #4494ee;background:#eff6ff}
+.rt-doc[draggable=true]{cursor:grab}
+main:has(#rt){max-width:1490px}
+#body:has(#rt){--edge:#dce6e8;--pine:#087966}
+#rt{height:clamp(490px,calc(100dvh - 315px),870px);grid-template-columns:21% 14% minmax(0,1fr) 26%;border-bottom:0}
+#rt button{border:0}
+#rt [data-rt=go]{padding:9px 10px;margin:1px 0;font-size:14px}
+#rt [data-rt=go] span{overflow-wrap:anywhere}
+#rt [data-rt=go].chosen{font-weight:600}
+#rt [data-rt=go] small{font-size:12px}
+#rt-trip h4 + [data-rt=go] span{white-space:pre-line}
+#rt-trip .rt-trip-legs{margin-left:18px;padding-left:6px;border-left:1px solid var(--edge)}
+@media(max-width:1120px){#rt-trip .rt-trip-legs{margin-left:10px;padding-left:4px}}
+#rt h4{margin:14px 0 5px;padding:12px 6px 0;border-top:1px solid var(--edge);color:#607985;font-size:12px}
+#rt aside h3{margin-bottom:12px}
+#rt .rt-tools h3{margin:0;font-size:15px}
+#rt .rt-tools .row{gap:7px}
+#rt .rt-tools input{width:100%;font-size:13px}
+#rt .rt-tools select{padding:7px}
+#rt .rt-tools .link{padding:0;font-size:13px}
+#rt .rt-pool{flex:1;padding-bottom:14px}
+#rt .rt-pool .rt-doc{display:block}
+#rt .rt-file,#rt .rt-item .rt-file{font-weight:600}
+#rt .rt-meta .text{color:#1479ef;background:none}
+#rt .rt-doc small{display:block;font-size:12px;margin-top:6px}
+#rt input[type=checkbox]{flex:none;accent-color:#247de4}
+#rt .rt-doc .row{flex-wrap:nowrap}
+.rt-top,.rt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 18px}
+.rt-top{border-top:1px solid var(--edge)}
+.rt-bar{padding:7px 18px;background:#f8fbfc;border-top:1px solid var(--edge);font-size:13px;color:#607985}
+.rt-bar .link{padding:3px}
+.rt-top h2{font-size:17px}
+.rt-blue{background:#e6f1ff;color:#1269d4;border:0;font-weight:600;padding:7px 11px;font-size:13px}
+.rt-top .primary{font-size:14px;padding:8px 13px}
+.rt-top .link,.rt-top .subtle{font-size:13px}
+.rt-top svg,#rt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;vertical-align:-3px;flex:none}
+#rt .rt-meta{margin:2px 0 0!important;line-height:1.6}
+#rt .rt-item{padding:12px 0;overflow-wrap:anywhere}
+#rt .rt-item .row b{font-size:14px;flex:1;line-height:1.5}
+#rt .rt-item .amount{font-size:14px;font-weight:600}
+#rt .rt-line{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+#rt .rt-line .link{padding:2px;font-size:12px}
+#rt .rt-file:hover{color:#1269d4}
+#rt .rt-line .rt-file{font-weight:500;font-size:13px;color:#385261}
+#rt .gm-grip{width:10px;height:16px;background:radial-gradient(circle,#849aa6 1.2px,transparent 1.6px) 0 0/5px 5px;cursor:grab;flex:none}
+#rt .rt-empty{padding:24px 12px;line-height:1.9;margin-top:12px}
+#rt .rt-empty button{display:block;margin:10px auto 0}
+#rt .rt-tools small{font-size:12px}
+#rt .rt-line[draggable=true]{cursor:grab}
+#rt .rt-item .rt-proof{color:#1677de;font-size:12px;background:none;padding:2px}
+#rt .rt-empty .link{font-size:13px}
+#rt .pool-flag{color:#1572dd}
+#rt .rt-doc [type=checkbox]:disabled{opacity:.6}
+#rt .rt-types button small{font-size:12px}
+#rt [data-drop].hover{outline:2px dashed #2583da;background:#eaf5ff}
+#rt .rt-dest{margin-top:12px}
+#rt #rt-documents{padding:16px 20px}
+#rt #rt-topline{margin-bottom:10px}
+body:has(.rt-big){overflow:hidden}
+.rt-big{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:#fff}
+.rt-big #rt{height:auto;flex:1}
+.rt-big .rt-top{border:0}
+#rt-status{color:#096c59}
+.rt-choices{display:grid;gap:6px;margin-block:15px}
+.rt-choices button{text-align:left}
+@media(max-width:1120px){#rt{grid-template-columns:19% 16% minmax(0,1fr) 28%}#rt>*,#rt #rt-documents,.rt-tools{padding:11px}#rt .rt-pool{padding:0 10px}#rt .rt-types button{font-size:13px;padding-inline:6px}.rt-top{gap:6px;padding:10px}.rt-top button{padding:7px}.rt-top h2{font-size:15px}}
+@media(max-width:900px){#rt{grid-template-columns:1fr 1fr;height:auto;display:grid;overflow:auto}#rt>aside:first-child,#rt>aside.rt-types{max-height:260px}#rt #rt-documents,#rt>aside:last-child{border-top:1px solid var(--edge);min-height:350px;max-height:500px}#rt .rt-pool{overflow:auto}.rt-big{overflow:auto}.rt-big #rt{flex:none;overflow:visible}}
+@media(max-width:630px){#rt #rt-documents,#rt>aside:last-child{grid-column:1/-1;min-height:0;max-height:425px}.rt-top{gap:5px}.rt-top i{flex-basis:20%}.rt-bar{padding:9px 12px;gap:4px}.rt-big .rt-top i{display:none}.rt-top .primary,.rt-top .rt-blue{font-size:12px}#rt [data-rt=go]{font-size:13px;padding:8px 5px}.rt-top h2{width:100%}}
+
+</style>
+<style>
+:root{--ink:#162f37;--dim:#60757c;--edge:#dfe6e8;--pine:#087761;--deep:#0d363d;--mist:#e6f5f0;--paper:#f3f6f7;--warm:#aa5015;--split:55%;font:14px/1.55 "Inter","SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+
+body{background:#f3f6f8;font:14px/1.55 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#172f39}
+:root{--blue:#176fdb;--sky:#eaf3ff;--edge:#dce5ea}
+button,a,input,select{font:inherit}button{cursor:pointer}button:hover,a:hover{color:#0b58b6}button,a{transition:background .14s,color .14s}button:focus-visible,a:focus-visible{outline:2px solid #3492ff;outline-offset:2px}
+a{text-decoration:none;color:var(--blue)}.ico,.auditHead svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+#mast{height:62px;padding:0 clamp(18px,3vw,56px);display:flex;gap:18px;flex-wrap:nowrap;position:sticky;top:0;z-index:5}
+.brand,.back,.muted,.old,.local,.primary,.soft,.outline,.flag,h2,.find,.twist{display:inline-flex;align-items:center;gap:7px}
+.brand{gap:10px;color:var(--ink);white-space:nowrap}.brand svg{width:31px}
+.local,.muted,.old{font-size:13px;color:#647884;white-space:nowrap}
+#mast .muted,.local{border-left:1px solid var(--edge);padding-left:18px}
+.back,.soft,.outline,.primary{border-radius:6px;border:1px solid transparent;background:var(--sky);color:var(--blue);font-weight:550;padding:7px 13px;font-size:13px}
+.outline{background:white;color:#335260;border-color:#d0dce2}
+.primary{background:#3086ee;color:white}.soft:hover,.back:hover{background:#dceaff}.primary:hover{background:#116ed5;color:white}
+.link{font-weight:500;color:var(--blue);font-size:13px}.subtle{font-size:13px;color:#566d7a}
+h1,h2,h3{margin:0}h1{font-size:20px;line-height:1.4;letter-spacing:0}h2{font-size:16px;gap:8px}h3{font-size:14px}h2 .ico{color:var(--pine)}
+#main{max-width:1520px;margin:20px auto 100px;padding:0 clamp(18px,3vw,52px)}
+#listhead{margin:30px 0 19px;gap:14px}#listhead h1{font-size:24px}
+.panel{background:white;border-radius:10px;border:1px solid var(--edge);box-shadow:0 3px 8px #183a4303;overflow:hidden;min-width:0}
+.listtools{padding:16px 22px;gap:12px}
+nav{display:flex;gap:5px;align-items:center}#states button{border:0;display:flex;align-items:center;gap:8px;padding:8px 16px;color:#435964;background:white;font-weight:550}
+#states button.on,#states button:hover{background:var(--sky);color:#176fdb}
+#states small{font-size:12px;color:inherit}
+.find{color:#81919e;border:1px solid #d3dfe6;padding-left:12px;border-radius:6px}.find input{width:220px;border:none;outline:none;padding:8px 6px;cursor:text}
+.find:focus-within{border-color:var(--blue)}.listtools select{font-size:13px;height:38px;min-width:122px}
+.sheet{max-width:100%;overflow:auto}
+.sheet table{text-align:left;width:100%}
+.sheet th,.sheet td{padding:11px 14px;white-space:nowrap;text-align:left}
+.sheet th{background:#f5f8fa;color:#526979;font-size:13px;font-weight:550;border-block:1px solid #e2eaee}
+.sheet td{border-bottom:1px solid #e6edf0}.docs td,.docs th{padding:19px 16px}.docs th{padding-block:13px}
+.docs :is(th,td):first-child,.audit :is(th,td):first-child{padding-left:23px}
+.docs :is(th,td):last-child,.audit :is(th,td):last-child{text-align:right;padding-right:23px}
+.docs :is(th,td):nth-child(5),.audit :is(th,td):nth-child(5){text-align:right}
+.docs :is(th,td):nth-child(6){text-align:center}
+.docs td:first-child b{font-size:15px;display:block;margin-bottom:4px}
+.docs .row{flex-wrap:nowrap;gap:14px}.docs strong{font-size:16px}.docs tbody tr{cursor:pointer}
+.docs tbody tr:hover,.matrix tbody tr:hover,.group:hover{background:#f7fbff}.docs td small{color:#738591}
+.square{display:grid;place-items:center;background:#eaf3ff;color:#2079df;width:42px;height:42px;border-radius:10px;flex:none}
+.square .ico{width:22px;height:22px}.teal{color:#00866e;background:#e5f6f0}
+.flag{font-size:12px;font-weight:550;color:#067962;background:#e7f6ef;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.blue{color:#1c70cc;background:#eaf3ff}.gold{color:#ac500c;background:#fff1e1}
+.listfoot{padding:14px 24px;border-top:1px solid var(--edge)}
+.topgrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,315px);gap:16px;margin-bottom:16px}
+.leftcol{display:flex;flex-direction:column;gap:14px;min-width:0}.heading,.business,.pay{padding:16px 20px}
+.business{flex:1}.facts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-top:9px;color:#5d7380;font-size:13px}
+.facts>*{padding:0 14px;border-left:1px solid var(--edge)}.facts>*:first-child{border:0;padding-left:0}.facts b{color:#1b3744;font-weight:550}
+.facts>b{font-size:15px}.business .sheet{border:1px solid var(--edge);border-radius:7px;margin-top:12px}
+.business th{border-top:0}.business table{min-width:575px;font-size:13px}.business .matrix :is(td,th){padding:9px 13px}.business tr:last-child td{border:0}
+.business .matrix :is(td,th):last-child{text-align:right}.business .matrix button{padding:0}.blurb{color:#617982;margin-top:7px;font-size:13px}
+.edge,#travelers{border-top:1px solid #e4ebee;margin-top:15px;padding-top:13px}
+#travelers .row{margin-bottom:8px}.delta{margin-top:10px;color:#657985;font-size:13px}
+.rail{display:flex;flex-direction:column}.totalbox{padding:15px 20px;background:#0d373f;color:white}.totalbox small{color:#bbd5db}.totalbox strong{display:block;font-size:25px;font-weight:650}
+.moneylines{padding:9px 18px}.moneylines .row{padding:4px 0;font-size:13px;color:#506774}.moneylines b{color:#1c3643}
+.attention,.clear{margin:0 16px 14px;text-align:left;border:0;background:#fff4e6;color:#ae5009;font-size:13px}.clear{background:#eaf7ef;color:#057e63}
+.flow{padding:14px 19px;border-top:1px solid var(--edge)}.flow .row{margin-bottom:10px}
+.node{display:flex;align-items:center;font-size:13px;position:relative;height:31px;padding-left:19px}
+.node:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;background:white;border:2px solid #cad7e3;border-radius:50%;z-index:1}
+.node:nth-child(2):before{border-color:#2985ee;background:#2985ee}
+.node:not(:last-child):after{content:"";height:25px;border-left:1px dashed #cbd6e1;position:absolute;top:18px;left:4px}
+.node small{font-size:12px;color:#718896}
+.auditHead,.views{padding:13px 19px}.views{border-top:1px solid var(--edge);padding-block:9px;font-size:13px}.views nav button{padding:6px 12px}.views label{color:#536977}
+.audit{margin:0 0 16px}.audit .sheet table{min-width:820px;table-layout:fixed;font-size:13px}
+.audit th:first-child{width:23%}.audit th:nth-child(2){width:17%}.audit th:nth-child(3){width:24%}.audit th:nth-child(5){width:12%}.audit th:last-child{width:80px}
+.audit td,.twist,.filelink{white-space:normal;overflow-wrap:anywhere}
+.filelink,.twist{display:block;text-align:left;border:0;background:transparent;padding:2px 0;color:var(--blue);font-size:13px}
+.twist{color:var(--ink);font-weight:650;font-size:14px}.group{background:#f8fbfc;cursor:pointer}.group td{padding-block:9px}
+.lineitem td:first-child{padding-left:44px}.audit .lineitem td{vertical-align:top}
+#bottom{position:fixed;bottom:0;left:0;right:0;background:white;z-index:4;box-shadow:0 -1px 12px #172f3810}
+.bar{padding:12px 3vw;border-top:1px solid var(--edge)}.bar b{font-size:19px;color:var(--pine)}.bar .primary,.bar .soft{font-size:14px;padding:9px 18px}
+#toast:not(:empty){position:fixed;top:74px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:7px;background:#133a40;color:white;z-index:20}
+#layers{max-height:94dvh;width:min(1440px,96vw);max-width:98vw;padding:0;border:none}
+@media(max-width:600px){
+ #layers.planner .modalend #trial{flex-basis:100%;font-size:13px}
+ #layers.planner .modalend{gap:8px;padding:10px 14px}
+ #layers.planner .plan .who{width:105px}
+ #layers.planner .who label{padding-left:0}
+}
+#benefits{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap;background:#f6f9fb;border:1px solid var(--edge);border-radius:8px;padding:14px 16px}
+#benefits .benefit-total{padding-right:24px;border-right:1px solid var(--edge)}
+#benefits strong{display:block;color:#087761;font-size:21px;line-height:1.4}
+#benefits small{display:block;font-size:12px}
+#benefits .soft{margin-left:auto}
+#benefits .warn{flex-basis:100%}
+@media(max-width:680px){
+ #benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+ #benefits .benefit-total,#benefits .soft,#benefits .warn{grid-column:1/-1;border:0;justify-content:center;margin:0}
+}
+#selection .line label{display:flex;align-items:center;gap:6px;color:var(--tone);cursor:pointer}
+#selection input{accent-color:var(--tone)}
+#selection .who label{justify-content:flex-start;padding-left:14px}
+#selection td.who label{min-height:28px}
+#selection .line label input{margin:0}
+.docRole{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.docRole span{flex:1 1 165px;overflow-wrap:anywhere;font-size:13px}
+.docRole input{width:210px;font-size:13px}.docRole select{width:86px}
+.ledgerFees .invoice small{font-variant-numeric:tabular-nums;color:var(--blue);margin-top:3px;letter-spacing:.25px}
+.ledgerFees .supporting{display:block;font-size:12px;padding:3px 0;white-space:nowrap}
+.ledgerFees td[rowspan]:not([rowspan="1"]){background:#fbfcfe;border-right:1px solid var(--edge)}
+#layers.planner{width:min(1080px,96vw)}
+#layers.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+#layers .rt-big{position:static;height:100%}#layers #rt{height:calc(90dvh - 140px)}#layers .rt-top{border:0}
+#layers .rt-bar{margin:0}#layers .rt-file{white-space:nowrap}#layers .row{margin-block:0}
+#planNav,.modalhead,.modalend{padding:12px 20px}.modalhead,.modalend{border-bottom:1px solid var(--edge)}.modalend{border-top:1px solid var(--edge);position:sticky;bottom:0;background:white;z-index:4}
+#planNav button{padding:8px 15px}#selection .scroll{max-height:52vh}#selection .row{margin-bottom:10px}
+#box .task{padding:9px 0;border-top:1px solid var(--edge);margin:0;flex-wrap:nowrap}#box .task span{overflow-wrap:anywhere}
+#box .forms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+#box .field{min-width:0}.route .field{max-width:115px}.warn{color:#ac4f0b}body:has(dialog[open]){overflow:hidden}
+@media(max-width:980px){.topgrid{grid-template-columns:1fr}.rail{display:grid;grid-template-columns:1fr 1fr;align-items:center}.flow{display:none}.totalbox{height:100%}.attention,.clear{grid-column:1/-1;margin:8px}.sheet table{min-width:770px}}
+@media(max-width:700px){#mast{gap:10px;padding:0 12px;height:52px}#mast .muted,#mast .local{display:none}.brand b{font-size:16px}#main{margin-top:12px;padding:0 9px;margin-bottom:125px}.listtools,.heading,.business,.pay,.views,.auditHead{padding:12px}.find{width:100%}.listtools i{display:none}.listtools select{width:100%}#states button{padding:6px 10px}#listhead{margin:18px 4px}.facts>*{padding-inline:6px}#listhead h1{font-size:20px}.bar{gap:6px}.bar span{display:none}.bar b{font-size:16px}.bar i{flex-basis:18%}.bar .primary,.bar .soft{padding:7px 12px}.views nav{overflow:auto;max-width:100%}.views nav button{white-space:nowrap}.moneylines{padding:8px}.totalbox strong{font-size:20px}.views i{display:none}#layers #rt{height:auto}#box .forms{grid-template-columns:1fr}#planNav{gap:5px;padding:10px}#planNav button{padding:6px 8px}.sheet .docs td:first-child{position:sticky;left:0;background:white;max-width:215px;white-space:normal;padding:10px}.docs .row{gap:6px}.docs .square{width:30px;height:30px}.docs td:first-child b{font-size:13px}.docs td small{font-size:11px}}
+
+.heading a{font-size:13px}.sourcehint{font-size:12px;color:#657984;padding:12px 20px;border-top:1px solid var(--edge)} #layers #rt .rt-tools input{text-align:left}.views nav button{white-space:nowrap}.audit .matrix .group td:nth-child(3){font-size:13px;color:#425868}
+
+.heading{margin-bottom:14px}.leg{padding:0 15px;border-left:1px solid var(--edge)}.edge .ico{color:#087966}
+#travelers{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0;padding:0;border:0}#travelers .roster{margin:0}
+#audit{margin-bottom:14px}.ledgerFees{font-size:13px;table-layout:fixed;min-width:1090px}
+.ledgerFees :is(th,td){padding:10px 9px;white-space:normal;overflow-wrap:anywhere}
+.ledgerFees th{position:sticky;top:0;z-index:1;background:#eff4f7;box-shadow:0 1px #dae5e9}
+.bulkTools{padding:8px 19px;background:#f3f8ff;font-size:13px}.bulkTools button:disabled{opacity:.5;cursor:default}
+.ledgerFees.noPick th:first-child,.ledgerFees.noPick .feeRow td:first-child{display:none}
+.ledgerFees th:first-child{width:44px}.ledgerFees :is(td,th):first-child{padding-left:18px}
+.ledgerFees th:nth-child(2){width:19%}.ledgerFees th:nth-child(3){width:11%}.ledgerFees th:nth-child(4){width:15%}
+.ledgerFees th:nth-child(6){width:11%}.ledgerFees th:nth-child(7){width:10%}.ledgerFees th:nth-child(8){width:13%}
+.ledgerFees th:last-child{width:70px}.ledgerFees th:nth-child(7),.ledgerFees td.amt{text-align:right;padding-right:20px}
+.amt{font-weight:620;font-size:14px}.ledgerFees td small{display:block;font-size:12px}
+.mealChecks{border-top:1px solid var(--edge);padding:8px 19px;font-size:13px;max-height:25vh;overflow:auto}
+.mealChecks summary{cursor:pointer;color:var(--warm)}
+.mealChecks .row{padding-top:6px}
+.faceHint{color:var(--dim);font-weight:400}
+.ledgerFees input,.views input{width:15px;height:15px;accent-color:#176fdb;vertical-align:middle;margin:0}
+.ledgerFees .feeRow:hover,.feeRow:has(input:checked){background:#f4faff}
+.ledgerFees .inlineEdit{padding:0;text-align:left}.inlineEdit:hover,.filelink:hover{text-decoration:underline}
+.ledgerFees .filelink{color:#284958}.filelink .ico{width:15px;color:#558298}.ledgerFees .bundle td{background:#f5f9fb;padding-block:7px}
+#audit .sheet{max-height:65vh}.totals{padding:10px 20px;background:#f7fafb}.totals b{font-size:16px}
+.splitNote{padding:6px 19px;color:#536976;font-size:13px}.views{gap:14px}.views nav button{border:0}.views nav .subtle{background:transparent}
+.wideReview{overflow:hidden}.wideReview #audit{position:fixed;inset:0 0 66px;z-index:7;border-radius:0;margin:0;display:flex;flex-direction:column}
+.wideReview #audit .sheet{flex:1;max-height:none}.wideReview #bottom{z-index:8}
+.pathline{font-size:13px;color:#526979}.crowd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.crowd .person{margin:0;gap:6px}.crowd small{display:block;font-size:12px}.crowd b{color:#087966}
+#box .airFields #airAmt{width:100%;text-align:left}
+@media(min-width:641px){
+ #box .forms.airFields{grid-template-columns:1fr 1.5fr 1fr}
+ #box .forms.airFields:has(#region){grid-template-columns:repeat(6,minmax(0,1fr))}
+ #box .airFields:has(#region) .field{grid-column:span 2}
+ #box .airFields:has(#region) .field:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:640px){#box .airFields .field:last-child{grid-column:1/-1}}
+#guestFields{margin:12px 0}#guestFields .forms{margin-bottom:5px}
+#mealPreview{flex-wrap:wrap}
+.verdict{padding:13px 16px;background:#edf7f5;border-radius:7px}.verdict b{font-size:16px;color:#046d5c}
+#box .sheet table{min-width:480px}#box .sheet{border-radius:6px;border:1px solid #dce5ea}
+#layers.desk{width:min(1450px,96vw);height:92dvh;overflow:hidden}
+.deskbody{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(345px,1fr);height:calc(100% - 67px)}
+.origin{display:flex;flex-direction:column;background:#e6edf0;min-height:0}.origin>.row{padding:9px 12px;background:#f4f8fb}
+.paper{display:grid;place-items:center;min-height:0;flex:1;overflow:auto;grid-template-rows:100%;grid-template-columns:100%}
+.paper img{width:100%;height:100%;object-fit:contain}.paper iframe{border:none;width:100%;height:100%}
+.linedesk{padding:16px 20px;overflow:auto;border-left:1px solid var(--edge)}.linedesk select{width:100%;margin:14px 0}.linedesk p{margin:12px 0}
+#layers .origin button{overflow-wrap:anywhere}.origin a{white-space:nowrap}.ledgerFees .flag{white-space:normal}
+@media(max-width:790px){.crowd{grid-template-columns:1fr 1fr}.deskbody{display:flex;flex-direction:column;height:auto}#layers.desk{overflow:auto}.origin{height:49dvh}.leg{padding-inline:5px}.calcMoney{display:none}.views{gap:5px}.wideReview #audit{bottom:106px}.auditHead{gap:6px}.auditHead button{padding:6px 8px}.wideReview .sourcehint{display:none}.views nav button{padding:6px 8px}.crowd .person{padding:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.document-head{padding:0 22px;min-height:56px;border-bottom:1px solid var(--edge);color:#343941;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.document-head h1{font-size:16px;letter-spacing:0;overflow-wrap:anywhere}
+.document-no,.document-meta{color:#646970}
+.detail-columns{display:grid;grid-template-columns:minmax(0,1fr) clamp(254px,100% - 698px,360px);gap:16px}
+.detail-main{container-type:inline-size;min-width:0}
+.detail-page .pad{padding:16px 20px}
+.detail-page h2{font-size:17px}
+.fields dl{margin:0;min-width:0}
+.fields dt{font-size:13px;color:var(--dim);margin-bottom:4px}
+.fields dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.document-side{min-width:0;display:flex;flex-direction:column;color:#343941;overflow-wrap:anywhere}
+.detail-columns>.document-side{contain:size;min-height:0}
+.workflow-head{flex:none;min-height:52px;padding:0 18px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+
+.detail-page{margin-bottom:16px}
+.detail-columns>.detail-main{display:grid;gap:14px}
+.detail-page .panel{border-color:#dfe7ef;box-shadow:0 1px 4px #1e395909;border-radius:12px}
+.detail-page .claim-type{background:#edf2f5;color:#526979}
+.detail-heading a{font-size:13px}
+.detail-page .fields{display:grid;grid-template-columns:minmax(0,2.05fr) repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:19px}
+.fields .full{grid-column:1/-1}
+.fields dd{color:#18333e;line-height:1.5}
+.fields .urgency{gap:8px;font-size:13px;padding:2px 10px}
+.urgency:before{content:"";height:7px;width:7px;border-radius:50%;background:#00a766}
+.urgency.gold:before{background:#e38529}
+.context-values{display:flex;align-items:center;gap:7px 20px;flex-wrap:wrap}
+.detail-page .link{padding:0;font-size:13px}
+.context-values button:first-child{font-size:14px}
+#legPanel{min-width:0;container-type:inline-size;--edge:#dfe6e8;color:var(--ink);font:14px/1.55 Inter,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#claimLegs tr{height:57px}
+#legPanel .row{gap:12px}
+#legPanel .link{font-size:14px}
+#legPanel th,#legPanel td{border-bottom:1px solid var(--edge)}
+#legPanel tbody tr:last-child td{border-bottom:0}
+@container(max-width:830px){
+ #legPanel table tr>:is(th,td){padding:10px 6px;font-size:13px}
+ #legPanel table tr>:first-child{padding-left:12px}
+ #legPanel table tr>:last-child{padding-right:12px}
+}
+#legPanel .row{margin-bottom:12px;flex-wrap:wrap}
+#legPanel .leg-scroll{overflow:auto;border:1px solid var(--edge);border-radius:9px}
+#legPanel table{width:100%;min-width:700px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#legPanel th,#claimLegs td{padding:11px 10px;text-align:left;vertical-align:middle;white-space:nowrap}
+#legPanel th{background:#f5f8f9;color:#526d78;font-size:13px;font-weight:600}
+#claimLegs td{border-top:1px solid #e3ebee}
+#legPanel tr>:first-child{padding-left:16px}
+#legPanel tr>:last-child{padding-right:16px}
+#legPanel tr>:is(:nth-child(4),:nth-child(5),:nth-child(7)){text-align:center}
+#claimLegs td:first-child{width:34%;font-weight:600}
+#claimLegs td:is(:nth-child(3),:nth-child(6)){white-space:normal;min-width:90px}
+#claimLegs tr:hover{background:#f8fbfd}
+#claimLegs .leg-state{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:#eef3f6;color:#526d78}
+#claimLegs .good .leg-state{background:#e1f6ee;color:#00745c}
+#claimLegs .warning .leg-state{background:#fff0de;color:#a54b09}
+@container(max-width:700px){
+ #legPanel .leg-scroll table{min-width:600px}
+ #legPanel #claimLegs td:first-child{width:auto}
+}
+.fields #travelers{margin:0;display:flex;gap:8px}
+#travelers .roster{display:contents}
+#travelers .roster li{padding:0 3px 0 9px}
+#travelers .roster button{padding-block:2px;font-size:13px}
+#travelers #msg:empty{display:none}
+.changes{margin-left:12px;color:var(--dim);font-size:13px}
+.detail-page .paytop{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;background:#f7f9fc;padding:12px 20px;border-bottom:1px solid #dfe7ef}
+.paytop strong{font-size:22px;line-height:1.35;letter-spacing:.1px}
+.detail-page .payment .pad{padding-top:14px}
+.recipient-line{padding-bottom:14px;border-bottom:1px solid var(--edge)}
+.recipient-line b{font-size:16px}
+.detail-page .payment-body{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:14px}
+.bank-preview{display:flex;align-items:center;gap:8px;background:#f5f8fa;padding:14px;margin-top:10px;border-radius:8px;font-weight:550}
+.bank-preview small{font-size:12px;font-weight:400;color:#617784}
+.fund-part{border-left:1px solid var(--edge);padding-left:22px}
+.fund-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:var(--dim);font-size:13px}
+.fund-row b{color:var(--ink);font-size:14px}
+.detail-page .workflow-head{min-height:56px;padding:0 20px}
+.workflow-head h2{font-size:16px}
+.document-panel{padding:16px}
+.approval-route{color:#18323c;overflow-wrap:anywhere}
+.approval-route ol{list-style:none;padding:0;margin:0}
+.approval-route li{position:relative;padding:0 0 16px 22px}
+.approval-route li:last-child{padding-bottom:0}
+.approval-route li:not(:last-child):after{content:"";position:absolute;left:5px;top:15px;bottom:-4px;border-left:2px solid #dfe7eb}
+.approval-route li:before{content:"";position:absolute;top:5px;left:0;width:8px;height:8px;border:2px solid #607882;border-radius:50%}
+.approval-route h3,.approval-log h3{font-size:13px;margin-bottom:7px}
+.flow-person{display:inline-flex;align-items:center;gap:7px;border:1px solid #dfe7eb;border-radius:20px;padding:3px 10px 3px 4px;background:#f4f7f8;font-size:13px;font-weight:550;max-width:100%}
+.flow-person b{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;color:white;background:#2562e7;font-size:12px}
+.approval-route li:first-child .flow-person b{background:#8142ef}
+.flow-person.executor b{background:#10ad9c}
+.flow-person .flag{border-radius:12px;padding:0 6px}
+.flow-step+.flow-step{margin-top:8px}
+.approval-log{border-top:1px solid var(--edge);margin-top:18px;padding-top:16px}
+@container (max-width:660px){
+ .detail-page .fields{grid-template-columns:1.45fr 1fr 1fr;gap:12px}
+ .detail-page .pad,.detail-page .paytop,.detail-page .document-head{padding-inline:15px}
+}
+@container (max-width:500px){
+ .detail-page .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fields dl:nth-child(2),.fields dl:nth-child(5){grid-column:1/-1}
+ .detail-page .payment-body{grid-template-columns:1fr;gap:14px}
+ .fund-part{border-left:none;padding-left:0}
+ .document-head{gap:7px;padding-block:10px}
+ .document-no{font-size:12px;order:4;width:100%}
+ .paytop strong{font-size:18px}
+ .changes{display:block;margin-left:0}
+}
+@media(max-width:920px){
+ .detail-columns{grid-template-columns:minmax(0,1fr)}
+ .detail-columns>.document-side{contain:none}
+ .document-panel{max-height:330px}
+ .flow-step{display:inline-block;margin-right:5px}
+ .flow-step+.flow-step{margin-top:4px}
+}
+
+
+#mealPanel{width:min(1080px,96vw);max-width:96vw;max-height:94dvh;padding:0;overflow:hidden;border:0}
+#mealPanel[open]{display:flex;flex-direction:column}
+#mealPanel>.row{margin:0;padding:14px 20px}
+#mealPanel .planHead{border-bottom:1px solid #dce6e8;font-size:18px}
+#mealPanel .planHead button{font-size:21px;line-height:1;color:#607880}
+#mealPanel .planTabs{border-bottom:1px solid #dce6e8;padding-block:11px}
+#mealPanel .planTabs button{display:inline-flex;align-items:center;gap:7px;padding:7px 18px}
+#mealPanel .planTabs [aria-pressed=true]{background:#e3eeff;color:#176bd9;font-weight:600}
+#mealPanel .planBody{overflow:auto;padding:0 18px 18px;min-height:0}
+#mealPanel .tools{gap:6px;margin:10px 0}
+#mealPanel .tools small{flex:1 1 285px}
+#mealPanel .planFoot{border-top:1px solid #dce6e8}
+#mealPanel .scroll{overflow:auto;border:1px solid #dce6e8;border-radius:9px}
+#mealGrid{min-width:906px;table-layout:fixed}
+#mealGrid th,#mealGrid td{text-align:center;padding:8px 4px;vertical-align:middle}
+#mealGrid tr>:first-child{width:207px;text-align:left;padding-left:15px}
+#mealGrid tr>:last-child{width:108px;text-align:right;padding-right:16px;white-space:nowrap}
+#mealGrid small{display:block;margin:1px 0;white-space:normal}
+#mealGrid [data-count]{padding:0 1px;font-size:12px;font-weight:600}
+#mealGrid [data-count]:hover{text-decoration:underline}
+#mealGrid .pick{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+#mealGrid .pick input{margin:0;width:14px;height:14px;accent-color:#1878ee}
+#mealGrid select{font-weight:600;background:#e8eff6;color:#455d78;padding:5px;border:0}
+#mealGrid select option{color:#18323c;background:white}
+#mealGrid .tier:has([value="1"]:checked){background:#fff1d6;color:#905208}
+#mealGrid .tier:has([value="2"]:checked){background:#f0e9ff;color:#6941ae}
+#mealGrid .zone:has([value="0"]:checked){background:#def5ed;color:#076951}
+#mealGrid .zone:has([value="1"]:checked){background:#e5efff;color:#225bb0}
+#mealGrid .cell{height:54px;background:#eff9f6;border:1px solid #cce9df;width:100%;padding:4px 2px;font-weight:600;color:#087660}
+#mealGrid .cell small{font-weight:400;color:inherit}
+#mealGrid .cell.custom{color:#1669c5;border-color:#bdd8fc;background:#eff6ff}
+#mealGrid .cell.empty{border:1px dashed #cddce1;color:#829ca5;font-size:20px;background:white}
+#mealGrid .cell:hover{background:#ebf4ff;border-color:#69a8ff}
+#mealPanel .summary{background:#f5f9fa;border-radius:6px;padding:9px 14px;margin:10px 0 14px;display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap}
+#mealPanel .summary b{margin-left:auto;color:#007964;font-size:16px}
+#mealPanel details p{font-size:13px;margin:5px 0}
+#mealPanel .planFoot small{flex:1 1 200px}
+#mealPanel .planFoot .warn{width:100%}
+#mealPanel .planFoot .warn:empty{display:none}
+#box .mealChoices{display:flex;flex-wrap:wrap;gap:10px 15px;margin:8px 0 16px}
+#box .mealChoices label{cursor:pointer}
+@media(max-width:700px){
+ #mealPanel>.row{padding:10px 12px;gap:8px}
+ #mealPanel .planBody{padding:0 10px 12px}
+ #mealGrid tr>:first-child{width:162px;position:sticky;left:0;background:#f6f9fb}
+ #mealPanel .summary{gap:8px}
+}
+
+
+.ledgerFees .crewSubject{display:flex;align-items:center;gap:5px;padding:0;margin:2px 0;font-size:13px;white-space:nowrap;color:#166cd9;border:0;border-bottom:1px dotted #89acd7;border-radius:0;background:transparent}
+.crewSubject span{font-size:15px;line-height:1;transform:translateY(-2px)}
+#box .crewHead{margin:12px 0 9px;gap:8px}
+.crewHead select{padding:4px 8px}
+.mealTiles{margin:14px 0}
+.mealTiles .crewChoices{grid-template-columns:repeat(auto-fit,minmax(114px,1fr));margin-top:7px}
+.mealTiles .crewChoices button{flex-direction:column;justify-content:center;padding:8px 4px;gap:2px}
+#guestFields #guestCount{width:100px}
+.crewChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.crewChoices button{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:10px 14px;font-size:14px;border-color:#dce6e8}
+.crewChoices button:hover,.crewChoices [aria-pressed=true]{background:#eaf3ff;color:#1264c6;border-color:#488fec}
+.crewChoices button[aria-pressed=true] span{font-weight:650}
+.crewChoices small{font-weight:400;font-size:12px;color:inherit}
+#box .crewHead small{font-size:12px}
+@media(max-width:630px){
+ .crewChoices{grid-template-columns:repeat(2,1fr)}
+ .crewChoices button{padding:7px;font-size:13px}
+
+}
+
+</style></head><body><header id="mast"></header><main id="main"></main><div id="bottom"></div><dialog id="layers"></dialog><dialog id="mealPanel" aria-labelledby="mealTitle"></dialog><dialog id="box"></dialog><div id="toast" role="status"></div><script>const $=s=>document.getElementById(s),box=$('box'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'),
+ sum=a=>a.reduce((x,y)=>x+y,0),m=c=>'¥'+(c/100).toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:c%100?2:0}),
+ dt=s=>s.slice(0,10),md=s=>s.slice(5,10).replace('-','.'),stamp=s=>Date.parse(dt(s)+'T00:00:00Z'),gap=(a,b)=>Math.round((stamp(b)-stamp(a))/86400000),
+ addDay=(s,n)=>new Date(stamp(s)+86400000*n).toISOString().slice(0,10);
+const levels=['核心管理团队','部门级','处室级','其他人员','级别待核'],rates=[[[100,130,800,500],[90,120,550,300],[80,110,450,250],[70,100,400,230]],[[80,110,700,450],[70,100,450,250],[60,100,400,200],[50,100,350,180]]];
+const modes=['正常计补','公司派车','自驾','主办方全包','本单不领','待核实'];
+let ticketTypes;
+const transportKinds=['市内用车','机场大巴','派车单','机票附加费（科目待核）'];
+const demoNames=['沈星','林远','林遥','程悦','安然','江城','苏航','顾宁'];
+let city,reason,from,to,ps,seq=0,step=0,category=0,bills,pool,example,original;
+const field=(name,input)=>`<label class="field">${name}${input}</label>`;
+const opts=(a,val)=>a.map((s,i)=>`<option value="${i}" ${i==val?'selected':''}>${esc(s)}</option>`).join('');
+const tbl=(head,rows,cls='ticket')=>`<div class="scroll"><table class="${cls}"><thead><tr>${head.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const show=(html,wide=false)=>{box.className=wide?'wide':'';box.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=0};
+const actions=(fn,label='确定')=>`<div class="warn" id="err" role="alert"></div><div class="row"><i></i><button onclick="box.close()">取消</button><button class="primary" onclick="${fn}">${label}</button></div>`;
+const fail=s=>{$('err').textContent=s;$('err').scrollIntoView({block:'nearest'})};
+function person(name,level=4,mode=5){return {id:++seq,name,level,mode,task:''}}
+const configGroups=['市内交通费','住宿费','出差补助'];
+let selections;
+const first=()=>['北京','上海','深圳','广州'].includes(city.trim().replace(/市$/,''));
+const valid=()=>from&&to&&to>=from&&Number.isFinite(gap(from,to));
+const days=()=>valid()?gap(from,to)+1:0;
+const allDays=()=>Array.from({length:days()<=366?days():0},(_,i)=>addDay(from,i));
+const keyOf=(p,g,d)=>p.id+'|'+g+'|'+d;
+const rate=p=>city.trim()&&rates[first()?0:1][p.level];
+function blocked(p,g,d){
+ if(!valid()||!onsite(d,g===1))return g===1&&dt(to)===d?'出差结束当晚':'不在行程内';
+ if(g!==2)return '';
+ if(!receives(p))return '本单不领';
+ if(p.mode===3&&d!==dt(from)&&d!==dt(to))return '主办方承担';
+ if(!rate(p)||p.mode===5)return '待核';
+ return ''
+}
+function picked(p,g,d){
+ return !blocked(p,g,d)&&(selections.get(keyOf(p,g,d))??(g===2))
+}
+// 领补资格独立于每日勾选。退出后恢复原有计补情况和日期。
+const receives=p=>p.mode!==4&&(p.mode!==5||p.pendingSelected===true);
+function setRecipient(on,id){
+ for(const p of ps){
+  if(id!=null&&id!==p.id)continue;
+  if(on&&!receives(p)){
+   if(p.mode===4)p.mode=p.previousMode??0;
+   // 选入待核人员只记录领取意向，个人计补情况仍由经办人确认。
+   if(p.mode===5)p.pendingSelected=true;
+   delete p.previousMode
+  }else if(!on&&p.mode!==4){
+   p.previousMode=p.mode;
+   delete p.pendingSelected;
+   p.mode=4
+  }
+ }
+ refreshPlan()
+}
+function calc(p){
+ const n=days(),r=rate(p);
+ const pending=receives(p)&&(!n||n>366||p.mode===5||!r);
+ const eligible=pending?0:allDays().filter(d=>picked(p,2,d)).length;
+ const tr=eligible&&![1,2].includes(p.mode)?r[0]*eligible*100:0,meal=eligible?r[1]*eligible*100:0;
+ return {n,r,pending,tr,meal,eligible,value:tr+meal}
+}
+const subsidy=()=>sum(ps.map(p=>calc(p).value)),pendingCount=()=>ps.filter(p=>calc(p).pending).length;
+function roster(){
+ return `<ul class="roster" aria-label="出差人员名单">${ps.map((p,i)=>`<li><button class="name" title="查看个人信息" onclick="detail(${i})">${esc(p.name)}</button><button class="dismiss" aria-label="移除${esc(p.name)}" onclick="removePerson(${i})">×</button></li>`).join('')}</ul>`
+}
+function planTable(){
+ const dates=allDays();
+ return configGroups.map((_,g)=>expenseSection(g,dates)).join('')
+}
+function expenseSection(g,dates){
+ const s=configGroups[g],unit=g===1?'晚':'天';
+ const [tone,tint]=[['#2868ac','#edf5ff'],['#087966','#ecf8f3'],['#6852ac','#f5f2fd']][g];
+ const header=(d='')=>`<label><input type="checkbox" data-g="${g}" data-d="${d}" aria-label="全选${s}${d||'日期'}" onchange="togglePlan(${g},'${d}',this.checked)">${d?md(d):g===2?'全选日期':'全选'}</label>`;
+ const dateHead=dates.map(d=>`<th class="date" title="${d}">${header(d)}</th>`).join('')||'<th>待填日期</th>';
+ let totalSelected=0,peopleCount=0;
+ const rows=ps.map((p,i)=>{
+  let count=0;
+  const cells=dates.map(d=>{
+   const why=blocked(p,g,d),v=picked(p,g,d);
+   if(v)count++;
+   return `<td class="pick ${v?'on':''}" title="${esc(p.name)} · ${d} · ${why||s}">${why?why==='本单不领'||why==='待核'?`<input type="checkbox" disabled aria-label="${esc(p.name)} ${d} 未勾选">`:'—':`<label><input type="checkbox" aria-label="${esc(p.name)}${s}${d}" data-cell="${g}" data-date="${d}" ${v?'checked':''} onchange="togglePlan(${g},'${d}',this.checked,${p.id})"></label>`}</td>`
+  }).join('')||'<td>—</td>';
+  totalSelected+=count;
+  if(count)peopleCount++;
+  return `<tr><td class="who">${g===2?`<label><input type="checkbox" data-recipient="${p.id}" aria-label="${esc(p.name)}领取补助" ${receives(p)?'checked':''} onchange="setRecipient(this.checked,${p.id})">${esc(p.name)}</label>`:esc(p.name)}</td>${cells}<td class="count">${g===2&&calc(p).pending?'—':count+' '+unit}</td>${g===2?`<td>${daily(p)}</td><td class="amountCell">${value(p,i)}</td>`:''}</tr>`
+ }).join('');
+ const sums=dates.map(d=>`<td>${ps.filter(p=>picked(p,g,d)).length} 人</td>`).join('')||'<td>—</td>';
+ return `<section style="--tone:${tone};--tint:${tint}" id="group${g}">
+ <div class="row line"><h3 id="groupTitle${g}">${s}</h3><small>${g===2?`已选 ${ps.filter(receives).length} / ${ps.length} 人　${totalSelected} 人天`:`${peopleCount} 人已选`}</small><i></i>${g===2?header():'<b>'+totalSelected+' 人'+unit+'</b>'}<button class="link" onclick="plan(${g})">查看本组</button></div>
+ <div class="scroll"><table class="plan" aria-labelledby="groupTitle${g}"><thead><tr><th class="who">${g===2?'<label><input type="checkbox" id="allRecipients" aria-label="全选领补人员" onchange="setRecipient(this.checked)">领补人员</label>':header()}</th>${dateHead}<th class="count">${['用车天数','住宿晚数','计补天数'][g]}</th>${g===2?'<th>交通 + 伙食 / 天</th><th>补助试算</th>':''}</tr></thead>
+ <tbody>${rows}<tr class="tally"><td class="who">已选人数</td>${sums}<td class="count">${totalSelected} 人${unit}</td>${g===2?`<td>—</td><td><b>${m(subsidy())}</b></td>`:''}</tr></tbody></table></div>
+ </section>`
+}
+function syncHeaders(){
+ const all=$('allRecipients');
+ if(all){
+  const n=ps.filter(receives).length;
+  all.disabled=!ps.length;all.checked=n>0&&n===ps.length;all.indeterminate=n>0&&n<ps.length
+ }
+ const counts=new Map();
+ for(const c of document.querySelectorAll('#selection [data-cell]')){
+  for(const key of [c.dataset.cell,c.dataset.cell+c.dataset.date]){
+   const a=counts.get(key)||[0,0];a[0]++;a[1]+=Number(c.checked);counts.set(key,a)
+  }
+ }
+ for(const h of document.querySelectorAll('#selection [data-g]')){
+  const [all,on]=counts.get(h.dataset.g+h.dataset.d)||[0,0];
+  h.disabled=!all;h.checked=all>0&&all===on;h.indeterminate=on>0&&on<all
+ }
+}
+function togglePlan(g,d,on,id){
+ for(const p of ps){
+  if(id&&p.id!==id)continue;
+  for(const date of d?[d]:allDays())if(!blocked(p,g,date))selections.set(keyOf(p,g,date),on)
+ }
+ refreshPlan()
+}
+const zone=()=>!city.trim()?'待选地区':first()?'一类地区':'其他地区';
+function daily(p){if(!receives(p))return '—';const {r,pending}=calc(p);return pending?'—':p.mode===4?'不计补':(p.mode===1||p.mode===2?0:r[0])+' + '+r[1]}
+function value(p,i){if(!receives(p))return '—';return `<button class="link num" onclick="detail(${i})">${calc(p).pending?'<span>设置职级</span>':'<b>'+m(calc(p).value)+'</b>'}</button>`}
+function stats(){return [['已选用车',sum(ps.map(p=>allDays().filter(d=>picked(p,0,d)).length))+' 人天'],['已选住宿',sum(ps.map(p=>allDays().filter(d=>picked(p,1,d)).length))+' 人晚'],['交通补助',m(sum(ps.map(p=>calc(p).tr)))],['伙食补助',m(sum(ps.map(p=>calc(p).meal)))],['已试算',(ps.length-pendingCount())+' / '+ps.length+' 人']].map(([s,v])=>`<div><small>${s}</small><b>${v}</b></div>`).join('')}
+function benefitPreview(p){
+ const c=calc(p);
+ if(c.pending)return p.mode===5?'补助待核实，暂未计入。':'请核对人员级别和整单出差信息。';
+ return `交通补助 ${m(c.tr)}　伙食补助 ${m(c.meal)}<br>计补 ${c.eligible} 天　合计 <b>${m(c.value)}</b>`
+}
+function saveDetail(i){
+ const nextMode=+$('mode').value;
+ if(nextMode===4&&ps[i].mode!==4)ps[i].previousMode=ps[i].mode;
+ if(nextMode!==5)delete ps[i].pendingSelected;
+ ps[i].level=+$('personLevel').value;ps[i].mode=nextMode;ps[i].task=$('task').value.trim();box.close();if(planBackup)refreshPlan();else render()
+}
+function updateDetail(i){
+ const p={...ps[i],level:+$('personLevel').value,mode:+$('mode').value},r=rate(p);
+ $('benefit').innerHTML=benefitPreview(p);
+ $('stayRate').textContent=r?'住宿标准　单住 '+m(r[2]*100)+' / 晚　多人 '+m(r[3]*100)+' / 晚':'住宿标准待核'
+}
+function detail(i){
+ const p=ps[i];
+ show(`<h3 class="wrap">${esc(p.name)}　${esc(city)}</h3>${field('个人任务（选填）',`<input id="task" value="${esc(p.task)}" placeholder="${esc(reason)}">`)}
+ <div class="route"><div class="row"><select id="personLevel" aria-label="人员级别" onchange="updateDetail(${i})">${opts(levels,p.level)}</select><i></i><select id="mode" aria-label="个人计补情况" onchange="updateDetail(${i})">${opts(modes,p.mode)}</select></div><p id="benefit"></p></div>
+ <p id="stayRate"></p>
+ <small>实际入住按酒店账单核对。多人住宿标准的适用单位待确认。</small>${actions('saveDetail('+i+')','保存')}`);
+ updateDetail(i)
+}
+function rules(){show(`<h3>境内差标试算 · ${zone()}</h3><p>北京、上海、深圳、广州为一类地区。出差起止日均列入日期范围。住宿按明细中的入住、退房日期统计，补助按勾选的日期试算。</p>
+ ${tbl(['级别','交通 / 天','伙食 / 天','单住 / 晚','多人 / 晚'],rates[first()?0:1].map((a,i)=>'<tr><td>'+levels[i]+'</td>'+a.map(n=>'<td>'+n+'</td>').join('')+'</tr>'),'compact')}
+ <p>自驾、公司派车不计交通补助。主办方全包按去回两天试算，同日往返计一天。部分承担、跨夜在途、无证住宿等情况请暂选待核实。</p><small>试算参考费用报销管理制度 R1 副本第 5.2 节和附表 1。此处为演示估算。</small><div class="row"><i></i><button onclick="box.close()">关闭</button></div>`,true)}
+// 本地示例通讯录。用户确认前只改本次选中的名单。
+const org=[
+ ['公司管理层','林川 何远 宋宁'],
+ ['财务部','陈航 赵琪 李安 余洋'],
+ ['综合管理部','许晴 梁静 吴越 姚露'],
+ ['包机销售部','周宁 方悦 苏远 卢晨 张涵'],
+ ['运行控制部','沈舟 徐航 陆宁 金宇'],
+ ['飞行部','王晨 林涛 孙博 程宇'],
+ ['客舱服务部','蒋悦 沈月 王欣 唐琳'],
+ ['市场部','李然 杨帆 周静 张清'],['航展人员','沈星 林远 林遥 程悦 安然 江城 苏航 顾宁 唐欣']
+];
+const staff=org.flatMap(([dept,names],g)=>names.split(' ').map((name,i)=>{
+ const n=demoNames.indexOf(name);
+ return {name,dept,g,level:n>=0?[0,1,2,3,3,4,4,4][n]:g===0?0:i===0?1:i===1?2:3}
+}));
+const deptIcon='<span class="avatar dept"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8V12 M5 16V12H19V16"/></svg></span>';
+let picker;
+function addPeople(){
+ picker={chosen:new Map(),existing:new Set(ps.map(p=>p.name)),group:-1};
+ show(`<h3 id="pickerTitle">添加出差人</h3>
+ <div class="panes"><div class="pane" id="leftPane"></div>
+ <div class="pane"><div class="count" id="chosenCount" aria-live="polite"></div><div class="directory" id="chosenList"></div></div></div>
+ <div class="picker-actions"><button id="importToggle" onclick="swapDirectory()">批量导入</button><i></i>
+ <button onclick="box.close()">取消</button><button class="primary" disabled id="chooseOK" onclick="confirmPeople()">确定<span class="key">（⌘↵）</span></button></div>`);
+ box.className='chooser';openDirectory();drawChosen()
+}
+function openDirectory(){
+ $('importToggle').textContent='批量导入';
+ $('leftPane').innerHTML=`<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="staffSearch" type="search" placeholder="搜索姓名或部门" aria-label="搜索姓名或部门" oninput="drawDirectory()" autocomplete="off"></label><div class="crumbs" id="crumbs"></div><div id="directory" class="directory"></div>`;
+ drawDirectory();$('staffSearch').focus()
+}
+function enterGroup(g){
+ picker.group=g;$('staffSearch').value='';drawDirectory()
+}
+function identity(p){
+ return `<span class="avatar">${esc(Array.from(p.name)[0])}</span><span class="person-label">${esc(p.name)}<small>${esc(p.dept)}</small></span>`
+}
+function drawDirectory(){
+ const query=$('staffSearch').value.trim(),g=picker.group;
+ $('crumbs').innerHTML=query||g>=0?`<button class="link" onclick="enterGroup(-1)">组织内联系人</button> › <span>${query?'搜索结果':esc(org[g][0])}</span>`:'联系人 › <span>组织内联系人</span>';
+ const el=$('directory');el.scrollTop=0;
+ el.innerHTML=!query&&g<0?org.map(([name],i)=>`<div class="contact"><label><input type="checkbox" aria-label="选择${name}" data-dept="${i}" onchange="chooseGroup(${i},this.checked)">${deptIcon}<span>${name} <small>(${staff.filter(p=>p.g===i).length})</small></span></label><button class="link" title="查看${name}" onclick="enterGroup(${i})">下级</button></div>`).join(''):
+ staff.map((p,i)=>{
+  if(query?!p.name.includes(query)&&!p.dept.includes(query):p.g!==g)return '';
+  const added=picker.existing.has(p.name);
+  return `<div class="contact"><label><input type="checkbox" data-staff="${i}" aria-label="${p.name}" ${added?'disabled':''} onchange="toggleStaff(${i},this.checked)">${identity(p)}</label>${added?'<small>已添加</small>':''}</div>`
+ }).join('')||'<div class="no-match">未找到联系人，可通过「批量导入」粘贴姓名。</div>';
+ syncChecks()
+}
+function syncChecks(){
+ box.querySelectorAll('[data-staff]').forEach(c=>c.checked=c.disabled||picker.chosen.has(staff[c.dataset.staff].name));
+ box.querySelectorAll('[data-dept]').forEach(c=>{
+  const list=staff.filter(p=>p.g===+c.dataset.dept&&!picker.existing.has(p.name)),n=list.filter(p=>picker.chosen.has(p.name)).length;
+  c.checked=n===list.length;c.indeterminate=n>0&&!c.checked;c.disabled=!list.length
+ })
+}
+function markPerson(p,on){
+ if(picker.existing.has(p.name))return;
+ if(on)picker.chosen.set(p.name,p);else picker.chosen.delete(p.name)
+}
+function chooseGroup(g,on){staff.filter(p=>p.g===g).forEach(p=>markPerson(p,on));drawChosen()}
+function toggleStaff(i,on){markPerson(staff[i],on);drawChosen()}
+function drawChosen(){
+ const list=[...picker.chosen.values()];
+ $('chosenCount').textContent='已选：'+list.length+' 人';$('chooseOK').disabled=!list.length;
+ $('chosenList').innerHTML=list.map((p,i)=>`<div class="contact"><span class="identity">${identity(p)}</span><button class="remove" aria-label="取消选择${esc(p.name)}" onclick="unpick(${i})">×</button></div>`).join('');syncChecks()
+}
+function unpick(i){picker.chosen.delete([...picker.chosen.keys()][i]);drawChosen()}
+function swapDirectory(){
+ if($('staffSearch')){
+  $('importToggle').textContent='返回通讯录';
+  $('leftPane').innerHTML=`<div class="import-area"><label class="field">粘贴姓名<textarea id="bulkNames" placeholder="用换行、顿号或空格分隔"></textarea></label>
+  ${field('未匹配联系人的人员级别','<select id="bulkLevel">'+opts(levels,4)+'</select>')}
+  <div class="row"><button class="rt-blue" onclick="importNames()">加入已选</button></div><small id="importResult" role="status"></small></div>`;
+  $('bulkNames').focus()
+ }else openDirectory()
+}
+function importNames(){
+ const before=picker.chosen.size,entries=$('bulkNames').value.split(/[\s、,，;；]+/).filter(Boolean);
+ for(const name of entries)markPerson(staff.find(p=>p.name===name)||{name,level:+$('bulkLevel').value,dept:'手动导入'},true);
+ const added=picker.chosen.size-before;
+ $('importResult').textContent=entries.length?'新增 '+added+' 人，跳过 '+(entries.length-added)+' 个重复姓名。':'请粘贴姓名。';
+ if(entries.length)$('bulkNames').value='';drawChosen()
+}
+box.addEventListener('keydown',e=>{
+ if(box.classList.contains('chooser')&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!e.isComposing){
+  e.preventDefault();if($('bulkNames')?.value.trim())importNames();confirmPeople()
+ }
+});
+function confirmPeople(){
+ if($('bulkNames')?.value.trim())importNames();
+ if(!picker.chosen.size)return;
+ picker.chosen.forEach(p=>ps.push(person(p.name,p.level,0)));
+ picker=null;box.close();render()
+}
+function removePerson(i){
+ if(bills.some(b=>b.rows.some(r=>r.ids.includes(ps[i].id))))return $('msg').textContent='已有费用关联这位员工，请先在票据中调整人员。';
+ const p=ps.splice(i,1)[0];render();$('msg').innerHTML='已移除 '+esc(p.name)+' <button class="link" id="undo">撤销</button>';$('undo').onclick=()=>{ps.splice(i,0,p);render()}
+}
+const checks=(ids,enabled=()=>true)=>`<div class="people">${ps.map(p=>`<label class="person"><input type="checkbox" value="${p.id}" ${ids.includes(p.id)?'checked':''} ${enabled(p)?'':'disabled'}>${esc(p.name)}${enabled(p)?'':'<small>不在场</small>'}</label>`).join('')}</div>`;
+const checked=el=>Array.from(el.querySelectorAll('input[type=checkbox]:checked'),c=>+c.value);
+const find=id=>ps.find(p=>p.id===id),total=b=>sum(b.rows.map(r=>r.cents));
+const onsite=(d,hotel=false)=>dt(from)<=d&&(hotel?dt(to)>d:dt(to)>=d);
+const fits=(p,r,t)=>onsite(r.d,t===0)&&(!r.end||t!==0||r.end<=dt(to));
+
+function helpers(r,j){return `<div class="row suggest"><span>涉及人员</span><i></i><button class="link" onclick="draft.rows[${j}].ids=ps.map(p=>p.id);drawBill()">全选</button><button class="link" onclick="draft.rows[${j}].ids=[];drawBill()">清空</button></div>`}
+let rt;
+function resetTickets(){
+ rt={person:0,date:'',type:-1,query:'',filter:'pending',kind:'',chosen:new Set(),big:false,status:'',drag:null}
+}
+function icon(name){
+ const paths={file:'M5 3H14L19 8V21H5Z M14 3V9H19 M8 13H16 M8 17H14',folder:'M2 6Q2 4 4 4H10L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z',upload:'M12 16V3M6 9L12 3L18 9 M3 14V20H21V14',user:'M8 8A4 4 0 1 0 16 8A4 4 0 1 0 8 8 M4 21A8 7 0 0 1 20 21',date:'M3 5H21V21H3Z M3 10H21 M8 2V8 M16 2V8',wide:'M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15'};
+ return `<svg aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[name]}"/></svg>`
+}
+function tickets(){
+ if(rt.person&&!find(rt.person))rt.person=0;
+ if(!flight&&rt.date&&!allDays().includes(rt.date))rt.date='';
+ rt.chosen=new Set(pool.filter(f=>rt.chosen.has(f)));
+ return `<div id="attachment" class="${rt.big?'rt-big':''}">
+ <div class="rt-top"><h2>票据关联</h2><span class="dim">${flight?'B1234 · 航班保障':esc(city)+' · '+ps.length+' 人'}</span><i></i>
+
+ <button class="rt-blue" onclick="$('folders').click()">${icon('folder')} 上传文件夹</button>
+ <button class="primary" onclick="$('files').click()">${icon('upload')} 上传文件</button>
+ <button class="subtle" onclick="wideTickets()">${icon('wide')} <span id="sizeLabel">${rt.big?'退出全屏':'全屏'}</span></button>
+ <input hidden id="folders" type="file" multiple webkitdirectory onchange="selectFiles(this.files)">
+ <input hidden id="files" type="file" multiple onchange="selectFiles(this.files)"></div>
+ <div id="rt" ondragover="dragOver(event)" ondragleave="dragExit(event)" ondrop="dropDocs(event)" ondragend="clearDrag()">
+ <aside id="rt-trip"></aside><aside id="rt-cats" class="rt-types"></aside><section id="rt-documents" data-drop="new"></section>
+ <aside id="rt-source" data-drop="pool">
+ ${flight?`<div class="rt-tools"><div class="row"><h3>未关联文件</h3><small id="rt-count"></small><i></i>
+ <button id="pendingAll" class="link" onclick="togglePending()">全选</button><button class="rt-blue" id="pendingLink" onclick="associate()">关联</button></div>
+ <input type="search" aria-label="搜索未关联文件" placeholder="搜索文件或文件夹" value="${esc(rt.query)}" oninput="rt.query=this.value;drawPool()">
+ <select id="rt-kind" aria-label="文件类型" onchange="rt.kind=this.value;drawPool()"><option value="">全部类型</option><option>PDF</option><option>图片</option><option>其他</option></select></div>`:`
+ <div class="rt-tools"><div class="row"><h3>文件池</h3><i></i><small id="rt-count"></small></div>
+ <input type="search" aria-label="搜索文件或文件夹" placeholder="搜索文件或文件夹" value="${esc(rt.query)}" oninput="rt.query=this.value;drawPool()">
+ <div class="row"><select id="rt-filter" aria-label="关联状态" onchange="rt.filter=this.value;drawPool()"><option value="pending">待归类</option><option value="linked">已关联</option><option value="all">全部附件</option></select>
+ <select id="rt-kind" aria-label="文件类型" onchange="rt.kind=this.value;drawPool()"><option value="">全部类型</option><option>PDF</option><option>图片</option><option>其他</option></select></div>
+ <div class="row"><button class="link" onclick="pickVisible()">全选未关联</button><button class="link" onclick="rt.chosen.clear();drawPool()">清空</button><i></i><small id="rt-selected"></small></div></div>
+`}
+ <div class="rt-pool" id="rt-pool"></div></aside></div>
+ <div class="rt-bar"><span id="rt-status" role="status"></span><i></i><span>本单 ${bills.length} 笔　${m(sum(bills.map(total)))}</span><button class="primary" onclick="closeTickets()">完成关联</button></div></div>`
+}
+function selectDest(person,date){
+ rt.person=person;rt.date=date;rt.status='';drawTickets()
+}
+function selectCat(t){
+ rt.type=t;rt.status='';drawTickets()
+}
+function drawTickets(){
+ const nav=$('rt-trip'),cats=$('rt-cats'),mid=$('rt-documents');
+ const scroll=[nav.scrollTop,cats.scrollTop];
+ const dest=(label,p,d,svg,active,act)=>`<button data-rt="go" ${flight&&d!==''?`data-drop="leg" data-leg="${d}"`:''} class="${active?'chosen':''}" aria-pressed="${active}" onclick="${act}">${icon(svg)}<span>${esc(label)}</span><small>${bills.filter(b=>matchBill(b,p,d,-1)).length}</small></button>`;
+ if(flight){
+  // 只调整导航顺序，筛选和费用关联仍使用原航段索引。
+  const item=(i,label=legs[i],svg='date')=>dest(label,0,String(i),svg,rt.date===String(i),`selectDest(0,'${i}')`);
+  nav.innerHTML='<h3>行程与航段</h3>'+dest('全部行程',0,'','folder',!rt.date,'selectDest(0,&quot;&quot;)')+
+   '<h4>B1234</h4>'+item(3,'行程共用 · '+tripDates+'\n'+tripRoute,'folder')+
+   `<div class="rt-trip-legs" role="group" aria-label="${esc(sharedTrip)}的航段">${item(0)}${item(1)}</div>`+
+   item(2)+item(4)
+ }else nav.innerHTML='<h3>出差人与日期</h3>'+dest('全部行程',0,'','folder',!rt.person&&!rt.date,'selectDest(0,&quot;&quot;)')+
+ '<h4>出差日期</h4>'+allDays().map(d=>dest(d,rt.person,d,'date',rt.date===d,`selectDest(rt.person,'${rt.date===d?'':d}')`)).join('')+
+ '<h4>出差人员　'+ps.length+' 人</h4>'+ps.map(p=>dest(p.name,p.id,rt.date,'user',rt.person===p.id,`selectDest(${rt.person===p.id?0:p.id},rt.date)`)).join('');
+ const option=t=>`<button data-cat="${t}" ${t>=0?'data-drop="cat"':''} aria-pressed="${rt.type===t}" onclick="selectCat(${t})"><span>${t<0?'全部费用':ticketTypes[t]}</span><small>${bills.filter(b=>matchBill(b,rt.person,rt.date,t)).length}</small></button>`;
+ cats.innerHTML='<h3>费用科目</h3>'+option(-1)+ticketTypes.map((_,t)=>option(t)).join('');
+ nav.scrollTop=scroll[0];cats.scrollTop=scroll[1];
+ const visible=bills.filter(b=>matchBill(b));
+ const title=[flight?(legs[rt.date]||'全部行程'):(rt.person?find(rt.person).name:'全部人员'),flight?'':rt.date||'全部日期',rt.type<0?'全部费用':ticketTypes[rt.type]].filter(Boolean).join(' / ');
+ mid.innerHTML=`<div class="row" id="rt-topline"><h3>关联文件</h3><small>${sum(visible.map(b=>b.files.length))} 份</small><i></i><button class="rt-blue" onclick="associate()">＋ 关联文件</button></div>
+ <div class="rt-list-title">${esc(title)}</div>
+ ${visible.map(b=>billCard(b,bills.indexOf(b))).join('')||`<div class="rt-empty">当前范围暂无关联文件<br>将右侧文件拖到科目，或直接添加费用。<button class="rt-blue" onclick="newExpense()">＋ 添加${rt.type<0?'费用':ticketTypes[rt.type]}</button></div>`}
+ ${visible.length?'<button class="link rt-dest" onclick="newExpense()">＋ 添加费用</button>':''}`;
+ if(!flight)$('rt-filter').value=rt.filter;$('rt-kind').value=rt.kind;drawPool()
+}
+function billCard(b,i){
+ if(flight)return `<div class="rt-item compactBill" data-drop="bill" data-index="${i}"><div>
+ ${b.files.map((f,j)=>`<div class="row" draggable="true" ondragstart="startDrag(event,${i},${j})">
+<span class="gm-grip" title="拖动调整关联"></span> <button class="rt-file" title="${esc(f.name)}" onclick="previewDoc(${i},${j})">${esc(f.name)}</button>
+ <button class="link backFile" aria-label="解除关联 ${esc(f.name)}" title="移至未关联文件" onclick="unlinkDoc(${i},${j})">×</button></div>`).join('')||button('＋ 关联文件','appendDocs('+i+')')}
+ </div><button class="link money" title="调整费用" onclick="editBill(${i})">${m(total(b))}</button></div>`;
+
+ const people=flight?legs[b.leg]:[...new Set(b.rows.flatMap(r=>r.ids))].map(id=>find(id).name).join('、');
+ const dates=flight?'':[...new Set(b.rows.map(r=>md(r.d)+(b.t===0?' – '+md(r.end):b.sample?' – 11.06':'')))].join('、');
+ return `<div class="rt-item" data-drop="bill" data-index="${i}">
+ <div class="row"><b>${esc(b.name)}</b><span class="amount">${m(total(b))}</span><button class="link text" onclick="editBill(${i})">调整</button></div>
+ <div class="rt-meta">${b.name.startsWith(ticketTypes[b.t])?'':ticketTypes[b.t]+' · '}${dates}　${esc(people)}</div>
+ ${b.files.map((f,j)=>`<div class="rt-line" draggable="true" ondragstart="startDrag(event,${i},${j})"><span class="gm-grip"></span><button class="rt-file" title="${esc(f.name)}" onclick="previewDoc(${i},${j})">${icon('file')} ${flight?'':fileRole(f).invoice?'发票 · ':'附件 · '}${esc(f.name)}</button><button class="link" onclick="unlinkDoc(${i},${j})">移回</button></div>`).join('')}
+ <div class="row"><small class="warn">${esc(note(b))}</small><i></i><button class="rt-proof" onclick="appendDocs(${i})">＋ 补充凭证</button></div></div>`
+}
+function fileKind(f){return /[.]pdf$/i.test(f.name)?'PDF':/[.](jpg|jpeg|gif|webp|png|bmp)$/i.test(f.name)?'图片':'其他'}
+const fileKey=f=>[f.name,f.size,f.lastModified].join('|');
+const docKey=f=>f.url||fileKey(f);
+function fileRole(f,roles=a.fileRoles){
+ return roles?.[docKey(f)]??{invoice:false,no:''}
+}
+function invoiceInfo(files,roles){
+ const invoices=new Map();
+ files.forEach((f,j)=>{
+  const role=fileRole(f,roles);
+  if(!role.invoice)return;
+  const key=role.no?'no:'+role.no:'file:'+docKey(f);
+  if(!invoices.has(key))invoices.set(key,{...role,key,j})
+ });
+ if(invoices.size===1)return invoices.values().next().value;
+ const conflict=invoices.size>1;
+ return {conflict,key:conflict?'多张发票待分配':'未关联发票'}
+}
+function invoiceCell(b,i){
+ const inv=invoiceInfo(b.files);
+ if(inv.j==null)return `<span class="muted">${inv.key}</span>`;
+ const label=ic('doc')+' '+'发票'+`<small>${esc(inv.no||'号码待补充')}</small>`;
+ return button(label,`review(${i},${inv.j})`,'filelink invoice')
+}
+function supportingFiles(b,i){
+ const docs=b.files.filter(f=>!fileRole(f).invoice);
+ return docs.length?button('附件 '+docs.length,`review(${i},${b.files.indexOf(docs[0])})`,'link supporting'):''
+}
+function fileEditor(f,i){
+ const role=fileRole(f,draft.roles);
+ return `<div class="docRole"><select aria-label="文件用途 ${i+1}" onchange="setInvoiceRole(${i},this.value==='invoice')"><option value="support">附件</option><option value="invoice" ${role.invoice?'selected':''}>发票</option></select><span>${esc(f.name)}</span>
+ ${role.invoice?`<input type="text" aria-label="发票号码 ${i+1}" placeholder="填写发票号码" value="${esc(role.no)}" oninput="setInvoiceRole(${i},true,this.value.trim())">`:''}
+ <button aria-label="移除文件 ${i+1}" onclick="draft.files.splice(${i},1);drawBill()">×</button></div>`
+}
+function setInvoiceRole(j,invoice,no){
+ const f=draft.files[j],role=fileRole(f,draft.roles);
+ draft.roles[docKey(f)]={...role,invoice,no:no??role.no};
+ if(no===undefined)drawBill()
+}
+function catalog(){
+ const common=a.order?[{f:a.order,i:-2,j:0}]:[];
+ return common.concat(pool.map((f,j)=>({f,i:-1,j})),bills.flatMap((b,i)=>b.files.map((f,j)=>({f,i,j}))))
+}
+function shownPool(){
+ const q=rt.query.trim().toLowerCase();
+ return catalog().filter(({f,i})=>(flight?i<0:rt.filter==='all'||(i===-1)===(rt.filter==='pending'))&&(!rt.kind||fileKind(f)===rt.kind)&&(f.webkitRelativePath||f.name).toLowerCase().includes(q))
+}
+function togglePending(){
+ const list=shownPool();
+ rt.chosen=rt.chosen.size===list.length?new Set():new Set(list.map(x=>x.f));
+ drawPool()
+}
+function syncPending(list){
+ const all=$('pendingAll'),link=$('pendingLink'),n=rt.chosen.size;
+ all.disabled=!list.length;all.textContent=n&&n===list.length?'取消全选':'全选';
+ link.disabled=!n;link.textContent=n?'关联 '+n+' 份':'关联'
+}
+function drawPool(){
+ const list=shownPool();
+ $('rt-status').textContent=rt.status||'拖入文件或文件夹内的文件，按费用关联。';
+ if(flight){
+  rt.chosen=new Set(list.filter(x=>rt.chosen.has(x.f)).map(x=>x.f));
+  $('rt-count').textContent=pool.length+' 份';
+  syncPending(list);
+  $('rt-pool').innerHTML=list.map(({f,j})=>`<div class="rt-doc row" draggable="true" ondragstart="startDrag(event,-1,${j})">
+<span class="gm-grip" title="拖动调整关联"></span>  <input type="checkbox" aria-label="选择 ${esc(f.name)}" ${rt.chosen.has(f)?'checked':''} onchange="chooseFile(${j},this.checked)">
+  <button class="rt-file" title="${esc(f.webkitRelativePath||f.name)}" onclick="previewDoc(-1,${j})">${esc(f.name)}</button>
+  <button class="subtle" aria-label="移除 ${esc(f.name)}" onclick="discardFile(${j})">×</button></div>`).join('')||
+  `<div class="rt-empty">${pool.length?'没有匹配的文件':'将关联文件拖到这里解除关联'}<button class="link" onclick="$('files').click()">＋ 上传文件</button></div>`;
+  return
+ }
+ $('rt-count').textContent=pool.length+' 份待归类 / 共 '+catalog().length+' 份';
+ $('rt-selected').textContent='已选 '+rt.chosen.size;
+ $('rt-pool').innerHTML=list.map(({f,i,j})=>i===-2?`<div class="rt-doc">
+ <button class="rt-file" onclick="previewDoc(-2,0)">${icon('file')} ${esc(f.name)}</button>
+ <div class="row"><small>出差申请 · 往返订单</small><i></i><button class="subtle" aria-label="移除往返订单" onclick="delete a.order;render()">×</button></div></div>`:`<div class="rt-doc" draggable="true" ondragstart="startDrag(event,${i},${j})">
+ <div class="row">${i<0?`<input type="checkbox" aria-label="选择 ${esc(f.name)}" ${rt.chosen.has(f)?'checked':''} onchange="chooseFile(${j},this.checked)">`:''}<button class="rt-file" title="${esc(f.webkitRelativePath||f.name)}" onclick="previewDoc(${i},${j})">${icon('file')} ${esc(f.name)}</button></div>
+ <div class="row"><small>${fileKind(f)}　${i<0?'待归类':esc(bills[i].name)}</small><i></i>${i<0?`<button class="link" onclick="associate([pool[${j}]])">关联</button><button class="subtle" aria-label="移除 ${esc(f.name)}" onclick="discardFile(${j})">×</button>`:`<button class="link" onclick="editBill(${i})">查看</button>`}</div></div>`).join('')||
+ `<div class="rt-empty">${rt.query||rt.kind?'没有匹配的文件':rt.filter==='pending'?'暂无待归类文件':'暂无文件'}<button class="link" onclick="$('files').click()">＋ 上传文件</button></div>`
+}
+function chooseFile(j,on){if(on)rt.chosen.add(pool[j]);else rt.chosen.delete(pool[j]);if(flight)return syncPending(shownPool());$('rt-selected').textContent='已选 '+rt.chosen.size}
+function pickVisible(){shownPool().forEach(({f,i})=>{if(i===-1)rt.chosen.add(f)});drawPool()}
+function discardFile(j){rt.chosen.delete(pool[j]);pool.splice(j,1);render()}
+// 金额单位为分。依次为科目、航段、申报额、餐次和有差异的票面额。
+const flightExpenses={
+ 15:[0,2,86058,4],16:[0,2,173800,1],17:[1,2,19500,1,19636],
+ 18:[1,2,39632,1,43132],19:[2,2,4516,1,4738],20:[3,4,638766,1],
+ 21:[0,3,11774,4],22:[0,3,124641,2],23:[0,3,339900,1],
+ 24:[0,3,228400,4],25:[1,0,36847,1,18900],26:[1,1,40000,1,53800],
+ 27:[1,1,40000,1],28:[2,3,8100,1,8596]
+};
+const travelers={30:[3],33:[7],34:[1],35:[1],38:[2],40:[6],41:[4],42:[2,5,3]};
+const boardingPasses={31:30,36:35,39:38};
+// 仅匹配 JetMaster 演示样本编号与标题，不收集或发布任何文件指纹。
+const sampleTitles={
+ 15:'机供采购',16:'配餐',17:'配餐与出行',18:'两张餐费发票',19:'出行费',
+ 20:'两组机供采购',21:'餐饮支付',22:'餐费折算',23:'配餐',24:'B1234虹桥配餐',
+ 25:'两笔餐费',26:'餐费',27:'餐饮支付',28:'出行费',
+ 30:demoNames[2]+'机票附加费',31:demoNames[2]+'登机牌',33:demoNames[6]+'机票附加费',
+ 34:'广州住宿1200',35:demoNames[0]+'机票附加费',36:demoNames[0]+'电子登机凭证',
+ 37:'往返订单',38:demoNames[1]+'机票附加费',39:demoNames[1]+'登机牌',
+ 40:demoNames[5]+'机票附加费',41:'广州住宿760',42:'广州住宿2280'
+};
+async function identify(f){
+ const match=/^(\d{2})(.+)\.pdf$/i.exec(f.name.normalize('NFKC').replace(/\s+/g,''));
+ if(!match||sampleTitles[match[1]]!==match[2])return;
+ if(await f.slice(0,5).text()==='%PDF-')return Number(match[1])
+}
+function readExpense(n,f){
+ const base={sampleId:n,files:[f]};
+ if(flight){
+  const [t,leg,cents,meal,face]=flightExpenses[n];
+  return {...base,name:f.name.replace(/\.pdf$/i,''),leg,t,meal,face,area:+(leg===1),
+   rows:[{cents,ids:t===2?ps.map(p=>p.id):[],d:['2025-07-13','2025-07-17','2025-07-21','',''][leg]}]};
+ }
+ const ids=travelers[n],ride=![34,41,42].includes(n);
+ if(!ids||city!=='广州'||dt(from)!=='2026-11-04'||dt(to)!=='2026-11-06'||ids.some(x=>find(x)?.name!==demoNames[x-1]))return null;
+ const cents=ride?28000:n===34?120000:76000;
+ a.fileRoles[docKey(f)]={invoice:true,no:'JM'+n+'0000000000000001',page:n===41?2:1};
+ return {...base,city:'广州',t:ride?1:0,sample:ride,name:ride?find(ids[0]).name+' · 机票附加费':'住宿费',
+  rows:ids.map(x=>({ids:[x],d:'2026-11-04',end:ride?'':'2026-11-06',kind:ride?3:0,cents}))};
+}
+async function selectFiles(files){
+ const target=a,session=rt,selected=Array.from(files).filter(f=>!f.name.startsWith('.'));
+ if(rt.busy||!writable())return;
+ rt.busy=true;rt.status='正在识别 '+selected.length+' 份文件…';drawTickets();
+ try{
+  const items=[];
+  for(const f of selected){
+   if(target!==a||rt!==session)return;
+   items.push({f,n:await identify(f)});
+  }
+  if(target!==a||rt!==session||!writable())return;
+  const known=a.recognized??={};
+  a.fileRoles??={};
+  const used=new Set(catalog().map(({f})=>fileKey(f)));
+  const seen=new Set([...used].map(key=>known[key]).filter(Boolean));
+  let skipped=0,other=0,added=0;
+  const newBills=[];
+  for(const {f,n} of items){
+   const key=fileKey(f);
+   if(n&&flight!==!!flightExpenses[n]){other++;continue}
+   if(used.has(key)||(n&&seen.has(n))){skipped++;continue}
+   used.add(key);
+   if(n){seen.add(n);known[key]=n}
+   // 往返订单覆盖多位乘客，作为整单出差凭证，不占用任何一人的报销额度。
+   if(n===37){a.order=f;added++;continue}
+   const b=n?readExpense(n,f):null;
+   if(b)newBills.push(b);
+   else pool.push(f);
+   added++;
+  }
+  const order=[1,0,2,4,3];
+  newBills.sort((x,y)=>flight?order.indexOf(x.t)-order.indexOf(y.t):x.t-y.t);
+  bills.push(...newBills);
+  // 凭证可先于发票上传。
+  if(!flight)for(const f of [...pool]){
+   const owner=boardingPasses[known[fileKey(f)]];
+   const b=owner&&bills.find(x=>x.sampleId===owner);
+   if(b&&(newBills.includes(b)||items.some(item=>item.f===f))){
+    pool.splice(pool.indexOf(f),1);b.files.push(f)
+   }
+  }
+  if(flight&&a.offset===0&&seen.size===Object.keys(flightExpenses).length&&newBills.length&&!a.offsetEdited)a.offset=Math.min(a.loan,sum(bills.map(total)));
+  rt.status='已加入 '+added+' 份，识别 '+newBills.length+' 笔费用'+(skipped?'，跳过重复 '+skipped+' 份':'')+(other?'，其他报销类型 '+other+' 份未导入':'');
+  rt.filter=flight||pool.length?'pending':'all';rt.query='';rt.kind='';render()
+ }catch(e){rt.status='读取失败，请检查文件或浏览器环境后重试';drawTickets();console.error(e)}
+ finally{session.busy=false}
+}
+function previewDoc(i,j){
+ const f=i===-2?a.order:(i<0?pool:bills[i].files)[j],kind=fileKind(f);
+ let html='<p>此类型暂不支持预览。</p>';
+ if(f.url){return originalDoc(f)}
+ if(kind!=='其他'){
+  const url=URL.createObjectURL(f);
+  box.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});
+  html=kind==='PDF'?`<iframe title="票据预览" src="${url}" style="width:100%;height:65vh;border:0"></iframe>`:`<img alt="票据预览" style="max-width:100%;max-height:65vh" src="${url}">`
+ }
+ show(`<h3 class="wrap">${esc(f.name)}</h3>${html}<div class="row"><i></i><button onclick="box.close()">关闭</button></div>`,true)
+}
+
+function associate(files=[...rt.chosen]){
+ const options=bills.map((b,i)=>matchBill(b)?`<button onclick="appendDocs(${i},rt.pick)">补到 ${esc(b.name)}　${m(total(b))}</button>`:'').join('');
+ if(!options)return newExpense(files);
+ rt.pick=files;
+ show(`<h3>关联文件　${files.length?'已选 '+files.length+' 份':''}</h3><div class="rt-choices"><button class="rt-blue" onclick="newExpense(rt.pick)">＋ 新建一笔费用</button>${options}</div><button onclick="box.close()">取消</button>`)
+}
+function newExpense(files=[...rt.chosen],t=rt.type){
+ if(t<0){
+  rt.pick=files;
+  return show(`<h3>选择费用科目</h3><div class="rt-choices">${ticketTypes.map((s,i)=>`<button onclick="newExpense(rt.pick,${i})">${s}</button>`).join('')}</div><button onclick="box.close()">取消</button>`)
+ }
+ if(flight)return airEdit(-1,files,t);
+ const d=rt.date||allDays()[0];
+ if(t===0&&!onsite(d,true))return show('<h3>当晚不在住宿范围内</h3><p>请先选择入住日期。</p><button onclick="box.close()">关闭</button>');
+ category=t;editBill(-1,d,files)
+}
+function appendDocs(i,files=[...rt.chosen]){
+ editBill(i,undefined,files)
+}
+function unlinkDoc(i,j){
+ const f=bills[i].files.splice(j,1)[0];pool.push(f);
+ rt.filter='pending';rt.query='';rt.kind='';rt.status=flight?'已解除关联，费用金额不变':'文件已移回文件池，费用金额不变';render()
+}
+function startDrag(ev,i,j){
+ const files=i<0?(rt.chosen.has(pool[j])?[...rt.chosen]:[pool[j]]):[bills[i].files[j]];
+ rt.drag={i,j,files};ev.dataTransfer.setData('text/plain',files[0].name);ev.dataTransfer.effectAllowed='move';
+ for(const el of $('rt').querySelectorAll('[data-drop]')){
+  if(flight&&i>=0&&['leg','cat'].includes(el.dataset.drop)){
+   if(el.dataset.drop==='leg'?bills[i].leg!==+el.dataset.leg:bills[i].t!==+el.dataset.cat)el.classList.add('rt-target');
+   continue
+  }
+  if(i<0?el.dataset.drop!=='pool':el.dataset.drop==='pool'||el.dataset.drop==='bill'&&+el.dataset.index!==i)el.classList.add('rt-target')
+ }
+}
+function dragOver(ev){
+ const target=ev.target.closest('[data-drop]');
+ if(!target)return;
+ ev.preventDefault();
+ const good=rt.drag?target.classList.contains('rt-target'):ev.dataTransfer.types.includes('Files');
+ ev.dataTransfer.dropEffect=good?(rt.drag?'move':'copy'):'none';
+ $('rt').querySelectorAll('.hover').forEach(n=>n.classList.remove('hover'));
+ if(good)target.classList.add('hover')
+}
+function dragExit(ev){const el=ev.target.closest('[data-drop]');if(el&&!el.contains(ev.relatedTarget))el.classList.remove('hover')}
+function clearDrag(){rt.drag=null;document.querySelectorAll('#rt .hover,#rt .rt-target').forEach(n=>n.classList.remove('hover','rt-target'))}
+function dropDocs(ev){
+ ev.preventDefault();const el=ev.target.closest('[data-drop]'),drag=rt.drag,valid=el?.classList.contains('rt-target');clearDrag();
+ if(!drag){if(ev.dataTransfer.files.length)selectFiles(ev.dataTransfer.files);return}
+ if(!valid)return;
+ const {i,j,files}=drag,kind=el.dataset.drop,target=+el.dataset.index;
+ if(flight&&i>=0&&(kind==='leg'||kind==='cat')){
+  airEdit(i);
+  if(kind==='leg')changeLeg(+el.dataset.leg);
+  else{draft.t=+el.dataset.cat;if(draft.t===1&&draft.meal===4)draft.meal=3;chooseScope(true)}
+  return
+ }
+ if(kind==='leg'){selectDest(0,el.dataset.leg);return newExpense(files)}
+ if(kind==='pool')return unlinkDoc(i,j);
+ if(i>=0&&kind==='bill'){
+  return show(`<h3>移动附件</h3><p>将「${esc(files[0].name)}」移到「${esc(bills[target].name)}」？两笔金额保持不变。</p>${actions('moveDoc('+i+','+j+','+target+')','确认移动')}`)
+ }
+ if(kind==='bill')appendDocs(target,files);
+ else if(kind==='cat')newExpense(files,+el.dataset.cat);
+ else newExpense(files)
+}
+function moveDoc(i,j,target){
+ if(!flight&&invoiceInfo([...bills[target].files,bills[i].files[j]]).conflict){
+  box.close();rt.status='目标费用已关联另一张发票，请分开录入。';return drawTickets()
+ }
+ bills[target].files.push(bills[i].files.splice(j,1)[0]);box.close();rt.status='附件已移动，费用金额不变';render()
+}
+
+let draft,index,available;
+function makeRow(t,d){
+ d=d||allDays()[0];
+ return {d,kind:0,end:t?'':addDay(d,1),ids:[],cents:0}
+}
+function editBill(i,d,files=[]){
+ if(flight)return airEdit(i,files);
+ index=i;available=pool.slice();
+ draft=i<0?{name:'',city,t:category,rows:[makeRow(category,d)],files:files.slice()}:{...bills[i],rows:structuredClone(bills[i].rows),files:[...bills[i].files,...files]};
+ draft.roles={...a.fileRoles};
+ if(i>=0&&draft.rows.length>1)draft.fixed=total(bills[i]);if(i<0&&rt.person)draft.rows[0].ids=[rt.person];
+ drawBill()
+}
+function drawBill(){
+ const scroll=box.open?box.scrollTop:0;
+ const b=draft,t=b.t;
+
+ show(`<div class="row"><h3>${ticketTypes[t]} · ${esc(city)}</h3><i></i><button class="link" aria-label="关闭" onclick="box.close()">×</button></div>
+ ${step===1?` <div class="row"><b>关联文件</b><small>每笔关联一张发票，机票、登机牌等选“附件”。不同发票分开录入。</small><i></i><button onclick="$('append').click()">＋ 选择文件</button><input id="append" type="file" hidden multiple onchange="draft.files.push(...this.files);drawBill()"></div>
+ ${available.filter(f=>!b.files.includes(f)).map(f=>`<button class="link wrap" onclick="draft.files.push(available[${available.indexOf(f)}]);drawBill()">＋ ${esc(f.name)}</button>`).join('')}
+ <div>${b.files.map(fileEditor).join('')}</div>`:''}
+ ${b.rows.map((r,j)=>`<div class="alloc"><div class="row"><b>${!t?'房间 / 时段':'明细'} ${j+1}</b>
+ <input type="date" aria-label="发生日期" value="${r.d}" onchange="changeDay(${j},this.value)">${!t?`至 <input type="date" aria-label="退房" value="${r.end}" onchange="draft.rows[${j}].end=this.value;drawBill()"><small>${gap(r.d,r.end)>0?gap(r.d,r.end)+' 晚':'检查日期'}</small>`:`<select aria-label="用车类型" onchange="draft.rows[${j}].kind=+this.value;draft.sample=false">${opts(transportKinds,r.kind)}</select>`}<i></i>
+ <label>${t?'金额':'整段房费'} ¥ <input aria-label="金额" type="number" min="0" step=".01" value="${r.cents?r.cents/100:''}" placeholder="0.00" oninput="draft.rows[${j}].cents=Math.round(+this.value*100);preview()"></label>
+ ${b.rows.length>1?`<button class="subtle" onclick="if(index>=0)draft.fixed=total(bills[index]);draft.rows.splice(${j},1);drawBill()">移除</button>`:''}</div>
+ ${helpers(r,j)}<div onchange="draft.rows[${j}].ids=checked(this);preview()">${checks(r.ids,p=>fits(p,r,t))}</div></div>`).join('')}
+ <div class="row">${b.rows.length>1&&b.fixed!=null?button('平均拆分','evenSplit()','soft'):''}<button class="link" onclick="moreRow()">＋ ${t?'增加明细':'同票增加房间或时段'}</button><i></i><span>合计</span><b class="sum" id="lineSum"></b></div>
+ ${index>=0?'<button class="subtle" onclick="removeBill()">移除此笔费用</button>':''}
+ ${actions('saveBill()','保存费用')}`,true);preview();box.scrollTop=scroll
+}
+
+function moreRow(){
+ if(index>=0)draft.fixed=total(bills[index]);const r=draft.rows.at(-1),n=makeRow(draft.t,r.d);n.end=r.end;n.kind=r.kind;
+ draft.rows.push(n);drawBill();box.scrollTop=box.scrollHeight
+}
+function changeDay(i,d){
+ if(!d)return drawBill();
+ const r=draft.rows[i];r.d=d;if(!draft.t&&r.end<=d)r.end=addDay(d,1);drawBill()
+}
+const share=(r,id)=>!r.ids.includes(id)?0:Math.floor(r.cents/r.ids.length)+Number(r.ids.indexOf(id)<r.cents%r.ids.length);
+function preview(){
+ $('lineSum').textContent=m(total(draft))+(draft.fixed!=null?'　差额 '+m(draft.fixed-total(draft)):'');
+ $('err').textContent=''
+}
+function removeBill(){pickedRows.clear();pool.push(...bills[index].files);bills.splice(index,1);box.close();render()}
+function saveBill(){
+ if(draft.fixed!=null&&draft.fixed!==total(draft))return fail('拆分合计应为 '+m(draft.fixed)+'，差额 '+m(draft.fixed-total(draft)));
+
+ const b=draft,seen=new Set();
+ if(invoiceInfo(b.files,b.roles).conflict)return fail('请将不同发票分开录入，同一张发票可增加多条明细。');
+ if([...box.querySelectorAll('input[type=number]')].some(el=>!el.checkValidity()))return fail('金额需精确到分');
+ for(const r of b.rows){
+ if(!r.d||(!b.t&&(!r.end||r.end<=r.d)))return fail('请检查发生日期和离店日期');
+ if(!r.ids.length||r.ids.some(id=>!fits(find(id),r,b.t)))return fail('请选择该时段内实际参与人员');
+ if(!Number.isSafeInteger(r.cents))return fail('请检查费用金额');
+ if(!(b.t===1&&r.kind===2)&&r.cents<=0)return fail('请填写每笔实报金额');
+ if(b.t===1&&r.kind===2&&r.cents!==0)return fail('派车单仅作凭证，请清空金额');
+ if(!b.t)for(const id of r.ids){
+ for(let d=r.d;d<r.end;d=addDay(d,1)){
+ const key=id+'-'+d;
+ if(seen.has(key)||bills.some((x,i)=>i!==index&&x.t===0&&x.rows.some(y=>y.ids.includes(id)&&y.d<=d&&d<y.end)))return fail(find(id).name+' 在 '+d+' 已安排住宿，请核对房间。');
+ seen.add(key)
+ }}
+ }
+ const fset=new Set();
+ for(const f of b.files){
+ const key=f.name+'-'+f.size+'-'+f.lastModified;
+ if(fset.has(key)||bills.some((x,i)=>i!==index&&x.files.some(g=>g.name===f.name&&g.size===f.size&&g.lastModified===f.lastModified)))return fail('疑似重复文件，请核对 '+f.name);
+ fset.add(key)
+ }
+ if(index>=0)pool.push(...bills[index].files.filter(f=>!b.files.includes(f)));
+ a.fileRoles=draft.roles;delete draft.roles;
+ delete draft.fixed;pool=pool.filter(f=>!b.files.includes(f));b.city=city;
+ b.name=b.name.trim()||ticketTypes[b.t];
+ if(index===-1)bills.push(b);else {if(b.sample&&b.rows[0].d!==bills[index].rows[0].d)b.sample=false;bills[index]=b}
+ pickedRows.clear();if(step===1){
+  if(!matchBill(b)){rt.type=b.t}
+  if(!matchBill(b)) {rt.person=0;rt.date=''}
+  rt.status='费用已保存，关联 '+b.files.length+' 份文件'
+ }
+ box.close();render()
+}
+
+const tripDates='07.13 – 07.17',tripRoute='虹桥 ⇄ 香港',sharedTrip=tripDates+' '+tripRoute;
+const legs=['07.13 虹桥 → 香港','07.17 香港 → 虹桥','07.21 虹桥 → 广州 / 深圳（已取消）','行程 · '+sharedTrip,'待确认'];
+const airTypes=['客人餐','机组餐','机组交通','其他费用','机供品采购'];
+const layers=$('layers'),main=$('main'),mast=$('mast'),bottom=$('bottom');
+
+const paths={air:'M21 3Q19 1 16 5L13 8 4 6 2 8 10 12 6 17 3 16 2 17 7 22 8 21 7 18 12 14 16 22 18 20 16 11 20 7Q23 4 21 3Z',trip:'M3 7H21V21H3Z M8 7V4H16V7 M3 12Q12 16 21 12 M12 12V16',search:'M17 17L22 22 M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10',cash:'M3 5H21V19H3Z M3 10H21 M7 15H11',doc:'M5 3H15L20 8V21H5Z M8 12H16 M8 16H16 M14 3V9H20',back:'M21 12H3 M10 5L3 12 10 19',check:'M3 13L9 19 21 5',save:'M3 3H17L21 7V21H3Z M8 3V10H16V3 M8 21V15H16V21',send:'M2 10L22 2 14 22 11 13Z M11 13L22 2',tune:'M3 7H9 M13 7H21 M3 17H13 M17 17H21 M9 4V10H13V4Z M13 14V20H17V14Z',clip:'M9 12L15 6Q18 4 19 7L9 18Q3 21 4 14L15 3Q22 0 22 8L11 20Q3 26 1 17'};
+const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+let docs=[],id=-1,a,flight=false,view=0,only=false,expanded=new Set(),query='',type='全部类型',filter='全部',db,toastTimer,planGroup=0,planBackup,peopleBackup;
+const funds=(d)=>sum(d.bills.map(total))+(d.allowance||0);
+function newClaim(){
+ show('<h3>新建报销单</h3><div class="row">'+button('航班保障','createClaim(0)','soft')+button('员工差旅','createClaim(1)','soft')+'</div>')
+}
+function createClaim(type){
+ const d=seed(type);
+ d.id=Date.now();d.no='JM-BX-'+d.id;
+ docs.unshift(d);box.close();location.hash='claim-'+d.id
+}
+function rawSeed(i){
+ const base={id:i,status:'草稿',pool:[],bills:[],ps:[],selections:new Map(),seq:0,offset:0,urgency:'正常',company:'JetMaster',memo:''};
+ if(!i){
+ return {...base,title:'B1234 虹桥往返香港航班保障',no:'JM-FL-0713',applicant:'沈星',agent:'沈星',dept:'贵宾服务部',payee:'沈星',type:'航班保障',description:'含 7 月 21 日航班取消前已发生的费用。',from:'2025-07-13',to:'2025-07-21',loan:500000}}
+ const ps=demoNames.map((name,i)=>({id:i+1,name,level:[0,1,2,3,3,4,4,4][i],mode:i<5?0:5,task:''}));
+ const days=['2026-11-04','2026-11-05','2026-11-06'],ride=[6,1,2,3,7],stay=[1,2,3,4,5];
+ const selections=new Map();
+ for(const n of ride)for(const d of [days[0],days[2]])selections.set(n+'|0|'+d,true);
+ for(const n of stay)for(const d of days.slice(0,2))selections.set(n+'|1|'+d,true);
+ return {...base,no:'JM-TR-1106',title:'广州航展出差报销申请',type:'员工差旅',applicant:'林遥',agent:'林遥',dept:'包机销售部',payee:'林遥',city:'广州',reason:'参加广州航展',from:days[0]+'T10:00',to:days[2]+'T18:00',ps,selections,seq:8,allowance:291000,description:'',linked:true}
+}
+function tell(text){clearTimeout(toastTimer);$('toast').textContent=text;toastTimer=setTimeout(()=>$('toast').textContent='',3000)}
+async function boot(){
+ docs=[seed(0),seed(1)];
+ try{db=await new Promise((yes,no)=>{const r=indexedDB.open('jetmaster-claims-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('claims');r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)});
+ const stored=await new Promise((yes,no)=>{const r=db.transaction('claims').objectStore('claims').getAll();r.onsuccess=()=>yes(r.result);r.onerror=no});
+ db.onversionchange=()=>db.close();
+ for(const x of stored){
+  const i=docs.findIndex(d=>d.id===x.id);
+  if(i<0)docs.unshift(x);else docs[i]=x
+ }
+ }catch{tell('浏览器存储不可用，当前改动仅保留至刷新')}
+ route()
+}
+function syncDoc(){
+ if(!a)return;
+ Object.assign(a,{bills,pool,ps,seq,selections,city,reason,from,to,allowance:flight?0:subsidy()})
+}
+async function save(status='草稿'){
+ syncDoc();if(!db)return tell('浏览器存储不可用，未写入草稿');
+ const next={...a,status},target=a;
+ try{
+ await new Promise((yes,no)=>{const tx=db.transaction('claims','readwrite');tx.objectStore('claims').put(next,id);tx.oncomplete=yes;tx.onabort=no});
+ target.status=status;if(target===a)render();tell(status==='草稿'?'草稿已保存在当前浏览器':'已模拟提交，未发送至审批系统')
+ }catch{tell('本地保存失败，请检查浏览器存储空间')}
+}
+function route(){
+ bulkMode=false;wideMode=false;document.body.classList.remove('wideReview');pickedRows.clear();fold.clear();clearTimeout(toastTimer);$('toast').textContent='';if(planBackup)cancelPlan();if(layers.open)layers.close();if(box.open)box.close();if($('mealPanel').open)$('mealPanel').close();
+ id=location.hash.startsWith('#claim-')?Number(location.hash.slice(7)):['#flight','#travel'].indexOf(location.hash);view=0;only=false;expanded.clear();step=0;resetTickets();
+ a=docs.find(d=>d.id===id);flight=a?.type==='航班保障';
+ if(a){
+ if(flight)loadFlight(a);
+ ({bills,pool,ps,seq,selections,city,reason,from,to}=a);
+ ticketTypes=flight?airTypes:['住宿费','市内交通费']
+ }
+ render();window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',()=>{if(docs.length)route()});
+const period=d=>dt(d.from).replaceAll('-','.')+' – '+(d.from.slice(0,4)===d.to.slice(0,4)?md(d.to):dt(d.to));
+const flag=(s,c='')=>`<span class="flag ${c}">${esc(s)}</span>`;
+const button=(s,fn,c='link')=>`<button class="${c}" onclick="${fn}">${s}</button>`;
+const status=d=>flag(d.status,d.status==='草稿'?'blue':'');
+
+
+let bulkMode=false;
+let wideMode=false, pickedRows=new Set(),fold=new Set();
+const writable=()=>a.status==='草稿';
+const editBtn=(name,fn,cls='link')=>writable()?button(name,fn,cls):'';
+function render(){
+ syncDoc();
+ mast.innerHTML=`<a class="brand" href="#list"><svg viewBox="0 0 36 32"><path d="M1 19L35 1 23 31 16 21 29 7 12 20 11 28 17 23 13 19 8 21Z"/></svg><b>费用报销</b></a>${a?`<a class="back" href="#list">${ic('back')}返回列表</a><span class="muted">${a.type}</span>`:'<span class="muted">我的单据</span>'}<i></i><span class="local">本地演示 · 按样本文件名匹配</span>${a&&writable()?button(ic('clip')+'上传文件','openTickets()','soft'):''}`;
+ if(!a){bottom.innerHTML='';return home()}
+ const issues=problems(),sumAll=funds(a),over=excess();
+ const oldScroll=$('reviewTable')?.scrollTop||0;
+ main.innerHTML=`<div class="detail-page"><div class="detail-columns">
+ <div class="detail-main">${applicationInfo()}${reimbursementInfo(sumAll)}</div>
+ ${approvalSide()}</div></div>
+ <article class="panel" id="audit"></article>`;
+ audit();if(oldScroll)$('reviewTable').scrollTop=oldScroll;
+ bottom.innerHTML=`<div class="bar row"><span>申请金额</span><b>${m(sumAll)}</b><small class="calcMoney">票据 ${m(sum(bills.map(total)))}${flight?'':'　＋ 补助 '+m(a.allowance)}${over?'　<span class="warn">试算超标 '+m(over)+'</span>':''}</small>${issues.length?button(issues.length+' 项待核对','checkList()','warn link'):''}<i></i>
+ ${writable()?button('重置本单','restore()','subtle')+button(ic('save')+'保存草稿','save()','soft')+button(ic('send')+'提交申请','submitDemo()','primary'):button('返回草稿','save()','soft')}</div>`;
+ if(step===2)drawDesk();if(step===1){layers.innerHTML=tickets();drawTickets()}
+ if(!writable()){bulkMode=false;pickedRows.clear();main.querySelectorAll('#travelers button').forEach(b=>b.disabled=true)}
+}
+
+function infoCell(label,content,span=''){
+ return `<dl class="${span}"><dt>${label}</dt><dd>${content}</dd></dl>`
+}
+const flightRows=[
+  {count:5,values:['B1234','2025-07-13','上海虹桥','11:53','13:46','香港','已完成']},
+  {count:5,values:['B1234','2025-07-17','香港','10:02','12:00','上海虹桥','已完成']},
+  {count:5,values:['B1234','2025-07-21','上海虹桥','—','—','广州 / 深圳（待核）','已取消']}
+ ];
+function linkedFlights(){
+ // 对照稿的 B1234 样本，保持费用归属使用的 legs 索引和航班资料入口不变。
+ const headers=['飞机注册号','航班日期','起飞机场','实际起飞','实际降落','降落机场','状态'];
+ const rows=flightRows.map(r=>r.values);
+ return `<div class="full" id="legPanel">
+ <div class="row"><b id="flightHeading">关联航班</b><i></i>${button('B1234 / G550','flightInfo()')}${editBtn('配置餐费标准','mealSettings()','soft')}</div>
+ <div class="leg-scroll" tabindex="0" role="region" aria-labelledby="flightHeading">
+ <table aria-label="航段明细"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
+ <tbody id="claimLegs">${rows.map(row=>`<tr>${row.slice(0,-1).map(v=>`<td>${esc(v)}</td>`).join('')}<td class="${row[6]==='已取消'?'warning':'good'}"><span class="leg-state">${esc(row[6])}</span></td></tr>`).join('')}</tbody>
+ </table></div></div>`
+}
+function applicationInfo(){
+ const urgency=a.urgency==='正常'?'普通':a.urgency;
+ const context=flight?linkedFlights():[
+  infoCell('关联出差申请',`<div class="context-values">${button(a.linked?'出差申请 JM-TR-1104':'关联出差申请','requestInfo()')}${editBtn('编辑行程','editTrip()')}</div>`),
+  infoCell('目的地',esc(city)),infoCell('地区类别',zone()),
+  infoCell('出差日期',period(a)),infoCell('出差天数',days()+' 天'),infoCell('出差事由',esc(reason))
+ ].join('');
+ return `<article class="panel">
+ <div class="document-head"><h1>报销详情</h1><span class="document-no">单号 ${esc(a.no)}</span>${status(a)}${flag(a.type,'claim-type')}</div>
+ <div class="pad"><div class="row detail-heading"><h2>申请信息</h2><i></i>${editBtn('编辑申请','editHead()')}</div>
+ <div class="fields">
+ ${infoCell('申请标题',esc(a.title),'full')}
+ ${infoCell('报销公司',esc(a.company))}${infoCell('申请日期',flight?'2025-09-02':'2026-11-19')}${infoCell('币种','人民币（CNY）')}
+ ${infoCell('报销人 / 部门',esc(a.applicant)+' · '+esc(a.dept))}${infoCell('经办人',esc(a.agent))}${infoCell('紧急度',flag(urgency,'urgency '+(urgency==='普通'?'':'gold')))}
+ ${context}
+ ${flight?'':infoCell('出差人员　'+ps.length+' 人',`<div id="travelers">${roster()}${editBtn('＋ 添加人员','addPeople()')}<div class="warn" id="msg"></div></div>`,'full')}
+ ${flight?'':infoCell('出差补助',`<div id="benefits">
+ <div class="benefit-total"><small>补助合计</small><strong>${m(subsidy())}</strong></div>
+ <div><small>交通补助</small><b>${m(sum(ps.map(p=>calc(p).tr)))}</b></div>
+ <div><small>伙食补助</small><b>${m(sum(ps.map(p=>calc(p).meal)))}</b></div>
+ <div><small>计补范围</small><b>${ps.filter(receives).length} 人 · ${sum(ps.map(p=>calc(p).eligible))} 人天</b></div>
+ ${editBtn('计算出差补助','plan(2)','soft')}${pendingCount()?`<small class="warn">${pendingCount()} 人需设置计补信息</small>`:''}</div>`,'full')}
+ ${infoCell('申请说明',esc(a.description||'未填写')+(!flight&&a.linked?`<span class="changes">原申请 ${initial.length} 人，${esc(diffStaff())}</span>`:''),'full')}
+ </div></div></article>`
+}
+function reimbursementInfo(amount){
+ return `<article class="panel payment">
+ <div class="paytop"><h2>收款安排</h2><div class="row"><small>申请金额</small><strong>CNY ${m(amount).slice(1)}</strong></div></div>
+ <div class="pad"><div class="row recipient-line"><h3>收款人</h3><b>${esc(a.payee)}</b><i></i>${editBtn('修改收款','payment()')}</div>
+ <div class="payment-body"><div><h3>收款账户</h3><div class="bank-preview">${ic('cash')} 个人账户 <small>演示</small></div></div>
+ <div class="fund-part"><h3>资金安排</h3><div class="fund-row"><span>借款抵扣</span><b>${m(a.offset)}</b></div><div class="fund-row"><span>银行支付</span><b>${a.offset>amount?'抵扣待核':m(amount-a.offset)}</b></div></div></div></div></article>`
+}
+function approvalSide(){
+ const roles=[...(flight?['部门负责人','运控核对','财务初审']:['财务初审','部门负责人']),'财务负责人',...(flight?['分管领导','总裁']:[]),'董事长'];
+ const submitted=!writable();
+ return `<aside class="panel document-side">
+ <div class="row workflow-head"><h2>审批进度</h2><small>模拟</small></div>
+ <div class="document-panel"><div class="approval-route"><ol>
+ <li><h3>发起人</h3><span class="flow-person"><b>${esc(Array.from(a.applicant).at(-1))}</b>${esc(a.applicant)}</span></li>
+ <li><h3>审批人</h3>${roles.map((name,j)=>`<div class="flow-step"><span class="flow-person"><b>${name[0]}</b>${name}${submitted&&!j?flag('待处理','gold'):''}</span></div>`).join('')}</li>
+ <li><h3>执行人</h3><span class="flow-person executor"><b>出</b>出纳</span></li>
+ <li><h3>流程进度</h3><small>${submitted?'已提交，等待'+roles[0]+'处理':'草稿，尚未提交'}</small></li>
+ </ol></div>
+ <div class="approval-log"><h3>审批记录</h3>${submitted?`<span>${esc(a.applicant)}　${flag('提交申请','blue')}</span>`:'<small>暂无审批记录</small>'}</div>
+ </div></aside>`
+}
+
+
+function home(){
+ main.inert=false;
+ main.innerHTML=`<div id="listhead" class="row"><h1>费用报销</h1><span class="muted">${docs.length} 张单据</span><i></i>${button('＋ 新建报销单','newClaim()','primary')}</div>
+ <article class="panel list">
+ <div class="row listtools"><nav id="states"></nav><i></i>
+ <select aria-label="报销类型" onchange="type=this.value;listRows()">${['全部类型','航班保障','员工差旅'].map(s=>`<option ${type===s?'selected':''}>${s}</option>`).join('')}</select>
+ <label class="find">${ic('search')}<input type="search" placeholder="搜索标题、单号或报销人" value="${esc(query)}" oninput="query=this.value;listRows()"></label></div>
+ <div class="sheet"><table class="docs"><thead><tr>${['申请标题 / 单号','报销类型','报销人','业务日期','申请金额（元）','状态','操作'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="row listfoot"><small id="shown"></small><i></i><small>币种　人民币</small></div></article>`;
+ listRows()
+}
+function listRows(){
+ const state=s=>docs.filter(d=>s==='全部'||s===d.status);
+ $('states').innerHTML=['全部','草稿','已提交'].map(s=>button(s+' <small>'+state(s).length+'</small>',`filter='${s}';listRows()`,filter===s?'on':'')).join('');
+ const rows=state(filter).filter(d=>(type==='全部类型'||d.type===type)&&[d.title,d.no,d.applicant,d.type].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ $('shown').textContent='共 '+rows.length+' 条';
+ $('rows').innerHTML=rows.map(d=>`<tr onclick="location.hash='claim-${d.id}'"><td><div class="row"><span class="square ${d.id?'teal':''}">${ic(d.type==='员工差旅'?'trip':'air')}</span><div><b>${esc(d.title)}</b><small>${d.no}</small></div></div></td><td>${d.type}</td><td>${esc(d.applicant)}<small>${esc(d.dept)}</small></td><td>${period(d)}</td><td><strong>${m(funds(d))}</strong></td><td>${status(d)}</td><td><a href="#claim-${d.id}">${d.status==='草稿'?'编辑':'查看'}　›</a></td></tr>`).join('')||'<tr><td colspan="7">未找到单据</td></tr>'
+}
+
+
+function table(head,rows){return `<div class="sheet"><table class="matrix"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}
+const initial=['江城','沈星','林远','林遥','苏航','顾宁','程悦','唐欣'];
+function diffStaff(){
+ const names=ps.map(p=>p.name),added=names.filter(n=>!initial.includes(n)),removed=initial.filter(n=>!names.includes(n));
+ return [added.length?'新增 '+added.join('、'):'',removed.length?'减少 '+removed.join('、'):''].filter(Boolean).join('，')||'名单一致'
+}
+
+function requestInfo(){
+ show(`<h3>出差申请 JM-TR-1104</h3>${flag('原申请已通过')}<p>参加广州航展　2026.11.04 至 11.06　员工票</p><p>原申请　${initial.join('、')}</p><p>实际出差　${esc(ps.map(p=>p.name).join('、'))}</p><p class="warn">${esc(diffStaff())}</p>
+  ${a.order?button('查看往返订单','previewDoc(-2,0)'):''}<p>关联时带入广州、事由及日期，保留已确认的人员变更。票据金额不会被覆盖。</p>${writable()?actions('linkRequest()',a.linked?'解除关联':'关联并带入'):button('关闭','box.close()')}`)
+}
+function linkRequest(){
+ if(!a.linked){city='广州';reason='参加广州航展';from='2026-11-04T10:00';to='2026-11-06T18:00'}
+ a.linked=!a.linked;done()
+}
+
+function flightInfo(){
+ show(`<h3>航班资料 · B1234</h3><p>07.13 至 07.17　虹桥往返香港</p><p>07.21 航班因故取消。原流程与明细分别列示广州、深圳，目的地待核，已发生的费用单独保留。</p><p>　</p>${button('关闭','box.close()','outline')}`)
+}
+function editTrip(){
+ show(`<h3>编辑出差安排</h3><small>北京时间</small><div class="forms">${input('出差地点','city',city)}${input('出差事由','reason',reason)}${input('出差开始时间','from',from,'datetime-local')}${input('出差结束时间','to',to,'datetime-local')}</div>${input('申请说明','desc',a.description)}${actions('saveTrip()','保存')}`,true)
+}
+const valueOf=k=>$(k).value.trim();
+function saveTrip(){
+ const x=valueOf('from'),y=valueOf('to');
+ if(!valueOf('city')||!valueOf('reason')||!x||!y||y<x||gap(x,y)>=366)return fail('请检查地点、事由和日期，演示最多 366 天');
+ from=x;to=y;city=valueOf('city');reason=valueOf('reason');a.description=valueOf('desc');done()
+}
+function input(title,k,v,t='text'){return field(title,`<input id="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'step="0.01" min="0"':''}>`)}
+function editHead(){
+ show(`<h3>申请信息</h3>${input('申请标题','title',a.title)}<div class="forms">${input('公司','company',a.company)}${input('报销部门','dept',a.dept)}${input('报销人','claimant',a.applicant)}${input('经办人','agent',a.agent)}${field('紧急程度','<select id="urgency">'+['正常','紧急','特急'].map(s=>`<option ${s===a.urgency?'selected':''}>${s}</option>`).join('')+'</select>')}</div>${input('申请说明','memo',a.description)}${actions('saveHead()','保存')}`,true)
+}
+function saveHead(){
+ if(['title','company','dept','claimant','agent'].some(k=>!valueOf(k)))return fail('请补齐申请信息');
+ Object.assign(a,{title:valueOf('title'),company:valueOf('company'),dept:valueOf('dept'),applicant:valueOf('claimant'),agent:valueOf('agent'),urgency:valueOf('urgency'),description:valueOf('memo')});done()
+}
+function payment(){
+ show(`<h3>收款信息</h3><p>申请金额 ${m(funds(a))}　未还借款 ${m(a.loan||0)}（演示）</p>${input('收款人','payee',a.payee)}${input('借款抵扣金额（元）','off',a.offset/100,'number')}${actions('savePayment()','保存')}`)
+}
+function savePayment(){
+ const cents=Math.round(100*valueOf('off'));
+ if(!valueOf('payee')||!valueOf('off')||!$('off').checkValidity()||cents>Math.min(a.loan||0,funds(a)))return fail('请核对收款人及抵扣金额，不能超出借款余额或申请金额');
+ a.payee=valueOf('payee');a.offset=cents;a.offsetEdited=true;done()
+}
+function done(){box.close();render();if(planBackup)refreshPlan()}
+function restore(){
+ show('<h3>重置本单？</h3><p>将替换本单的本地草稿和新增附件。原版页面及电脑上的文件不受影响。</p>'+actions('resetOne()','确认重置'))
+}
+async function resetOne(){
+ box.close();
+ docs[docs.indexOf(a)]={...seed(flight?0:1),id,no:a.no};
+ route();await save()
+}
+function submitDemo(){
+ show(`<h3>模拟提交申请</h3><p>${esc(a.title)}　${m(funds(a))}</p><p>${problems().length?`仍有 ${problems().length} 项待核对，提交演示会保留全部提示。`:''}仅在浏览器演示，不发送审批或付款。</p>${actions("box.close();save('已提交')",'确认模拟提交')}`)
+}
+function plan(g){
+ if(!planBackup){planBackup=new Map(selections);peopleBackup=structuredClone(ps)}
+ planGroup=g;layers.className='planner';
+ layers.innerHTML=`<div class="row modalhead"><h2>按人核对出差补助</h2><small>${esc(city)}　${period(a)}</small><i></i>${button('差标依据','rules()')}</div><div id="planNav" class="row"></div><div id="selection"></div>
+ <div class="row modalend"><span id="trial" aria-live="polite"></span><i></i>${button('取消','cancelPlan()','outline')}${button('保存补助','confirmPlan()','primary')}</div>`;
+ refreshPlan();if(!layers.open)layers.showModal()
+}
+function refreshPlan(){
+ const pane=$('selection').querySelector('.scroll'),left=pane?.scrollLeft||0,top=pane?.scrollTop||0;
+ $('planNav').innerHTML='<small>先勾选领补人员，再按日期调整。点击日期可整列选择，点击金额可调整职级和计补情况。</small>';
+ $('selection').innerHTML=expenseSection(planGroup,allDays()).replace(/<button class="link" onclick="plan[^>]+>查看本组<\/button>/,'');
+ syncHeaders();$('selection').querySelector('.scroll').scroll(left,top);
+ $('trial').textContent='交通 '+m(sum(ps.map(p=>calc(p).tr)))+'　伙食 '+m(sum(ps.map(p=>calc(p).meal)))+'　合计 '+m(subsidy())+(pendingCount()?'　'+pendingCount()+' 人需设置计补信息':'')
+}
+function cancelPlan(){selections=planBackup;ps=peopleBackup;planBackup=null;layers.close();render()}
+function confirmPlan(){planBackup=null;layers.close();render();tell('已更新补助，票据金额不变')}
+function openTickets(){
+ step=1;resetTickets();layers.className='tickets';layers.innerHTML=tickets();layers.showModal();drawTickets()
+}
+function wideTickets(){rt.big=!rt.big;layers.classList.toggle('full',rt.big);layers.innerHTML=tickets();drawTickets()}
+function closeTickets(){step=0;layers.close();resetTickets();render()}
+layers.oncancel=e=>{e.preventDefault();if(planBackup)cancelPlan();else closeTickets()};
+function originalDoc(f){
+ const url=esc(f.url);
+ show(`<div class="row"><h3 class="wrap">${esc(f.name)}</h3><i></i>${button('关闭','box.close()','outline')}</div><p><a href="${url}" target="_blank" rel="noopener">打开本机原件 ↗</a></p>${fileKind(f)==='图片'?`<img src="${url}" style="max-width:100%;max-height:66vh" alt="票据原件">`:fileKind(f)==='PDF'?`<iframe title="票据原件" src="${url}" style="width:100%;height:60vh;border:none"></iframe>`:'请使用本机应用查看该文件。'}`,true)
+}
+function matchBill(b,person=rt.person,date=rt.date,t=rt.type){
+ if(t!==-1&&b.t!==t)return false;
+ if(flight)return date===''||b.leg===+date;
+ return b.rows.some(r=>(!person||r.ids.includes(person))&&(!date||(b.t===0?r.d<=date&&date<r.end:r.d===date||b.sample&&date==='2026-11-06')))
+}
+
+
+
+const mealNames=['早餐','午餐','晚餐','点心','零食水果'];
+const pilots=['机长','副驾驶','乘务'];
+
+// 机组餐限额以分保存。同一航段、同一餐次整组共用一份限额。午餐、晚餐分别核算。
+const crewTariffs=[
+ {name:'境内早餐',price:10000},{name:'境内正餐',price:20000},{name:'境内点心',price:12000},
+ {name:'境外早餐',price:16000},{name:'境外正餐',price:40000},{name:'境外点心',price:26000}
+];
+const crewCode=(z,k)=>z*3+[0,1,1,2][k];
+const crewRate=b=>crewTariffs[crewCode(b.area,b.meal)];
+function mealSubject(b,i){
+ const title=ticketTypes[b.t];
+ if(!writable())return '<b>'+title+'</b>';
+ return `<button class="crewSubject" aria-haspopup="dialog" aria-label="选择${title}标准，${esc(b.name)}" onclick="airEdit(${i},[],${b.t},true)"><b>${title}</b><span aria-hidden="true">⌄</span></button>`
+}
+function mealTiles(title,items,selected,action,prices){
+ return `<div class="mealTiles"><b>${title}</b><div class="crewChoices" role="group" aria-label="${title}">${items.map((name,i)=>`<button type="button" aria-pressed="${selected===i}" onclick="${action(i)}"><span>${name}</span>${prices?`<small>${m(prices[i]*100)} / 客</small>`:''}</button>`).join('')}</div></div>`
+}
+function guestFields(b){
+ const {tier,count}=b.pax;
+ return mealTiles('客人类型',['普通（常规）','VIP（常规）','VVIP'],tier,i=>'draft.pax.tier='+i+';airForm()')
+ +mealTiles('用餐地',area,b.area,i=>'draft.area='+i+';airForm()')
+ +mealTiles('餐次',['早餐','午餐（正餐）','晚餐（正餐）','点心','零食水果饮料'],b.meal,i=>'changeMeal('+i+')',guestTypes[tier]?paxPrices[tier===2?1:0][b.area]:null)
+ +`<label class="row">客人数量（人）<input type="number" min="1" step="1" id="guestCount" value="${count||''}" oninput="draft.pax.count=+this.value;previewMeal()"></label>`
+}
+function crewFields(b){
+ const active=crewCode(b.area,b.meal);
+ return mealTiles('餐次',mealNames.slice(0,4),b.meal,i=>'changeMeal('+i+')')+`<div class="row crewHead"><b>机组餐标准</b><small>整组每餐共用一个限额</small></div>
+ <div class="crewChoices" role="group" aria-label="机组餐标准">${crewTariffs.map((t,i)=>`<button type="button" data-tariff="${i}" aria-pressed="${i===active}" onclick="chooseCrewRate(${i})"><span>${t.name}</span><b>${m(t.price)}<small> / 机组</small></b></button>`).join('')}</div>`
+}
+function chooseCrewRate(code){
+ draft.meal=[0,draft.meal===2?2:1,3][code%3];
+ draft.area=Math.floor(code/3);
+ airForm()
+}
+let pickingMeal=false;
+
+const paxPrices=[[[200,400,400,150,190],[300,500,500,300,300]],[[300,500,500,200,265],[600,600,600,500,470]]];
+const area=['境内','境外'];
+const role=p=>pilots[p.post];
+const guestTypes=['普通','VIP','VVIP'];
+const examplePax={tier:0,count:5};
+// 0～2 是航段，3 是独立的往返行程。4 为待确认，不与其他费用共用标准。
+const hasPaxScope=leg=>Number.isInteger(leg)&&leg>=0&&leg<=3;
+const paxScopeName=b=>b.leg===3?'行程':'航班';
+function initPax(d){
+ flightRows.forEach(({count},leg)=>d.paxByLeg[leg]??={tier:0,count});
+ d.paxByLeg[3]??={...examplePax}
+}
+const plannedMeal=b=>a.mealPlan?.[mealKey(b)];
+function paxOf(b){
+ if(b.pax)return b.pax;
+ const base=a.paxByLeg[b.leg]??examplePax;
+ const count=plannedMeal(b)?.count;
+ return count==null?base:{...base,count}
+}
+const countOK=n=>Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(n*60000);
+function assignPax(b,pax){
+ if(hasPaxScope(b.leg)){a.paxByLeg[b.leg]={...pax};delete b.pax}
+ else b.pax={...pax}
+}
+function loadFlight(d){
+ // 旧稿仅沿用航段、用餐地及餐次。移除过时的个人餐标，不改其他费用的名单。
+ for(const b of d.bills)if(b.t===1){
+  delete b.crewRates;
+  for(const r of b.rows)r.ids=[]
+ }
+ for(const [key,slot] of Object.entries(d.mealPlan||{})){
+  if(key.startsWith('1/'))d.mealPlan[key]={area:slot.area,ids:[]}
+ }
+ // 兼容按客人记录的旧草稿，以及按单笔预填行程人数的草稿。只在内存中转换。
+ const legacy=!d.paxByLeg;
+ const guests=new Map(d.ps.filter(p=>p.guest).map(p=>[p.id,p.vip?2:0]));
+ if(legacy){d.paxByLeg={};d.ps=d.ps.filter(p=>!p.guest)}
+ for(const b of d.bills.filter(b=>b.t===0)){
+  if(legacy){
+   const r=b.rows[0],tiers=new Set(r.ids.map(id=>guests.get(id)));
+   b.pax={tier:tiers.size===1?[...tiers][0]:-1,count:r.ids.length};
+   r.ids=[]
+  }
+  if(!hasPaxScope(b.leg)||!b.pax)continue;
+  const prev=d.paxByLeg[b.leg],pax={...b.pax};
+  // 同一归属的旧记录不一致时，保留一致的字段，冲突项由经办人确认。
+  if(prev&&prev.tier!==pax.tier)pax.tier=-1;
+  if(prev&&prev.count!==pax.count)pax.count=0;
+  d.paxByLeg[b.leg]=pax;
+  delete b.pax
+ }
+ initPax(d)
+}
+function paxFields(pax){
+ return `<div class="forms">${field('客人类型',`<select id="guestType">${pax.tier===-1?'<option value="-1">待确认</option>':''}${opts(guestTypes,pax.tier)}</select>`)}
+ ${field('客人数量（人）',`<input type="number" min="1" step="1" id="guestCount" value="${pax.count||''}" placeholder="请填写人数">`)}</div>`
+}
+function readPax(){
+ const count=+$('guestCount').value;
+ return {tier:+$('guestType').value,count:countOK(count)?count:0}
+}
+function paxError({tier,count}){
+ if(!guestTypes[tier])return '请确认客人类型';
+ if(!countOK(count))return '客人数量须为正整数';
+ return ''
+}
+function seed(i){
+ const d=rawSeed(i);
+ if(!i){
+ d.ps=['陈航','林川','许晴'].map((name,post)=>({id:post+1,name,post}));
+ d.paxByLeg={};initPax(d);
+ }else d.timeZone='Asia/Shanghai';
+ return d
+}
+function headName(b,r){
+ if(flight&&b.t===1)return '机组整体';
+ if(flight&&b.t===0){
+  const n=paxOf(b).count;
+  return n?n+' 位客人':'人数待确认'
+ }
+ return r.ids.map(id=>find(id).name).join('、')||'未指定'
+}
+const hasMealScope=b=>b.t===0?hasPaxScope(b.leg):b.t===1&&b.leg<3;
+const mealKey=b=>flight&&hasMealScope(b)?[b.t,b.leg,b.meal].join('/'):null;
+const related=(b,except=bills.indexOf(b))=>mealKey(b)?bills.filter((x,i)=>i!==except&&mealKey(x)===mealKey(b)):[];
+function standard(b,r,except=bills.indexOf(b)){
+ const group=related(b,except),spend=r.cents+sum(group.map(total)),people=flight?[]:r.ids.map(find);
+ let basis='',parts=[],cap=null,issue='',label='据实核对',kind='据实核对';
+ if(flight&&b.t===1){
+   const rate=crewRate(b);
+   kind='机组餐 · '+rate.name;
+   basis=legs[b.leg]+'　'+mealNames[b.meal]+' · '+rate.name+'　'+m(rate.price)+'/机组';
+   if(hasMealScope(b))cap=rate.price;
+   else{label='待匹配';issue='待选航段'}
+ }else if(flight&&b.t===0){
+   const pax=paxOf(b),n=pax.count,k=b.meal,z=b.area;
+   const pct=k>0&&k<4?(n<=4?110:n>=10?90:100):100;
+   kind=ticketTypes[b.t]+' · '+area[z]+mealNames[k];
+   basis=legs[b.leg]+'　'+area[z]+' · '+mealNames[k]+(pct!==100?'　人数系数 '+pct+'%':'');
+   if(!hasMealScope(b)||!n||!guestTypes[pax.tier]){
+    label='待匹配';
+    issue=hasMealScope(b)?paxError(pax):'待选行程或航段'
+   }else{
+    // 现行示例中普通、VIP 同用常规档，VVIP 用独立档。金额单位为分。
+    const unit=paxPrices[pax.tier===2?1:0][z][k];
+    cap=unit*n*pct;
+    parts=[[n+' 位客人',guestTypes[pax.tier],m(unit*100)+' × '+n+' 人'+(pct!==100?' × '+pct+'%':''),cap]]
+   }
+ }else if(!flight&&!b.t){
+   const multi=people.length>1,n=gap(r.d,r.end);
+   kind=multi?'多人住宿':'单人住宿';
+   basis=city+' · '+zone()+'　'+kind+'　'+n+' 晚';
+   parts=people.map(p=>{
+    const unit=rate(p)?.[multi?3:2];
+    return [p.name,levels[p.level],unit?m(unit*100)+' × '+n+' 晚':'待核',unit?unit*100*n:null]
+   });
+   if(people.length&&parts.every(x=>x[3]!=null))cap=sum(parts.map(x=>x[3]));
+   if(multi)issue='合住口径待核';
+   if(cap==null){issue='住宿标准待核';label='待匹配'}
+ }else if(!flight){
+   basis=city+'　'+transportKinds[r.kind];
+   if(r.kind===3)issue='科目待核';
+   if(r.kind===0&&people.some(p=>picked(p,2,r.d)&&calc(p).tr))issue='核对交通补助';
+   if(r.kind===2)label='仅作凭证'
+ }else if(b.t===3){issue='归属待核';label='待核'}
+ // 单笔按实报核标。同餐合计单独核对，票面金额不参与限额计算。
+ const lineExcess=cap==null?0:Math.max(0,r.cents-cap);
+ const excess=cap==null?0:Math.max(0,spend-cap);
+ if(cap!=null)label=m(cap);
+ return {basis,parts,cap,issue,lineExcess,excess,spend,label,kind,group}
+}
+
+// 按归属及餐次保存配置。未写入 count 的餐格始终跟随该航班或行程人数。
+function mealSettings(){
+ if(!flight||!writable())return;
+ const panel=$('mealPanel'),pax=structuredClone(a.paxByLeg),slots=structuredClone(a.mealPlan||{});
+ const linked=new Set(),zones={...a.mealZones};
+ for(const b of bills){
+  const key=mealKey(b);
+  if(!key)continue;
+  linked.add(key);
+  slots[key]={...slots[key],area:b.area,ids:[...b.rows[0].ids]};
+ }
+ let tab=0;
+ const scopes=()=>tab?[0,1,2]:[0,1,2,3],meals=()=>mealNames.slice(0,tab?4:5);
+ const keyOf=(leg,meal)=>mealKey({leg,meal,t:tab});
+ const zoneFor=leg=>{
+  const used=meals().map((_,k)=>slots[keyOf(leg,k)]?.area).filter(z=>z!=null);
+  return new Set(used).size===1?used[0]:zones[tab+'/'+leg]??+(leg===1)
+ };
+ const defaults=leg=>({area:zoneFor(leg),ids:[]});
+ const positions=(d=-1,k=-1)=>scopes().filter(i=>d===-1||d===i).flatMap(i=>meals().flatMap((_,j)=>k===-1||k===j?[[i,j]]:[]));
+ const summary=(key,slot=slots[key])=>{
+  const [t,leg,meal]=key.split('/').map(Number),r={ids:slot.ids,cents:0};
+  const g=t?null:{tier:pax[leg].tier,count:slot.count??pax[leg].count};
+  const result=standard({leg,meal,t,area:slot.area,pax:g},r);
+  return {...result,n:g?.count}
+ };
+ const amount=t=>sum(Object.keys(slots).filter(key=>key.startsWith(t+'/')).map(key=>summary(key).cap??0));
+ const applyRange=(d,k,on)=>{
+  let kept=0;
+  for(const [i,j] of positions(d,k)){
+   const key=keyOf(i,j);
+   if(on)slots[key]??=defaults(i);
+   else if(linked.has(key))kept++;
+   else delete slots[key]
+  }
+  draw();
+  if(kept)$('mealWarning').textContent='已保留 '+kept+' 个关联费用的餐次。如需取消，请先调整相应费用。'
+ };
+ const check=(d,k,text)=>`<label class="pick"><input type="checkbox" data-range="${d},${k}" aria-label="全选${text}">${text}</label>`;
+ function draw(){
+  const planned=positions().filter(([i,j])=>slots[keyOf(i,j)]);
+  const entries=planned.map(([i,j])=>summary(keyOf(i,j)));
+  const rows=scopes().map(i=>{
+   const values=flightRows[i]?.values;
+   const title=values?values[1].replaceAll('-','.'):'行程 · '+tripDates;
+   const info=values?`${values[0]}${i===2?' · 已取消':''}`:tripRoute;
+   const route=values?`<small>${values[2]} → ${values[5]}</small>`:'';
+   const cells=meals().map((s,j)=>{
+    const key=keyOf(i,j),slot=slots[key],label=esc(legs[i]+' '+s);
+    if(!slot)return `<td><button class="cell empty" data-slot="${key}" aria-label="添加${label}">＋</button></td>`;
+    const {n,label:cap}=summary(key);
+    if(tab){
+     const title=crewTariffs[crewCode(slot.area,j)].name;
+     return `<td><button class="cell" data-slot="${key}" aria-label="调整${label}，${title}，${cap}/机组">${title}<small>${cap}/机组</small></button></td>`
+    }
+    return `<td><button class="cell ${slot.count!=null?'custom':''}" data-slot="${key}" aria-label="调整${label}，${n}人，${cap}">${n||'待核'} 人<small>${cap}</small></button></td>`
+   });
+   const rowZones=new Set(meals().map((_,j)=>slots[keyOf(i,j)]?.area).filter(z=>z!=null));
+   const z=rowZones.size>1?-1:rowZones.size?[...rowZones][0]:zoneFor(i);
+   const subtotal=sum(meals().map((_,j)=>slots[keyOf(i,j)]?summary(keyOf(i,j)).cap??0:0));
+   return `<tr><td><b>${check(i,-1,title)}</b><small>${info}${tab?'':` · <button data-count="${i}" class="link" aria-label="调整${title}默认人数">${pax[i].count||'待核'} 人</button>`}</small>${route}</td>
+    ${tab?'':`<td><select class="tier" data-leg="${i}" aria-label="${title}客人等级">${pax[i].tier===-1?'<option value="-1">待确认</option>':''}${opts(guestTypes,pax[i].tier)}</select></td>`}
+    <td><select class="zone" data-leg="${i}" aria-label="${title}用餐地">${z===-1?'<option value="-1" disabled selected>分餐设置</option>':''}${opts(area,z)}</select></td>
+    ${cells.join('')}<td><b>${m(subtotal)}</b></td></tr>`
+  });
+  const x=panel.querySelector('.scroll')?.scrollLeft||0;
+  const opened=panel.querySelector('details')?.open;
+  panel.innerHTML=`<div class="row planHead"><b id="mealTitle">配置餐费标准</b><i></i><button class="link" data-close aria-label="关闭">×</button></div>
+   <div class="row planTabs"><button aria-pressed="${!tab}" data-tab="0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6v1"/></svg>客人餐</button><button aria-pressed="${!!tab}" data-tab="1">${ic('air')}机组餐</button></div>
+   <div class="planBody"><div class="row tools"><small>${tab?'每个航段的机组每餐共用一份限额。点击餐格调整用餐地。':'点击航班旁的人数修改默认值，点击餐格单独调整。蓝色表示当餐已手动设置。'}</small>
+    <button class="link" data-all>全选餐次</button><button class="link" data-batch>批量设置</button><button class="link" data-clear>清空餐次</button></div>
+    <div class="scroll"><table id="mealGrid"><thead><tr><th>航班</th>${tab?'':'<th>客人等级</th>'}<th>用餐地</th>${meals().map((s,j)=>`<th>${check(-1,j,s)}</th>`).join('')}<th>额度</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+    <div class="summary"><span>餐次　${entries.length} 次</span>${tab?'':`<span>用餐人次　${sum(entries.map(e=>e.n))} 人次</span>`}<b>${airTypes[tab]}额度　${m(amount(tab))}</b></div>
+    <details ${opened?'open':''}><summary>查看标准及计算依据</summary>${entries.map(e=>`<p>${esc(e.basis)}　${tab?'':e.parts.map(p=>esc(p[1]+' '+p[2])).join(' + ')+' = '+e.label}</p>`).join('')||'<p>尚未选择餐次</p>'}</details></div>
+   <div class="row planFoot"><div class="warn" id="mealWarning" role="alert"></div><small>客人餐额度 ${m(amount(0))} · 机组餐额度 ${m(amount(1))}</small><button data-close>取消</button><button class="primary" data-save>保存配置</button></div>`;
+  panel.querySelector('.scroll').scrollLeft=x;
+  panel.querySelectorAll('[data-range]').forEach(el=>{
+   const [d,k]=el.dataset.range.split(',').map(Number),list=positions(d,k);
+   const n=list.filter(([i,j])=>slots[keyOf(i,j)]).length;
+   el.indeterminate=!!n&&n<list.length;el.checked=n===list.length;
+   el.onchange=()=>applyRange(d,k,el.checked)
+  });
+  panel.querySelectorAll('[data-leg]').forEach(el=>el.onchange=()=>{
+   const i=+el.dataset.leg;
+   if(el.className==='tier')pax[i].tier=+el.value;
+   else{
+    zones[tab+'/'+i]=+el.value;
+    for(const [d,j] of positions(i)){
+     const slot=slots[keyOf(d,j)];if(slot)slot.area=+el.value
+    }
+   }
+   draw()
+  });
+  panel.querySelectorAll('[data-count]').forEach(el=>el.onclick=()=>editDefault(+el.dataset.count));
+  panel.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{tab=+el.dataset.tab;draw()});
+  panel.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>edit(el.dataset.slot));
+  panel.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>panel.close());
+  panel.querySelector('[data-all]').onclick=()=>applyRange(-1,-1,true);
+  panel.querySelector('[data-clear]').onclick=()=>applyRange(-1,-1,false);
+  panel.querySelector('[data-batch]').onclick=batchMeals;
+  panel.querySelector('[data-save]').onclick=commit;
+ }
+ function editDefault(i){
+  const source=flightRows[i]?.count??examplePax.count;
+  show(`<h3>${legs[i]}</h3><div class="row"><label>默认用餐人数　<input type="number" min="1" step="1" id="baseCount" value="${pax[i].count||''}"> 人</label><i></i>
+   <button class="link" id="restoreBase">恢复${i===3?'行程':'航班'}人数（${source} 人）</button></div>
+   <p>仅调整本单的客人餐。已单独设置人数的餐次保持不变。</p>${actions('','确定')}`);
+  $('restoreBase').onclick=()=>{$('baseCount').value=source};
+  box.querySelector('.primary').onclick=()=>{
+   const n=$('baseCount').valueAsNumber;
+   if(!countOK(n))return fail('客人数量须为正整数');
+   pax[i].count=n;box.close();draw()
+  }
+ }
+ function edit(key){
+  const [,i,j]=key.split('/').map(Number),s=structuredClone(slots[key]??defaults(i));
+  const base=pax[i].count,scope=i===3?'行程':'航班';
+  show(`<h3>${legs[i]} · ${mealNames[j]}</h3>
+   ${tab?field('用餐地',`<select id="crewZone">${opts(area,s.area)}</select>`):
+    `<div class="row"><span>${guestTypes[pax[i].tier]||'类型待确认'} · ${area[s.area]}　${scope}默认 ${base||'待核'} 人</span><i></i><button class="link" id="followCount">恢复${scope}人数</button></div>
+     <label>当餐人数　<input type="number" id="mealCount" min="1" step="1" value="${s.count??(base||'')}"> 人</label>`}
+   <div class="row verdict" id="mealQuota"></div>
+   ${linked.has(key)?'<small>已关联费用，调整后同餐票据将共用新额度。</small>':slots[key]?'<button class="link" id="dropMeal">取消本餐</button>':''}
+   ${actions('','确定')}`);
+  const preview=()=>{
+   if(tab)s.area=+$('crewZone').value;
+   else{
+    const n=$('mealCount').valueAsNumber;
+    if(n===base&&s.count!==base)delete s.count;else s.count=countOK(n)?n:0
+   }
+   const e=summary(key,s);
+   $('mealQuota').innerHTML=e.issue?esc(e.issue):`${tab?crewTariffs[crewCode(s.area,j)].name:e.parts[0][2]}<i></i><b>${e.label}${tab?'/机组':''}</b>`;
+   box.querySelector('.primary').disabled=e.cap==null
+  };
+  box.querySelector('input,select').oninput=preview;
+  if(!tab)$('followCount').onclick=()=>{delete s.count;$('mealCount').value=base||'';preview()};
+  if($('dropMeal'))$('dropMeal').onclick=()=>{delete slots[key];box.close();draw()};
+  box.querySelector('.primary').onclick=()=>{
+   slots[key]=s;box.close();draw()
+  };
+  preview()
+ }
+ function batchMeals(){
+  const picks=(list,name)=>`<div class="mealChoices">${list.map((text,i)=>`<label><input name="${name}" type="checkbox" value="${i}" ${name==='flights'&&i!==3?'checked':''}> ${esc(text)}</label>`).join('')}</div>`;
+  show(`<h3>批量设置 · ${airTypes[tab]}</h3><p>选择航班或行程</p>${picks(scopes().map(i=>legs[i]),'flights')}<p>选择餐次</p>${picks(meals(),'meals')}
+   ${tab?field('用餐地',`<select id="batchZone"><option value="">沿用各餐设置</option>${opts(area,-1)}</select>`):`<label>当餐人数　<input id="bulkCount" type="number" min="1" step="1" placeholder="按默认人数"></label><p><small>留空时，所选餐次各自跟随航班或行程人数。</small></p>`}${actions('','应用设置')}`);
+  const selected=name=>[...box.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>+el.value);
+  box.querySelector('.primary').onclick=()=>{
+   const rows=selected('flights'),cols=selected('meals');
+   if(!rows.length||!cols.length)return fail('请选择归属和餐次');
+   const input=$('bulkCount');
+   if(input&&(!input.checkValidity()||input.value&&!countOK(input.valueAsNumber)))return fail('客人数量须为正整数');
+   for(const i of rows)for(const j of cols){
+    const s=slots[keyOf(i,j)]??=defaults(i);
+    if(tab){if($('batchZone').value!=='')s.area=+$('batchZone').value}
+    else if(input.value&&input.valueAsNumber!==pax[i].count)s.count=input.valueAsNumber;
+    else delete s.count
+   }
+   box.close();draw()
+  }
+ }
+ function commit(){
+  for(const key of Object.keys(slots)){
+   const result=summary(key);
+   if(result.issue){$('mealWarning').textContent=result.basis+'　'+result.issue;return}
+  }
+  a.paxByLeg=pax;a.mealPlan=slots;a.mealZones=zones;
+  for(const b of bills){
+   const slot=slots[mealKey(b)];if(!slot)continue;
+   b.area=slot.area;
+  }
+  panel.close();render();tell('餐费标准已更新，保存草稿后可再次打开')
+ }
+ draw();panel.showModal()
+}
+
+
+function excess(){
+ const keys=new Set();let v=0;
+ for(const b of bills){
+ const k=mealKey(b);if(k&&keys.has(k))continue;if(k)keys.add(k);
+ for(const r of b.rows)v+=standard(b,r).excess
+ }return v
+}
+// 按原件核对拆分后的实报合计，金额单位为分。未知票面不作差额判断。
+function faceWarning(b){
+ if(!Number.isSafeInteger(b.face))return '';
+ const claimed=sum(siblings(b).map(total));
+ return b.face<claimed?'票面金额 '+m(b.face)+' 低于实报 '+m(claimed):''
+}
+function faceHint(b,s){
+ return Number.isSafeInteger(b.face)&&s.cap!=null&&b.face>s.cap&&!faceWarning(b)
+  ?'票面 '+m(b.face)+' 高于标准':''
+}
+function flags(b,r,std=standard(b,r)){
+ const msgs=[];
+ if(std.issue)msgs.push(std.issue);
+ if(std.lineExcess)msgs.push('超标 '+m(std.lineExcess));
+ if(!docsFor(b).length)msgs.push('待补凭证');
+ if(flight){
+ if(b.leg===4)msgs.push('归属待核');
+ if(b.leg===2)msgs.push('取消航班');
+ const warning=faceWarning(b);if(warning)msgs.push(warning)
+ }else{
+ if(b.city!==city)msgs.push('出差地点已变更');
+ if(!fits(null,r,b.t))msgs.push('超出行程')
+ }
+ return [...new Set(msgs)]
+}
+function note(b){return [...new Set(b.rows.flatMap(r=>flags(b,r)))].join(' · ')}
+function mealChecks(){
+ const checks=[],seen=new Set();
+ bills.forEach((b,i)=>{
+  const key=mealKey(b);
+  if(!key||seen.has(key))return;
+  seen.add(key);
+  const s=standard(b,b.rows[0]);
+  if(!s.group.length||!s.excess)return;
+  const label=legs[b.leg]+' · '+ticketTypes[b.t]+' · '+mealNames[b.meal];
+  checks.push({i,text:label+'　'+(1+s.group.length)+' 笔实报合计 '+m(s.spend)+'，限额 '+s.label+'，整餐超标 '+m(s.excess)})
+ });
+ return checks
+}
+function problems(){
+ const list=[];
+ if(a.offset>funds(a))list.push(['借款抵扣超过申请金额','payment()']);
+ if(pool.length)list.push([pool.length+' 份文件待归类','openTickets()']);
+ if(!flight){
+ if(!ps.length)list.push(['请补充出差人员','addPeople()']);
+ ps.forEach((p,i)=>{if(calc(p).pending)list.push([p.name+' · 补助待核，暂未计入','detail('+i+')'])})
+ }
+ bills.forEach((b,i)=>{const s=note(b);if(s)list.push([b.name+'　'+s,'editBill('+i+')'])});
+ for(const {i,text} of mealChecks())list.push([text,'report('+i+',0)']);
+ return list
+}
+function checkList(){
+ const items=problems();
+ show(`<h3>待核对事项　${items.length}</h3>${items.map(([s,fn])=>`<div class="row task"><span>${esc(s)}</span><i></i>${editBtn('查看 ›','box.close();'+fn)}</div>`).join('')||'<p>暂无待核对事项。</p>'}<div class="row"><i></i>${button('关闭','box.close()','outline')}</div>`,true)
+}
+function report(i,j){
+ const b=bills[i],r=b.rows[j],s=standard(b,r);
+ const peers=[b,...s.group];
+ const notices=flags(b,r,s).filter(text=>!(flight&&b.t<2&&text.startsWith('超标 ')));
+ show(`<div class="row"><h2>费用标准　${ticketTypes[b.t]}</h2><i></i>${flag(flight?'演示试算':'境内差标 R1','blue')}</div>
+ <p>${esc(s.basis||legs[b.leg])}</p>
+ ${s.parts.length?table(['涉及人员',flight?(b.t===0?'客人类型':'岗位 / 等级'):'人员级别','计价依据','标准金额'],s.parts.map(([n,t,u,v])=>`<tr><td>${esc(n)}</td><td>${t}</td><td>${u}</td><td><b>${v==null?'待核':m(v)}</b></td></tr>`).join('')):''}
+ ${s.group.length?`<h3 class="edge">同一餐次共用额度　${peers.length} 笔</h3>${peers.map(x=>`<div class="row task"><span>${esc(x.name)}</span><i></i>${m(total(x))}</div>`).join('')}`:''}
+ <div class="verdict row">标准 <b>${s.label}</b><i></i>${s.group.length?'整餐实报合计':'实报金额'} <b>${m(s.spend)}</b>${s.cap!=null?flag(s.excess?'超标 '+m(s.excess):'剩余 '+m(s.cap-s.spend),s.excess?'gold':''):''}</div>
+ ${notices.length?`<p class="warn">${esc(notices.join(' · '))}</p>`:''}
+ <p>${flight?b.t===0?(hasPaxScope(b.leg)?`按本${paxScopeName(b)}统一的客人类型和${plannedMeal(b)?.count!=null?'当餐手动设置的人数':'默认人数'}核标，同一餐次的多笔费用共用额度。`:'请确认费用归属的行程或航段。'):b.t===1?'同航段同餐次的机组餐合并核标，限额与机组人数无关。午餐和晚餐分别核算。':'按原件核对费用，未配置个人限额。':b.t?'按凭证核对，不自动抵扣交通补助。':r.ids.length>1?'合住暂按各人多人住宿标准合计试算，适用单位待确认。':'按境内差旅附表 1 的单人住宿标准和实际晚数试算。'}</p>
+ <div class="row"><i></i>${button('关闭','box.close()','outline')}${editBtn('调整费用',`editBill(${i})`,'primary')}</div>`,true)
+}
+
+
+
+
+function siblings(b){return b.splitId?bills.filter(x=>x.splitId===b.splitId):[b]}
+function receipt(b){return siblings(b)[0]}
+function docsFor(b){return [...new Set(siblings(b).flatMap(x=>x.files))]}
+function splitCost(i){
+ const b=bills[i],v=total(b);
+ if(index===i&&box.open&&(total(draft)!==v||draft.leg!==b.leg||draft.t!==b.t||draft.meal!==b.meal||draft.area!==b.area||draft.memo!==b.memo||draft.files.length!==b.files.length||draft.files.some((f,j)=>f!==b.files[j])||draft.rows[0].ids.join()!=b.rows[0].ids.join()||(b.t===0&&(draft.pax.count!==paxOf(b).count||draft.pax.tier!==paxOf(b).tier))))return fail('请先保存当前调整，再拆分费用');
+ if(v<2)return tell('费用不足两分，无法继续拆分');
+ const rest=Math.floor(v/2);
+ show(`<h2>拆分费用</h2><p>${esc(b.name)}　${m(v)}</p>
+ <div class="forms">${input('原明细保留金额','leftAmount',(v-rest)/100,'number')}${input('新增明细金额','rightAmount',rest/100,'number')}
+ ${field('新增明细科目',`<select id="splitSubject">${opts(airTypes,b.t)}</select>`)}
+ ${field('归属对象',`<select id="splitLeg">${opts(legs,b.leg)}</select>`)}</div>
+ <div class="row verdict">拆分差额 <b id="leftDiff">¥0</b><i></i>${button('填入剩余','fillRest()')}</div>
+ <p>两条明细共用原件，拆分后可分别调整人员和餐次。</p>${actions('confirmSplit()','确认拆分')}`,true);
+ const l=$('leftAmount'),r=$('rightAmount'),c=x=>Math.round(x.value*100);
+ const update=()=>{$('leftDiff').textContent=m(v-c(l)-c(r))};
+ l.oninput=r.oninput=update;window.fillRest=()=>{r.value=(v-c(l))/100;update()};
+ window.confirmSplit=()=>{
+ if([l,r].some(x=>!x.checkValidity()||c(x)<1)||v!==c(l)+c(r))return fail('两项金额都须大于零，合计等于 '+m(v));
+ const t=+$('splitSubject').value,leg=+$('splitLeg').value;
+ const splitId=b.splitId||'S'+(++a.seq);
+ const x={name:b.name+' · 拆分',splitId,t,leg,area:leg===b.leg?b.area:+(leg===1),meal:t===b.t?b.meal:1,files:[],rows:[{cents:c(r),ids:[]}]};
+ const linked=related(x)[0];
+ if(linked)x.area=linked.area;
+ const plan=plannedMeal(x);
+ if(plan&&!linked)x.area=plan.area;
+ if(t===0){if(!hasPaxScope(leg))assignPax(x,b.t===0?paxOf(b):examplePax)}
+ else if(t>1&&t===b.t)x.rows[0].ids=[...b.rows[0].ids];
+ b.splitId=splitId;b.rows[0].cents=c(l);bills.splice(i+1,0,x);pickedRows.clear();fold.clear();done();tell('已拆分，共用同一份原件')
+ }
+}
+function undoSplit(i){
+ const group=siblings(bills[i]),root=group[0];
+ show(`<h3>合并这张票据的 ${group.length} 条明细？</h3><p>合计 ${m(sum(group.map(total)))}，保留首条明细的费用科目、人员和航段，全部附件保留。</p>${actions('confirmMerge()','合并明细')}`);
+ window.confirmMerge=()=>{
+ root.rows[0].cents=sum(group.map(total));root.files=docsFor(root);bills=bills.filter(b=>b===root||!group.includes(b));delete root.splitId;fold.clear();pickedRows.clear();done()
+ }
+}
+
+
+function evenSplit(){
+ const n=draft.rows.length;
+ draft.rows.forEach((r,j)=>r.cents=Math.floor(draft.fixed/n)+Number(j<draft.fixed%n));drawBill()
+}
+function airEdit(i,files=[],t=0,quick=false){
+ pickingMeal=quick;
+ index=i;const b=bills[i],leg=rt.date===''?0:+rt.date;
+ draft=b?{...b,rows:structuredClone(b.rows),files:[...b.files,...files]}:{t,leg,name:'',area:+(leg===1),meal:1,files:files.slice(),rows:[{ids:[],cents:0}]};
+ if(draft.t===0)draft.pax={...paxOf(draft)};
+ available=pool.slice();if(!b)chooseScope(true);else airForm()
+}
+function changeLeg(leg){
+ draft.leg=leg;draft.area=+(leg===1);
+ if(draft.t===0){
+  const saved=bills[index];
+  const source=hasPaxScope(leg)?paxOf({...draft,pax:null}):saved?.t===0&&saved.leg===leg?saved.pax:null;
+  if(source)draft.pax={...source}
+ }
+ chooseScope()
+}
+function changeMeal(meal){
+ const prev=plannedMeal(draft);
+ draft.meal=meal;
+ if(draft.t===0&&hasPaxScope(draft.leg)&&(prev?.count!=null||plannedMeal(draft)?.count!=null)){
+  draft.pax.count=paxOf({...draft,pax:null}).count
+ }
+ chooseScope()
+}
+function chooseScope(reset=false){
+ const b=draft,same=related(b,index)[0];
+ if(b.t===0)b.pax??={...paxOf(b)};
+ else delete b.pax;
+ if(same)b.area=same.area;
+ else if(plannedMeal(b))b.area=plannedMeal(b).area;
+ if(reset||b.t<2)b.rows[0].ids=[];
+ airForm()
+}
+const eligiblePeople=b=>flight&&b.t<2?[]:ps;
+function airForm(){
+ const b=draft,r=b.rows[0],others=related(b,index);
+ show(`${pickingMeal?`<h2>选择${ticketTypes[b.t]}标准</h2><p>${esc(b.name)}　·　${esc(legs[b.leg])}</p>`:`<div class="row"><h2>${index<0?'新增费用':esc(b.name)}</h2><i></i>${flag(ticketTypes[b.t],'blue')}</div>
+ <div class="forms airFields">
+ ${field('费用科目',`<select id="sub" onchange="draft.t=+this.value;if(draft.t===1&&draft.meal===4)draft.meal=3;chooseScope(true)">${opts(airTypes,b.t)}</select>`)}
+ ${field('归属对象',`<select id="leg" onchange="changeLeg(+this.value)">${opts(legs,b.leg)}</select>`)}
+ ${field('实报金额（元）',`<input type="number" min="0" step=".01" id="airAmt" ${b.splitId?"readonly":""} value="${r.cents?r.cents/100:''}" oninput="draft.rows[0].cents=Math.round(+this.value*100);previewMeal()">`)}</div>`}
+ ${b.t===1?crewFields(b):''}
+ ${b.t===0?`<div id="guestFields">${guestFields(b)}
+ <small>${hasPaxScope(b.leg)?`类型适用于本${paxScopeName(b)}所有客人餐。${plannedMeal(b)?.count!=null?'当前人数只适用于本餐，默认 '+a.paxByLeg[b.leg].count+' 人。':'此处修改默认人数，已单独设置人数的餐次保持不变。'}`:'选择行程或航段后，按对应的客人类型和人数核标。'}</small></div>`:b.t===1?'':`
+ <div class="row"><b>涉及人员</b><span id="pcount"></span><i></i>${button('全选','toggleCrew(true)')}${button('清空','toggleCrew(false)')}</div>
+ <div class="crowd" id="crewChecks" onchange="draft.rows[0].ids=checked(this);previewMeal()">${eligiblePeople(b).map(p=>`<label class="person"><input type="checkbox" value="${p.id}" ${r.ids.includes(p.id)?'checked':''}><span>${esc(p.name)}<small>${role(p)}</small></span></label>`).join('')}</div>`}
+ <div id="mealPreview" class="row verdict"></div>
+ ${others.length?`<p class="faceHint"><span id="sharedSpend"></span>与「${others.map(x=>esc(x.name)).join('、')}」共用餐标，保存时同步该餐的${b.t===0?'用餐地':'整组限额'}。</p>`:''}
+ <small id="faceInfo"></small>
+ ${pickingMeal?actions('saveAir()','保存标准'):`
+ ${field('核对说明',`<input value="${esc(b.memo||'')}" oninput="draft.memo=this.value">`)}
+ <div class="row"><b>关联文件</b>${b.splitId?'<small>共用原件　'+esc(docsFor(bills[index])[0]?.name||'待补凭证')+'</small>':''}<i></i>${button('＋ 选择文件',`$('extra').click()`)}<input type="file" hidden multiple id="extra" onchange="draft.files.push(...this.files);airForm()"></div>
+ <div class="filebar">${b.files.map((f,j)=>`<span class="chip">${esc(f.name)}<button onclick="draft.files.splice(${j},1);airForm()">×</button></span>`).join('')}</div>
+ ${available.map((f,j)=>b.files.includes(f)?'':button('＋ '+esc(f.name),'draft.files.push(available['+j+']);airForm()')).join('')}
+ ${index>=0?(b.splitId?button('合并拆分项','undoSplit('+index+')','outline'):button('移除此笔费用','removeBill()','subtle'))+button('拆分费用','splitCost('+index+')','link'):''}${actions('saveAir()','保存费用')}`}`,true);
+ previewMeal()
+}
+function toggleCrew(on){
+ $('crewChecks').querySelectorAll('input').forEach(c=>c.checked=on);draft.rows[0].ids=checked($('crewChecks'));previewMeal()
+}
+function previewMeal(){
+ const b=draft,r=b.rows[0],s=standard(b,r,index);
+ const info=$('faceInfo'),warning=faceWarning(b);
+ info.hidden=!Number.isSafeInteger(b.face);
+ info.classList.toggle('warn',!!warning);
+ info.textContent=info.hidden?'':warning||faceHint(b,s)||'票面金额 '+m(b.face);
+ if(b.t>1)$('pcount').textContent=r.ids.length+' 人';
+ $('mealPreview').innerHTML=`${b.t===1?'整组限额':b.t===0?'餐标':'费用标准'} <b>${s.label}</b>${b.t===0?`<small>${s.parts[0]?.[2]||s.issue}</small>`:''}<i></i>实报金额 <b>${m(r.cents)}</b>${s.cap!=null?flag(s.lineExcess?'超标 '+m(s.lineExcess):s.group.length?'本笔标准内':'剩余 '+m(s.cap-r.cents),s.lineExcess?'gold':''):''}`
+ if(s.group.length)$('sharedSpend').textContent='整餐实报合计 '+m(s.spend)+(s.excess?'，整餐超标 '+m(s.excess):'')+'。'
+}
+function saveAir(){
+ const b=draft;
+ if(b.splitId&&total(b)!==total(bills[index]))return fail('拆分项金额需与原件一致，请合并后重新拆分');
+ if(!Number.isSafeInteger(total(b))||total(b)<=0||(!pickingMeal&&!$('airAmt').checkValidity()))return fail('请填写实报金额，精确到分');
+ if(b.t===0&&paxError(b.pax))return fail(paxError(b.pax));
+ const seen=new Set(catalog().filter(x=>x.i>=0&&x.i!==index).map(x=>fileKey(x.f)));
+ for(const f of b.files){if(seen.has(fileKey(f)))return fail('文件已关联，请检查重复附件');seen.add(fileKey(f))}
+ b.name=b.name.trim()||airTypes[b.t];
+ const slot=plannedMeal(b);
+ if(slot)slot.area=b.area;
+ if(b.t===0){
+  if(slot?.count!=null){
+   const base=a.paxByLeg[b.leg];
+   base.tier=b.pax.tier;
+   if(base.count===b.pax.count&&slot.count!==base.count)delete slot.count;else slot.count=b.pax.count;
+   delete b.pax
+  }else assignPax(b,b.pax)
+ }
+ for(const x of related(b,index))x.area=b.area;
+ if(index>=0){pool.push(...bills[index].files.filter(f=>!b.files.includes(f)));bills[index]=b}else bills.push(b);
+ pool=pool.filter(f=>!b.files.includes(f));if(!matchBill(b)){rt.date='';rt.type=b.t}
+ pickedRows.clear();done()
+}
+function batch(){
+ const targets=Array.from(pickedRows,k=>k.split(':').map(Number)).map(([i,j])=>[bills[i],bills[i].rows[j]]);
+ if(!targets.length)return tell('请先勾选要调整的费用');
+ const b=targets[0][0];
+ if(flight&&targets.some(([x])=>x.t===1))return tell('机组餐按整组核标，无需选人');
+ if(targets.some(([x])=>x.t!==b.t))return tell('请一次选择同一科目的费用');
+ if(!flight&&!b.t&&targets.some(([,r],j)=>targets.slice(j+1).some(([,y])=>r.d<y.end&&r.end>y.d)))return tell('选中的房间有日期重叠，请分别调整人员');
+ if(flight&&b.t===0){
+  show(`<h2>批量调整客人餐</h2><p>已选 ${targets.length} 条。类型和默认人数同步至所选行程或航段，保留单独设置的当餐人数。归属待确认的费用只更新所选明细。</p>
+  ${paxFields(a.paxByLeg[b.leg]??paxOf(b))}${actions('applyBatch()','应用设置')}`);
+  window.applyBatch=()=>{
+   const pax=readPax(),err=paxError(pax);if(err)return fail(err);
+   for(const [x] of targets)assignPax(x,pax);
+   pickedRows.clear();done()
+  };
+  return
+ }
+ const ids=targets[0][1].ids;
+ const rows=new Set(targets.flatMap(([x,r])=>[r,...related(x).map(y=>y.rows[0])]));
+ show(`<h2>批量调整涉及人员</h2><p>${ticketTypes[b.t]}　已选 ${targets.length} 条${rows.size>targets.length?'，含同餐费用共更新 '+rows.size+' 条':''}。将统一替换为以下名单。</p>
+ <div id="batchPeople" class="crowd">${eligiblePeople(b).map(p=>`<label class="person"><input type="checkbox" value="${p.id}" ${ids.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}</div>
+ ${actions('applyBatch()','应用名单')}`,true);
+ window.applyBatch=()=>{
+ const ids=checked($('batchPeople'));if(!ids.length)return fail('请勾选涉及人员');
+ if(!flight&&!b.t){
+ if(targets.some(([,r])=>bills.some(x=>!x.t&&x.rows.some(y=>!rows.has(y)&&r.d<y.end&&r.end>y.d&&y.ids.some(id=>ids.includes(id))))))return fail('已有同日住宿，请核对房间。')
+ }
+ rows.forEach(r=>r.ids=ids.slice());bulkMode=false;
+ pickedRows.clear();done()
+ }
+}
+let focusBill=0,focusFile=0,urlTemp;
+function review(i=0,j){
+ step=2;focusBill=Math.min(Math.max(i,0),bills.length-1);focusFile=j;
+ if(focusBill<0)return closeTickets();
+ layers.className='desk';drawDesk();if(!layers.open)layers.showModal()
+}
+function clearUrl(){if(urlTemp)URL.revokeObjectURL(urlTemp);urlTemp=null}
+layers.addEventListener('close',clearUrl);
+function drawDesk(){
+ if(!bills.length)return closeTickets();
+ focusBill=Math.min(focusBill,bills.length-1);
+ const i=focusBill,b=bills[i];const attached=docsFor(b);if(!attached[focusFile])focusFile=flight?0:invoiceInfo(attached).j??0;
+ const f=attached[focusFile];clearUrl();
+ const url=f?esc(f.url||(urlTemp=URL.createObjectURL(f))):'';
+ const page=!flight&&f&&fileRole(f).invoice?fileRole(f).page:0;
+ const pic=!f?'<p>暂无关联凭证</p>':fileKind(f)==='图片'?`<img src="${url}" alt="票据原件">`:fileKind(f)==='PDF'?`<iframe src="${url}${page>1?`#page=${page}`:''}" title="票据原件"></iframe>`:`<a href="${url}" target="_blank" rel="noopener">打开 ${esc(f.name)} ↗</a>`;
+ layers.innerHTML=`<div class="row modalhead"><h2>核对费用</h2><small>${esc(a.title)}</small><i></i>${button('完成核对','closeTickets()','primary')}</div>
+ <div class="deskbody"><div class="origin"><div class="row">${attached.map((f,j)=>button((flight?'':fileRole(f).invoice?'发票 · ':'附件 · ')+esc(f.name),`review(${i},${j})`,focusFile===j?'soft':'subtle')).join('')}<i></i>${url?`<a href="${url}" target="_blank" rel="noopener">打开原件 ↗</a>`:''}</div><div class="paper">${pic}</div></div>
+ <div class="linedesk"><div class="row">${i?button('‹ 上一笔',`review(${i-1})`):''}<i></i>${i+1} / ${bills.length}<i></i>${i<bills.length-1?button('下一笔 ›',`review(${i+1})`):''}</div>
+ <select aria-label="切换费用" onchange="review(+this.value)">${opts(bills.map((x,k)=>`${k+1}. ${x.name}　${m(total(x))}`),i)}</select>
+ <div class="row edge"><h2>${ticketTypes[b.t]}</h2><i></i><b>${m(total(b))}</b></div>
+ ${b.rows.map((r,j)=>{
+  const s=standard(b,r),hint=faceHint(b,s);
+  return `<div class="route">${esc(scope(b,r))}<p>${esc(headName(b,r))}</p>
+  <div class="row">费用标准 ${button(s.label,`report(${i},${j})`)}<i></i>实报金额 <b>${m(r.cents)}</b></div>
+  ${hint?`<small class="faceHint">${hint}</small>`:''}
+  ${s.cap!=null&&!s.lineExcess&&!flags(b,r,s).length?flag(s.group.length?'本笔标准内':'标准内'):''}
+  ${s.group.length?button('查看同餐 '+(s.group.length+1)+' 笔合计 ›',`report(${i},${j})`):''}</div>`
+ }).join('')}
+ <p class="warn">${esc(note(b))}</p><p>${esc(b.memo||'')}</p>${editBtn('调整费用',`editBill(${i})`,'primary')}</div></div>`
+}
+
+
+
+const views=['按票据','按费用科目','按涉及人员','按费用标准'];
+function flightOwner(b){
+ if(b.leg===3)return `<small>行程</small>${esc(sharedTrip)}`;
+ if(b.leg===4)return '<small>归属待核</small>待确认';
+ return `<small>航段</small>${esc(legs[b.leg])}`
+}
+function scope(b,r){
+ if(flight)return legs[b.leg]+(b.t===1?'　'+mealNames[b.meal]+' · '+crewRate(b).name:b.t===0?'　'+area[b.area]+mealNames[b.meal]:'');
+ return md(r.d)+(b.t?b.sample?' – 11.06':'':' – '+md(r.end)+'　'+gap(r.d,r.end)+' 晚')
+}
+function entries(){
+ const lines=[];
+ bills.forEach((b,i)=>b.rows.forEach((r,j)=>{
+ const s=standard(b,r),info=flags(b,r,s);
+ const entry={b,r,i,j,s,info,key:i+':'+j,money:r.cents,type:ticketTypes[b.t],who:headName(b,r),date:scope(b,r)};
+ if(flight&&b.t===1){lines.push({...entry,key:null,person:'机组'});return}
+ if(flight&&b.t===0){lines.push({...entry,person:'客人'});return}
+ if(view!==2||!r.ids.length){lines.push(entry);return}
+ for(const pid of r.ids)lines.push({...entry,person:find(pid).name,money:share(r,pid)})
+ }));
+ if(!flight)ps.forEach((p,j)=>{
+ if(!receives(p))return;
+ const c=calc(p);
+ lines.push({i:-1,j,who:p.name,person:p.name,money:c.value,type:'出差补助',date:c.pending?'待确认':c.eligible+' 天',s:{kind:'出差补助',label:c.pending?'待匹配':c.eligible?daily(p)+' × '+c.eligible:'不计补'},info:c.pending?['补助待核']:[]})
+ });
+ return lines
+}
+let groups=[];
+function groupBy(e){
+ if(view!==0)return [null,e.type,e.person||'未指定',e.s.kind][view];
+ if(e.i<0)return '出差补助';
+ return flight?bills.indexOf(receipt(e.b)):invoiceInfo(e.b.files).key
+}
+function audit(reset=false){
+ const old=$('reviewTable'),pos=reset?0:old?.scrollTop||0,left=reset?0:old?.scrollLeft||0;
+ const list=entries().filter(e=>!only||e.info.length),checks=mealChecks();
+ const indexMap=new Map();
+ for(const e of list){const k=groupBy(e);if(!indexMap.has(k))indexMap.set(k,[]);indexMap.get(k).push(e)}
+ groups=[...indexMap];const all=groups.length&&groups.every(([k])=>fold.has(k));
+ const header=['',...(flight?['票据 / 凭证','涉及人员','归属对象','费用科目']:['票据 / 凭证','费用科目','日期 / 时长','涉及人员']),'费用标准',view===2?'分摊金额':'实报金额',flight?'核对结果':'核标结果','操作'];
+ const html=groups.map(([k,rows],n)=>{
+ const collapsed=fold.has(k),multi=view!==0||(flight&&rows.length>1);
+ const inv=!flight&&view===0&&rows[0].b?invoiceInfo(rows[0].b.files):null;
+ const title=typeof k==='string'?k:bills[k].name;
+ const head=multi?`<tr class="bundle"><td colspan="${flight||bulkMode?6:5}"><button class="twist" aria-expanded="${!collapsed}" onclick="flip(${n})">${collapsed?'▸':'▾'}　${esc(title)}　<small>${rows.length} 条明细</small></button></td><td class="amt">${m(sum(rows.map(r=>r.money)))}</td><td colspan="2">${rows.some(e=>e.info.length)?'<small class="warn">含待核项</small>':''}</td></tr>`:'';
+ return head+(collapsed&&multi?'':rows.map((e,j)=>lineHTML(e,!flight&&view===0&&(inv?.j!=null||e.i<0)?(j===0?rows.length:0):1)).join(''))
+ }).join('');
+ const invoiceKeys=flight?null:new Set(list.filter(e=>e.b).map(e=>invoiceInfo(e.b.files)).filter(v=>v.j!=null).map(v=>v.key));
+ const keys=[...new Set(list.map(e=>e.key).filter(Boolean))],cnt=keys.filter(k=>pickedRows.has(k)).length;
+ $('audit').innerHTML=`<div class="row auditHead"><h2>${ic('doc')}费用明细</h2>${writable()?button(ic('clip')+'附件管理　'+catalog().length,'openTickets()','soft'):''}${pool.length?flag(pool.length+' 份待关联','gold'):''}<i></i>
+ ${bills.length?button(ic('search')+'核对费用','review()','soft'):''}${flight?editBtn('批量选人'+(cnt?' ('+cnt+')':''),'batch()','outline'):editBtn(bulkMode?'退出批量操作':'批量操作','toggleBulk()',bulkMode?'soft':'outline')}${editBtn('＋ 录入费用','newExpense([])','outline')}${editBtn(icon('upload')+' 上传文件',`openTickets();$('files').click()`,'primary')}</div>
+ ${bulkMode&&writable()?`<div class="row bulkTools"><strong>已选 ${cnt} / ${keys.length}</strong><button class="soft" onclick="batch()" ${cnt?'':'disabled'}>批量设置涉及人员</button>${button('清空选择','pickedRows.clear();audit()','subtle')}</div>`:''}
+ <div class="row views"><nav>${views.map((s,i)=>button(!flight&&!i?'票据 / 凭证':s,`view=${i};resetGroup()`,i===view?'soft':'subtle')).join('')}</nav><i></i>
+ <label><input type="checkbox" onchange="only=this.checked;resetGroup()" ${only?'checked':''}> 只看待核</label>
+ ${groups.some(([,r])=>view!==0||(flight&&r.length>1))?button(all?'全部展开':'全部收起',`fold=new Set(${all?'[]':'groups.map(([k])=>k)'});audit()`,'subtle'):''}${button(wideMode?'退出全屏':'全屏','toggleWide()','subtle')}</div>
+ ${view===2?'<div class="splitNote">'+(flight?'机组餐、客人餐均按整组展示，不作个人分摊。':'')+'多人费用按人数均分至分，余分按名单顺序分配。费用标准仍展示整笔或整餐额度。</div>':''}
+ ${checks.length?`<details class="mealChecks" ${only?'open':''}><summary>整餐合计待核 · ${checks.length} 餐</summary>
+ ${checks.map(({i,text})=>`<div class="row">${esc(text)}<i></i>${button('查看明细',`report(${i},0)`)}</div>`).join('')}</details>`:''}
+ <div class="sheet" id="reviewTable"><table class="ledgerFees ${!flight&&(!bulkMode||!writable())?'noPick':''}"><thead><tr>${header.map((h,j)=>`<th>${j||(!flight&&!bulkMode)||!writable()||!keys.length?h:`<input type="checkbox" id="toggleRows" aria-label="全选费用" ${cnt===keys.length?'checked':''}>`}</th>`).join('')}</tr></thead>
+ <tbody>${html||'<tr><td colspan="9">暂无符合条件的费用</td></tr>'}</tbody></table></div>
+ <div class="row totals"><span>${flight?'':invoiceKeys.size+' 张发票 · '}${list.length} 条${view===2?'分摊':'明细'}</span><i></i><span>${only?'待核小计':'合计'}</span><b>${m(sum(list.map(e=>e.money)))}</b></div>
+ <p class="sourcehint">${flight?'客人类型、人数、机组名单为演示数据。机组餐按整组每餐限额核标，与人数无关。按原单实报金额汇总。客人餐按行程或航段核标，机组餐按航段核标。同一归属的同类同餐次共用额度，超标不自动扣减。':'住宿和职级按示例试算，机票附加费沿用原单科目待核。补助待核人员暂未计入。　'+button('差标依据','rules()')}</p>`;
+ const c=$('toggleRows');if(c){c.indeterminate=cnt>0&&cnt<keys.length;c.onchange=()=>{pickedRows=new Set(c.checked?keys:[]);audit()}}
+ $('reviewTable').scroll(pos===0?0:left,pos)
+}
+function toggleWide(){wideMode=!wideMode;document.body.classList.toggle('wideReview',wideMode);audit()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wideMode&&!document.querySelector('dialog[open]'))toggleWide()});
+function toggleBulk(){bulkMode=!bulkMode;pickedRows.clear();audit()}
+function resetGroup(){pickedRows.clear();fold.clear();audit(true)}
+function flip(n){const [k]=groups[n];if(fold.has(k))fold.delete(k);else fold.add(k);audit()}
+function lineHTML(e,span){
+ const {b,r,i,j,s,info,key}=e,sub=i<0;
+ const edit=sub?`detail(${j})`:`editBill(${i})`;
+ const ref=sub?'无需发票':!flight?invoiceCell(b,i):docsFor(b).length?button(ic('doc')+' '+esc(docsFor(b)[0].name)+(docsFor(b).length>1?'　+'+(docsFor(b).length-1):''),`review(${i})`,'filelink'):'待补凭证';
+ const meta=sub?levels[ps[j].level]:flight?(b.t<2?mealNames[b.meal]:''):b.t?transportKinds[r.kind]:(r.ids.length>1?'合住':'单住')+' · '+gap(r.d,r.end)+' 晚';
+ const clickable=(s,fn)=>writable()?button(esc(s),fn,'link inlineEdit'):esc(s);
+ const msg=info.filter(x=>!x.startsWith('超标')).join(' · '),hint=flight?faceHint(b,s):'';
+ const amount=sub?clickable(s.label,edit):button(s.label,`report(${i},${j})`,'link inlineEdit');
+ const stay=!flight&&!sub&&b.t===0;
+ const subjectCell=`${flight&&b.t<2?mealSubject(b,i):`<b>${e.type}</b>`}${meta&&!stay?`<small>${esc(meta)}</small>`:''}`;
+ const peopleCell=`${flight&&b.t===1?esc(e.who):clickable(e.who,edit)}${stay?`<small>${esc(meta)}</small>`:''}${!sub&&b.memo?`<small>${esc(b.memo)}</small>`:''}`;
+ return `<tr class="feeRow" data-key="${key||''}"><td>${key&&(flight||bulkMode)&&writable()?`<input type="checkbox" aria-label="选择${esc(b.name)}" ${pickedRows.has(key)?'checked':''} onchange="pickedRows[this.checked?'add':'delete']('${key}');audit()">`:''}</td>
+ ${span?`<td rowspan="${span}">${ref}${flight&&b.rows.length>1?`<small>第 ${j+1} 条 / 共 ${b.rows.length} 条</small>`:''}</td>`:''}
+ <td>${flight?peopleCell:subjectCell}</td><td>${flight?flightOwner(b):esc(e.date.split('　')[0])}</td>
+ <td>${flight?subjectCell:peopleCell}</td>
+ <td>${amount}${s.group?.length?`<small>${1+s.group.length} 笔共用</small>`:''}</td>
+ <td class="amt">${m(e.money)}</td><td>${s.lineExcess?flag('超标 '+m(s.lineExcess),'gold'):!info.length?flag(sub?'已试算':s.cap!=null?(s.group.length?'本笔标准内':'标准内'):'据实核对'):''}${hint?`<small class="faceHint">${hint}</small>`:''}${msg?`<small class="warn">${esc(msg)}</small>`:''}</td>
+ <td>${writable()?button('调整',edit):sub?'—':button('查看',`review(${i})`)}${flight||sub?'':supportingFiles(b,i)}</td></tr>`
+}
+
+
+boot()
+
+</script></body></html>
