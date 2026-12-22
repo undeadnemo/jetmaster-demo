@@ -1,0 +1,1 @@
+import{Pn as e,ar as t,on as n}from"../jse/index-index-BBNUXEjT.js";var r={},i={href:`#/operations/workbench`};function a(n,r){return t(),e(`a`,i,`进入 JetMaster`)}var o=n(r,[[`render`,a]]);export{o as default};

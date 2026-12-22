@@ -1,0 +1,1 @@
+import{Pn as e,ar as t}from"../jse/index-index-BBNUXEjT.js";var n={__name:`index`,setup(n){return(n,r)=>(t(),e(`iframe`,{title:`费用报销`,src:`/jetmaster-demo/claims.html`,style:{display:`block`,width:`100%`,height:`100%`,border:`0`,"border-radius":`14px`,background:`white`}}))}};export{n as default};

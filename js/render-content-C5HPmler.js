@@ -1,0 +1,2 @@
+import{Bn as e,Jr as t,Un as n,Xr as r,qr as i}from"../jse/index-index-BBNUXEjT.js";var a=e({name:`RenderContent`,props:{content:{default:void 0,type:[Object,String,Function]},renderBr:{default:!1,type:Boolean}},setup(e,{attrs:a,slots:o}){return()=>{if(!e.content)return null;if(!((t(e.content)||i(e.content))&&e.content!==null))if(e.renderBr&&r(e.content)){let t=e.content.split(`
+`),r=[];for(let[e,i]of t.entries())r.push(n(`p`,{key:e},i));return r}else return e.content;return n(e.content,{...a,props:{...e,...a}},o)}}});export{a as t};

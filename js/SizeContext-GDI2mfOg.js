@@ -1,0 +1,1 @@
+import{An as e,Bn as t,Gn as n,or as r}from"../jse/index-index-BBNUXEjT.js";var i=Symbol(`SizeContext`),a=()=>n(i,e(()=>void 0)),o=t((t,{slots:n})=>{let o=a();return r(i,e(()=>t?.size||o.value)),()=>n?.default?.()},{props:{size:{type:[String,null],required:!1}}});function s(e){r(i,e)}export{a as n,s as r,o as t};

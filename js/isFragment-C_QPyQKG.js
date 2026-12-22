@@ -1,0 +1,1 @@
+import{Kn as e,Tn as t}from"../jse/index-index-BBNUXEjT.js";function n(n){return e(n)&&n.type===t}export{n as t};

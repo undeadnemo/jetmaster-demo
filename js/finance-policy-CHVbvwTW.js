@@ -1,0 +1,1 @@
+var e=[`CNY`,`USD`,`HKD`,`EUR`,`GBP`,`JPY`,`SGD`,`AUD`];export{e as t};

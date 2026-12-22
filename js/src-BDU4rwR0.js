@@ -1,0 +1,1 @@
+import{Pn as e,ar as t,on as n,ri as r}from"../jse/index-index-BBNUXEjT.js";var i={};function a(n,r){return t(),e(`div`)}var o=n(i,[[`render`,a]]),s=r({IFrameView:()=>o});export{s as t};
