@@ -1,1 +1,128 @@
 .postflight-page[data-v-b2406d94]{min-height:100%;color:var(--ant-color-text);background:var(--ant-color-bg-layout);padding:24px}.page-heading[data-v-b2406d94],.jm-log-filter[data-v-b2406d94],.table-heading[data-v-b2406d94]{justify-content:space-between;align-items:center;gap:16px;display:flex}.page-heading h1[data-v-b2406d94],.table-heading h2[data-v-b2406d94],.table-heading p[data-v-b2406d94]{margin:0}.page-heading h1[data-v-b2406d94]{letter-spacing:-.02em;font-size:24px}.table-heading p[data-v-b2406d94]{color:var(--ant-color-text-secondary);margin-top:6px;font-size:13px}.jm-log-filter[data-v-b2406d94]{background:var(--ant-color-bg-container);border:1px solid var(--ant-color-border-secondary);border-radius:12px;flex-wrap:wrap;justify-content:flex-start;margin:20px 0;padding:16px}.jm-log-filter label[data-v-b2406d94]{align-items:center;gap:8px;min-width:0;display:flex}.jm-log-filter label>span[data-v-b2406d94]{white-space:nowrap;flex:none}.flight-number-filter[data-v-b2406d94]{flex:260px}.date-filter[data-v-b2406d94]{flex:360px}.airport-filter[data-v-b2406d94]{flex:300px}.jm-log-filter label[data-v-b2406d94]>:last-child{flex:1;min-width:0}.filter-actions[data-v-b2406d94]{gap:8px;display:flex}.flight-table[data-v-b2406d94]{background:var(--ant-color-bg-container);border:1px solid var(--ant-color-border-secondary);border-radius:12px;overflow:hidden}.table-heading[data-v-b2406d94]{border-bottom:1px solid var(--ant-color-border-secondary);padding:18px 20px}.arrival-hint[data-v-b2406d94]{color:var(--ant-color-text-secondary);font-size:12px}.primary-cell[data-v-b2406d94]{gap:3px;display:grid}.primary-cell b[data-v-b2406d94],.route-cell b[data-v-b2406d94]{font-variant-numeric:tabular-nums;color:var(--ant-color-text);font-size:13px}.primary-cell span[data-v-b2406d94]{color:var(--ant-color-text-secondary);font-size:12px}.route-cell[data-v-b2406d94]{align-items:center;gap:9px;display:flex}.route-cell span[data-v-b2406d94]{color:var(--ant-color-text-tertiary)}.movement-times[data-v-b2406d94]{gap:6px;display:grid}.movement-times>span[data-v-b2406d94]{grid-template-columns:34px minmax(0,1fr);align-items:baseline;gap:8px;display:grid}.movement-times small[data-v-b2406d94]{color:var(--ant-color-text-tertiary);font-size:12px}.movement-times b[data-v-b2406d94]{text-overflow:ellipsis;font-variant-numeric:tabular-nums;color:var(--ant-color-text);white-space:nowrap;font-size:12px;font-weight:600;overflow:hidden}.actual-times b[data-v-b2406d94]{color:var(--ant-color-text-secondary)}.postflight-log-lines[data-v-b2406d94]{color:var(--ant-color-text-secondary);overflow-wrap:anywhere;gap:6px;font-size:12px;line-height:1.55;display:grid}.postflight-log-lines>span+span[data-v-b2406d94]{border-top:1px solid var(--ant-color-border-secondary);padding-top:6px}.empty-log[data-v-b2406d94]{color:var(--ant-color-text-tertiary);font-size:12px}.edit-action[data-v-b2406d94]{height:auto;padding:0;font-weight:600}.disabled-action[data-v-b2406d94]{color:var(--ant-color-text-disabled);cursor:not-allowed;font-size:13px}.empty-state[data-v-b2406d94]{justify-items:center;gap:6px;padding:52px 16px;display:grid}.empty-state span[data-v-b2406d94]{color:var(--ant-color-text-secondary);font-size:13px}.postflight-page[data-v-b2406d94] .ant-table-wrapper .ant-table{border-radius:0}.postflight-page[data-v-b2406d94] .ant-table-thead>tr>th{color:var(--ant-color-text-secondary);background:var(--ant-color-fill-quaternary);font-size:12px;font-weight:600}.postflight-page[data-v-b2406d94] .ant-table-tbody>tr>td{padding-top:14px;padding-bottom:14px}.postflight-page[data-v-b2406d94] .ant-pagination{margin-inline-start:20px;margin-inline-end:20px}@media (max-width:640px){.postflight-page[data-v-b2406d94]{padding:16px}.page-heading[data-v-b2406d94],.jm-log-filter[data-v-b2406d94],.jm-log-filter label[data-v-b2406d94],.table-heading[data-v-b2406d94]{flex-direction:column;align-items:stretch}.arrival-hint[data-v-b2406d94]{display:none}}.postflight-page.sj26-page[data-v-b2406d94]{background:0 0;flex-direction:column;gap:12px;padding:16px;display:flex}.postflight-page .jm-log-filter[data-v-b2406d94]{background:var(--ant-color-bg-container);border-radius:16px;align-items:end;gap:16px;margin:0;padding:14px 16px;display:flex}.postflight-page .jm-log-filter label[data-v-b2406d94]{color:var(--ant-color-text-secondary);gap:6px;width:180px;font-size:12px;font-weight:600;display:grid}.postflight-page .jm-log-filter .date-filter[data-v-b2406d94]{width:275px}.postflight-page .jm-log-filter label[data-v-b2406d94]>*{width:100%;min-width:0}.postflight-page .filter-actions[data-v-b2406d94]{gap:8px;margin-left:auto;display:flex}.postflight-page .query-action[data-v-b2406d94]{background:#1677ff;border-color:#1677ff}.postflight-page .flight-table[data-v-b2406d94]{background:var(--ant-color-bg-container);border:1px solid #dfe6f0;border-radius:16px;flex:1;overflow:hidden}.postflight-page .table-heading[data-v-b2406d94]{border-bottom:1px solid #edf1f6;padding:12px 16px}.table-heading>div[data-v-b2406d94]{align-items:center;gap:12px;display:flex}.table-heading h2[data-v-b2406d94]{font-size:15px}.table-heading p[data-v-b2406d94]{margin:0}.postflight-page[data-v-b2406d94] .ant-table-tbody>tr:nth-child(2n)>td{background:var(--ant-color-fill-quaternary,#f8fafc)}.postflight-page[data-v-b2406d94] .ant-table-tbody>tr>td{padding:10px 12px;font-size:13px}.postflight-page[data-v-b2406d94] .ant-table-thead>tr>th{background:var(--ant-color-fill-quaternary);padding:14px 12px;font-size:12px}.postflight-page .edit-action[data-v-b2406d94]{color:#1677ff;padding:0}.postflight-page.sj26-page[data-v-b2406d94]{min-height:0;overflow:auto}.postflight-page .flight-table[data-v-b2406d94]{flex:1 0 auto}.postflight-page .jm-log-filter label[data-v-b2406d94]{flex:0 180px}.postflight-page .jm-log-filter .date-filter[data-v-b2406d94]{flex:0 275px}.postflight-page .jm-log-filter[data-v-b2406d94]{flex:none}.postflight-page .movement-times[data-v-b2406d94]{white-space:nowrap}.postflight-page .jm-log-filter[data-v-b2406d94]{justify-content:flex-start;align-items:flex-end;height:auto;min-height:0;flex-flow:wrap!important}
+
+/* 航后日志沿用运行管理的筛选、列表及分页尺寸。 */
+.sj26-page.postflight-page:has(.jm-log-filter) {
+  gap: 16px;
+  color: var(--sj26-text);
+  min-height: 0;
+}
+.postflight-page.sj26-page .jm-log-filter {
+  gap: 12px;
+  background: var(--sj26-filter-surface);
+  backdrop-filter: blur(var(--sj26-filter-blur));
+  border: 1px solid var(--sj26-border);
+  border-radius: var(--sj26-radius-card);
+}
+.postflight-page.sj26-page .jm-log-filter label {
+  color: var(--sj26-muted);
+  font: 500 12px/18px var(--sj26-font-ui);
+}
+.postflight-page .jm-log-filter :is(.ant-picker,.ant-input-affix-wrapper,.airport-filter input,.ant-btn) {
+  height: var(--sj26-control-height);
+  border-radius: var(--sj26-radius-control);
+  border-color: var(--sj26-control-border);
+  box-shadow: none;
+}
+.postflight-page .jm-log-filter label input {
+  font: 400 14px/22px var(--sj26-font-ui);
+  color: var(--sj26-control-text);
+}
+.postflight-page .jm-log-filter input::placeholder { color: var(--sj26-control-placeholder); }
+.postflight-page .jm-log-filter :is(.ant-picker,.ant-input-affix-wrapper,.airport-filter input):is(:hover,:focus-within) {
+  border-color: var(--sj26-control-border-hover);
+}
+.postflight-page .jm-log-filter .filter-actions .ant-btn {
+  color: var(--sj26-btn-neutral-text);
+  background: var(--sj26-btn-neutral-bg);
+  border-color: var(--sj26-border);
+  font-weight: 500;
+}
+.postflight-page .jm-log-filter .filter-actions .ant-btn:hover { background: var(--sj26-btn-neutral-hover); }
+.postflight-page .jm-log-filter .filter-actions .query-action.ant-btn {
+  background: var(--sj26-btn-primary-bg);
+  color: white;
+  border: none;
+  border-radius: var(--sj26-radius-pill);
+  order: 1;
+  min-width: 80px;
+}
+.postflight-page .jm-log-filter .filter-actions .query-action.ant-btn:hover { background: var(--sj26-btn-primary-hover); }
+.postflight-page.sj26-page .flight-table.sj26-table-card {
+  flex: 1 1 0;
+  min-height: 265px;
+  border-color: var(--sj26-border);
+  background: var(--sj26-table-surface);
+}
+.postflight-page .flight-table .table-heading { padding: 12px 16px; border-color: var(--sj26-table-divider); }
+.postflight-page .table-heading h2 { font-size: 14px; font-weight: 600; }
+.postflight-page .table-heading :is(p,.arrival-hint) { color: var(--sj26-muted); font-size: 12px; }
+.postflight-page .flight-table :is(.ant-table-wrapper,.ant-spin,.ant-spin-container,.ant-table,.ant-table-container) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 0;
+}
+.postflight-page .flight-table .ant-table-content { overflow: auto !important; }
+.postflight-page .flight-table .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 51px;
+  padding: 0 12px;
+  font: 500 13px/19px var(--sj26-font-ui);
+  color: var(--sj26-muted);
+  background: var(--sj26-table-header-bg);
+  backdrop-filter: blur(25px);
+  border-color: var(--sj26-table-divider);
+  white-space: nowrap;
+}
+.postflight-page .flight-table .ant-table-thead > tr > th:last-child { z-index: 4; }
+.postflight-page .flight-table .ant-table-thead th::before { display: none; }
+.postflight-page .flight-table .ant-table-tbody > tr.ant-table-row > td {
+  padding: 12px;
+  height: 70px;
+  font: 400 14px/22px var(--sj26-font-ui);
+  color: var(--sj26-text);
+  border-color: var(--sj26-table-divider);
+  background: var(--sj26-table-row-odd);
+}
+.postflight-page .flight-table .ant-table-tbody > tr.ant-table-row:nth-child(odd) > td { background: var(--sj26-table-row-even); }
+.postflight-page .flight-table .ant-table-tbody > tr.ant-table-row:hover > td { background: var(--sj26-table-row-hover); }
+.postflight-page .flight-table :is(.primary-cell,.movement-times) { gap: 2px; }
+.postflight-page .flight-table .movement-times > span { grid-template-columns: 26px 1fr; gap: 5px; }
+.postflight-page .flight-table :is(.primary-cell,.movement-times,.route-cell) b {
+  font: 400 14px/22px var(--sj26-font-data);
+  color: var(--sj26-text);
+  white-space: nowrap;
+}
+.postflight-page .flight-table .primary-cell b { font-weight: 500; }
+.postflight-page .flight-table .route-cell { gap: 5px; white-space: nowrap; }
+.postflight-page .flight-table .route-cell span { color: var(--sj26-blue); }
+.postflight-page .flight-table :is(.primary-cell span,.movement-times small,.disabled-action,.empty-log) {
+  color: var(--sj26-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.postflight-page .flight-table .postflight-log-lines { font-size: 13px; color: var(--sj26-text); }
+.postflight-page .flight-table .ant-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  line-height: 26px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  margin: 0;
+}
+.postflight-page .flight-table .ant-tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.postflight-page .flight-table .edit-action { font-size: 14px; font-weight: 500; color: var(--sj26-blue); }
+.postflight-page .flight-table .ant-pagination {
+  flex: none;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--sj26-table-divider);
+}
+.postflight-page .flight-table .ant-pagination-total-text { margin-right: auto; color: var(--sj26-muted); font-size: 12px; }
+.postflight-page .flight-table .ant-table-content table { min-width: 1180px !important; }
+.postflight-page .flight-table .movement-times b { font-size: 13px; }

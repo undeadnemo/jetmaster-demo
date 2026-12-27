@@ -573,14 +573,111 @@ nav{display:flex;gap:5px;align-items:center}#states button{border:0;display:flex
 
 }
 
+
+/* Reimbursement list follows the payment register. Keep claim editors isolated. */
+body.claim-list {background:transparent;color:#0d0d0d;font:14px/22px "PingFang SC","SF Pro Display",Inter,"Microsoft YaHei",system-ui,sans-serif}
+.claim-list #mast {display:none}
+.claim-list #main {display:flex;flex-direction:column;align-items:stretch;gap:16px;margin:0;max-width:none;min-height:100dvh;padding:16px}
+.claim-list .listtools,.claim-list .list {border:1px solid #dfe6f1;border-radius:16px;box-shadow:none}
+.claim-list .listtools {display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:16px;background:rgba(255,255,255,.64)}
+.claim-list .listtools .field {display:grid;gap:6px;min-width:0}
+.claim-list .field>span {color:rgba(13,13,13,.5);font-family:inherit;font-size:12px;line-height:18px;font-weight:500}
+.claim-list .listtools :is(select,input),.claim-list #states {height:36px;min-height:36px;border:1px solid #d7e3f5;background:white;border-radius:6px;padding:0 12px;font:inherit;color:inherit}
+.claim-list .listtools select {width:136px}
+.claim-list .listtools input {width:100%}
+.claim-list .listtools :is(select,input):focus {border-color:#398df6;outline:2px solid #e2efff}
+.claim-list .listtools .keyword {flex:1 1 200px;max-width:260px}
+.claim-list #states {gap:2px;padding:3px;display:flex}
+.claim-list #states button {padding:0 10px;height:28px;min-height:0;font-size:13px;font-weight:500;line-height:13px;color:rgba(13,13,13,.5);border-radius:4px;gap:5px;white-space:nowrap}
+.claim-list #states button:is(.on,:hover) {background:#e4eeff;color:#127bfe}
+.claim-list .tool-actions {margin-left:auto;display:flex;gap:10px}
+.claim-list .tool-actions button {height:36px;font-size:14px;line-height:14px;font-weight:500;padding:0 14px;border:1px solid #dfe6f1;background:#f2f4f8;color:#36485f;white-space:nowrap}
+.claim-list .tool-actions .primary {background:#398df6;color:white;border-color:transparent;border-radius:20px;padding:0 16px}
+.claim-list .tool-actions button:hover {filter:brightness(.96)}
+.claim-list .list {flex:1;display:flex;flex-direction:column;background:white}
+.claim-list .list .sheet {flex:1}
+.claim-list .docs {border-collapse:collapse}
+.claim-list .docs :is(th,td) {padding:0 10px;border:0;border-bottom:1px solid #edf0f5;vertical-align:middle}
+.claim-list .docs th {height:51px;background:white;color:rgba(13,13,13,.5);font-size:13px;line-height:19px;font-weight:500}
+.claim-list .docs td {height:70px;font-size:14px;line-height:22px;font-weight:400;color:#0d0d0d}
+.claim-list .docs :is(td,th):first-child {padding-left:16px}
+.claim-list .docs :is(td,th):last-child {padding-right:16px}
+.claim-list .docs tbody tr:nth-child(odd) {background:#f8f9fb}
+.claim-list .docs tbody tr:hover {background:#eff5ff}
+.claim-list .docs td:first-child b,.claim-list .docs td strong {font-size:14px;font-weight:600;margin:0}
+.claim-list .docs td small {display:block;color:#798496;font-size:12px;line-height:18px}
+.claim-list .docs td a {font-size:14px;color:#127bfe;font-weight:500}
+.claim-list .docs .flag {font-size:12px;font-weight:500;line-height:18px;padding:3px 10px}
+.claim-list .docs .flag.blue {color:#8591a5;background:#eaedf2}
+.claim-list .docs .flag:before {content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.claim-list .listfoot {padding:12px 16px;border-color:#edf0f5}
+.claim-list .listfoot small {font-size:13px;color:rgba(13,13,13,.5)}
+@media(max-width:880px){.claim-list .listtools .keyword{max-width:none}.claim-list #main{padding:10px;gap:10px}}
+.claim-list .claimDates{display:flex;align-items:center;color:#8995a8;background:white;border:1px solid #d7e3f5;border-radius:6px;height:36px}
+.claim-list .claimDates input {width:124px;border:none;background:transparent;padding:0 6px;font-size:13px}
+.claim-list .listtools .keyword{flex:1 1 152px;max-width:260px}
+.claim-list .listtools .tool-actions{flex:none;align-items:center;margin-inline-start:auto}
+.claim-list .listtools .tool-actions .primary{background:#388eef;border-radius:18px}
+.claim-list .listtools .tool-actions .primary:hover{background:#127bfe}
+.claim-list .listtools select,.claim-list .listtools input{font-size:14px;font-weight:400;color:#334155}
+.claim-list .listtools .claimDates input{font-size:13px;min-width:0;width:100%}
+.claim-list .claimDates label{position:relative;width:124px}
+.claim-list .claimDates label:has(input:not(:focus)[data-blank])::after{
+ content:attr(data-hint);position:absolute;inset:1px 24px 1px 4px;display:flex;align-items:center;
+ color:#7c899c;background:white;pointer-events:none;font-size:14px
+}
+.claim-list .listtools .field{font-weight:400}
+@media(min-width:1090px) and (max-width:1150px){
+ .claim-list .listtools .field.keyword{flex-basis:110px}
+ .claim-list .listtools #states button{padding-inline:5px}
+}
+.claim-list .listtools .keyword input{min-width:0;width:100%}
+.claim-list .docs :is(td,th):nth-child(4){text-align:right}
+.claim-list .docs :is(td,th):is(:nth-child(5),:nth-child(6)){text-align:left}
+.claim-list .docs .flag.progress{background:#e5efff;color:#127bfe}
+.claim-list .docs .removeClaim{border:none;background:none;color:#d14b42;font-size:14px;margin-left:14px;padding:0}
+.claim-list #claimPages{gap:6px;font-size:13px}
+.claim-list #claimPages :is(select,button){height:28px;padding:0 8px;background:white;border:1px solid #d7e3f5;color:#36485f;font-size:13px}
+.claim-list #claimPages button:disabled{opacity:.4}
+.scenes{display:grid;gap:12px;margin:18px 0}
+.scenes label{border:1px solid #dfe6f1;border-radius:10px;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer}
+.scenes label:has(:checked){border-color:#398df6;background:#f0f6ff}
+.scenes label input{width:16px;height:16px;accent-color:#127bfe}
+.scenes svg{color:#127bfe;flex:none}
+.scenes small{display:block;line-height:20px;margin-top:4px}
+.ledgerFees .settlement{width:100%;font-size:13px;padding:5px 3px}
+.ledgerFees th:nth-child(6){width:110px}
+.ledgerFees th:nth-child(7){width:11%;text-align:left;padding-right:9px}
+.ledgerFees th:nth-child(8){width:10%;text-align:right;padding-right:20px}
+.ledgerFees th:nth-child(9){width:13%}
+.ledgerFees{min-width:1220px}
+@media(min-width:1090px) and (max-width:1240px){
+ .claim-list #states button{padding-inline:6px}
+ .claim-list .listtools select{width:112px}
+ .claim-list .listtools .keyword{flex-basis:140px}
+ .claim-list .listtools{gap:9px}
+}
+@media(min-width:710px) and (max-width:1089px){
+ .claim-list .listtools .keyword{max-width:none;flex-basis:150px}
+ .claim-list .listtools .field:nth-child(2){flex:1}
+ .claim-list .listtools select{width:100%}
+ .claim-list .listtools .field:nth-child(1){flex-basis:60%}
+ .claim-list #states{width:fit-content}
+}
+@media(max-width:709px){
+ .claim-list #states{overflow:auto}
+ .claim-list .listtools .field:first-child{width:100%}
+ .claim-list .listtools .keyword{max-width:none}
+}
+
 </style></head><body><header id="mast"></header><main id="main"></main><div id="bottom"></div><dialog id="layers"></dialog><dialog id="mealPanel" aria-labelledby="mealTitle"></dialog><dialog id="box"></dialog><div id="toast" role="status"></div><script>const $=s=>document.getElementById(s),box=$('box'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'),
  sum=a=>a.reduce((x,y)=>x+y,0),m=c=>'¥'+(c/100).toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:c%100?2:0}),
  dt=s=>s.slice(0,10),md=s=>s.slice(5,10).replace('-','.'),stamp=s=>Date.parse(dt(s)+'T00:00:00Z'),gap=(a,b)=>Math.round((stamp(b)-stamp(a))/86400000),
  addDay=(s,n)=>new Date(stamp(s)+86400000*n).toISOString().slice(0,10);
 const levels=['核心管理团队','部门级','处室级','其他人员','级别待核'],rates=[[[100,130,800,500],[90,120,550,300],[80,110,450,250],[70,100,400,230]],[[80,110,700,450],[70,100,450,250],[60,100,400,200],[50,100,350,180]]];
-const modes=['正常计补','公司派车','自驾','主办方全包','本单不领','待核实'];
+const modes=['正常计补','公司派车','自驾','接待方全包','本单不领','待核实'];
 let ticketTypes;
-const transportKinds=['市内用车','机场大巴','派车单','机票附加费（科目待核）'];
+const transportKinds=['市内用车','机场大巴','派车单','机票附加费','机票','高铁 / 火车','船票'];
 const demoNames=['沈星','林远','林遥','程悦','安然','江城','苏航','顾宁'];
 let city,reason,from,to,ps,seq=0,step=0,category=0,bills,pool,example,original;
 const field=(name,input)=>`<label class="field">${name}${input}</label>`;
@@ -602,7 +699,7 @@ function blocked(p,g,d){
  if(!valid()||!onsite(d,g===1))return g===1&&dt(to)===d?'出差结束当晚':'不在行程内';
  if(g!==2)return '';
  if(!receives(p))return '本单不领';
- if(p.mode===3&&d!==dt(from)&&d!==dt(to))return '主办方承担';
+ if(p.mode===3&&(!p.legacyCovered||(d!==dt(from)&&d!==dt(to))))return '接待方承担';
  if(!rate(p)||p.mode===5)return '待核';
  return ''
 }
@@ -691,7 +788,7 @@ function togglePlan(g,d,on,id){
  refreshPlan()
 }
 const zone=()=>!city.trim()?'待选地区':first()?'一类地区':'其他地区';
-function daily(p){if(!receives(p))return '—';const {r,pending}=calc(p);return pending?'—':p.mode===4?'不计补':(p.mode===1||p.mode===2?0:r[0])+' + '+r[1]}
+function daily(p){if(!receives(p))return '—';const {r,pending}=calc(p);return pending?'—':(p.mode===4||p.mode===3&&!p.legacyCovered)?'不计补':(p.mode===1||p.mode===2?0:r[0])+' + '+r[1]}
 function value(p,i){if(!receives(p))return '—';return `<button class="link num" onclick="detail(${i})">${calc(p).pending?'<span>设置职级</span>':'<b>'+m(calc(p).value)+'</b>'}</button>`}
 function stats(){return [['已选用车',sum(ps.map(p=>allDays().filter(d=>picked(p,0,d)).length))+' 人天'],['已选住宿',sum(ps.map(p=>allDays().filter(d=>picked(p,1,d)).length))+' 人晚'],['交通补助',m(sum(ps.map(p=>calc(p).tr)))],['伙食补助',m(sum(ps.map(p=>calc(p).meal)))],['已试算',(ps.length-pendingCount())+' / '+ps.length+' 人']].map(([s,v])=>`<div><small>${s}</small><b>${v}</b></div>`).join('')}
 function benefitPreview(p){
@@ -700,13 +797,13 @@ function benefitPreview(p){
  return `交通补助 ${m(c.tr)}　伙食补助 ${m(c.meal)}<br>计补 ${c.eligible} 天　合计 <b>${m(c.value)}</b>`
 }
 function saveDetail(i){
- const nextMode=+$('mode').value;
+ const nextMode=+$('mode').value;delete ps[i].legacyCovered;
  if(nextMode===4&&ps[i].mode!==4)ps[i].previousMode=ps[i].mode;
  if(nextMode!==5)delete ps[i].pendingSelected;
  ps[i].level=+$('personLevel').value;ps[i].mode=nextMode;ps[i].task=$('task').value.trim();box.close();if(planBackup)refreshPlan();else render()
 }
 function updateDetail(i){
- const p={...ps[i],level:+$('personLevel').value,mode:+$('mode').value},r=rate(p);
+ const p={...ps[i],legacyCovered:false,level:+$('personLevel').value,mode:+$('mode').value},r=rate(p);
  $('benefit').innerHTML=benefitPreview(p);
  $('stayRate').textContent=r?'住宿标准　单住 '+m(r[2]*100)+' / 晚　多人 '+m(r[3]*100)+' / 晚':'住宿标准待核'
 }
@@ -720,7 +817,7 @@ function detail(i){
 }
 function rules(){show(`<h3>境内差标试算 · ${zone()}</h3><p>北京、上海、深圳、广州为一类地区。出差起止日均列入日期范围。住宿按明细中的入住、退房日期统计，补助按勾选的日期试算。</p>
  ${tbl(['级别','交通 / 天','伙食 / 天','单住 / 晚','多人 / 晚'],rates[first()?0:1].map((a,i)=>'<tr><td>'+levels[i]+'</td>'+a.map(n=>'<td>'+n+'</td>').join('')+'</tr>'),'compact')}
- <p>自驾、公司派车不计交通补助。主办方全包按去回两天试算，同日往返计一天。部分承担、跨夜在途、无证住宿等情况请暂选待核实。</p><small>试算参考费用报销管理制度 R1 副本第 5.2 节和附表 1。此处为演示估算。</small><div class="row"><i></i><button onclick="box.close()">关闭</button></div>`,true)}
+ <p>自驾、公司派车不计交通补助。接待方全包不计补助。旧单沿用原试算，重新确认该人员的计补方式后按新规则计算。部分承担、跨夜在途、无证住宿等情况请暂选待核实。</p><small>试算参考费用报销管理制度 R1 副本第 5.2 节和附表 1。此处为演示估算。</small><div class="row"><i></i><button onclick="box.close()">关闭</button></div>`,true)}
 // 本地示例通讯录。用户确认前只改本次选中的名单。
 const org=[
  ['公司管理层','林川 何远 宋宁'],
@@ -1018,7 +1115,7 @@ async function identify(f){
  if(await f.slice(0,5).text()==='%PDF-')return Number(match[1])
 }
 function readExpense(n,f){
- const base={sampleId:n,files:[f]};
+ const base={sampleId:n,files:[f],settlementRule:''};
  if(flight){
   const [t,leg,cents,meal,face]=flightExpenses[n];
   return {...base,name:f.name.replace(/\.pdf$/i,''),leg,t,meal,face,area:+(leg===1),
@@ -1028,7 +1125,7 @@ function readExpense(n,f){
  if(!ids||city!=='广州'||dt(from)!=='2026-11-04'||dt(to)!=='2026-11-06'||ids.some(x=>find(x)?.name!==demoNames[x-1]))return null;
  const cents=ride?28000:n===34?120000:76000;
  a.fileRoles[docKey(f)]={invoice:true,no:'JM'+n+'0000000000000001',page:n===41?2:1};
- return {...base,city:'广州',t:ride?1:0,sample:ride,name:ride?find(ids[0]).name+' · 机票附加费':'住宿费',
+ return {...base,city:'广州',t:ride?2:0,sample:ride,name:ride?find(ids[0]).name+' · 机票附加费':'住宿费',
   rows:ids.map(x=>({ids:[x],d:'2026-11-04',end:ride?'':'2026-11-06',kind:ride?3:0,cents}))};
 }
 async function selectFiles(files){
@@ -1165,7 +1262,7 @@ function moveDoc(i,j,target){
 let draft,index,available;
 function makeRow(t,d){
  d=d||allDays()[0];
- return {d,kind:0,end:t?'':addDay(d,1),ids:[],cents:0}
+ return {d,kind:t===2?4:0,end:t?'':addDay(d,1),ids:[],cents:0}
 }
 function editBill(i,d,files=[]){
  if(flight)return airEdit(i,files);
@@ -1184,7 +1281,7 @@ function drawBill(){
  ${available.filter(f=>!b.files.includes(f)).map(f=>`<button class="link wrap" onclick="draft.files.push(available[${available.indexOf(f)}]);drawBill()">＋ ${esc(f.name)}</button>`).join('')}
  <div>${b.files.map(fileEditor).join('')}</div>`:''}
  ${b.rows.map((r,j)=>`<div class="alloc"><div class="row"><b>${!t?'房间 / 时段':'明细'} ${j+1}</b>
- <input type="date" aria-label="发生日期" value="${r.d}" onchange="changeDay(${j},this.value)">${!t?`至 <input type="date" aria-label="退房" value="${r.end}" onchange="draft.rows[${j}].end=this.value;drawBill()"><small>${gap(r.d,r.end)>0?gap(r.d,r.end)+' 晚':'检查日期'}</small>`:`<select aria-label="用车类型" onchange="draft.rows[${j}].kind=+this.value;draft.sample=false">${opts(transportKinds,r.kind)}</select>`}<i></i>
+ <input type="date" aria-label="发生日期" value="${r.d}" onchange="changeDay(${j},this.value)">${!t?`至 <input type="date" aria-label="退房" value="${r.end}" onchange="draft.rows[${j}].end=this.value;drawBill()"><small>${gap(r.d,r.end)>0?gap(r.d,r.end)+' 晚':'检查日期'}</small>`:`<select aria-label="交通类型" onchange="draft.rows[${j}].kind=+this.value;draft.sample=false">${transportKinds.map((label,k)=>((k>=3)===(t===2)||k===r.kind)?`<option value="${k}" ${k===r.kind?"selected":""}>${label}</option>`:"").join("")}</select>`}<i></i>
  <label>${t?'金额':'整段房费'} ¥ <input aria-label="金额" type="number" min="0" step=".01" value="${r.cents?r.cents/100:''}" placeholder="0.00" oninput="draft.rows[${j}].cents=Math.round(+this.value*100);preview()"></label>
  ${b.rows.length>1?`<button class="subtle" onclick="if(index>=0)draft.fixed=total(bills[index]);draft.rows.splice(${j},1);drawBill()">移除</button>`:''}</div>
  ${helpers(r,j)}<div onchange="draft.rows[${j}].ids=checked(this);preview()">${checks(r.ids,p=>fits(p,r,t))}</div></div>`).join('')}
@@ -1254,13 +1351,19 @@ const paths={air:'M21 3Q19 1 16 5L13 8 4 6 2 8 10 12 6 17 3 16 2 17 7 22 8 21 7 
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
 let docs=[],id=-1,a,flight=false,view=0,only=false,expanded=new Set(),query='',type='全部类型',filter='全部',db,toastTimer,planGroup=0,planBackup,peopleBackup;
 const funds=(d)=>sum(d.bills.map(total))+(d.allowance||0);
+const scenes=[
+ ['航班保障','关联运控航段、客户与飞机，报销航站餐食、超市及交通保障支出','air'],
+ ['员工差旅','填写出差地点、日期、同行出差人与事由，报销机票、住宿、交通及补助','trip']
+];
 function newClaim(){
- show('<h3>新建报销单</h3><div class="row">'+button('航班保障','createClaim(0)','soft')+button('员工差旅','createClaim(1)','soft')+'</div>')
+ show(`<h3>新建费用报销</h3><div class="scenes">${scenes.map(([title,description,icon],i)=>`<label><input type="radio" name="claimScene" value="${i}" ${i?'':'checked'}>${ic(icon)}<span><b>${title}</b><small>${description}</small></span></label>`).join('')}</div>${actions('confirmCreate()','确认新建')}`)
 }
-function createClaim(type){
- const d=seed(type);
- d.id=Date.now();d.no='JM-BX-'+d.id;
- docs.unshift(d);box.close();location.hash='claim-'+d.id
+async function confirmCreate(){
+ const d=seed(Number(box.querySelector('input:checked').value));
+ d.id=Date.now();d.no='JM-BX-'+d.id;d.applicationDate=bjStamp().slice(0,10);
+ const btn=box.querySelector('.primary');btn.disabled=true;
+ try{await storeClaim(d);docs.unshift(d);box.close();resetClaimList();location.hash='claim-'+d.id}
+ catch{btn.disabled=false;fail('新建失败，请检查浏览器存储空间')}
 }
 function rawSeed(i){
  const base={id:i,status:'草稿',pool:[],bills:[],ps:[],selections:new Map(),seq:0,offset:0,urgency:'正常',company:'JetMaster',memo:''};
@@ -1274,12 +1377,24 @@ function rawSeed(i){
  return {...base,no:'JM-TR-1106',title:'广州航展出差报销申请',type:'员工差旅',applicant:'林遥',agent:'林遥',dept:'包机销售部',payee:'林遥',city:'广州',reason:'参加广州航展',from:days[0]+'T10:00',to:days[2]+'T18:00',ps,selections,seq:8,allowance:291000,description:'',linked:true}
 }
 function tell(text){clearTimeout(toastTimer);$('toast').textContent=text;toastTimer=setTimeout(()=>$('toast').textContent='',3000)}
+// Old tabs can save a record carrying a newer schema marker. Verify against its saved amount once.
+const pendingAllowanceCheck=new WeakSet();
+function preserveSavedAllowance(doc){
+ if(!pendingAllowanceCheck.delete(doc)||!Number.isSafeInteger(doc.allowance))return;
+ const covered=ps.filter(p=>p.mode===3&&!p.legacyCovered);
+ if(!covered.length||subsidy()===doc.allowance)return;
+ for(const p of covered)p.legacyCovered=true;
+ if(subsidy()!==doc.allowance)for(const p of covered)delete p.legacyCovered;
+}
 async function boot(){
  docs=[seed(0),seed(1)];
  try{db=await new Promise((yes,no)=>{const r=indexedDB.open('jetmaster-claims-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('claims');r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)});
  const stored=await new Promise((yes,no)=>{const r=db.transaction('claims').objectStore('claims').getAll();r.onsuccess=()=>yes(r.result);r.onerror=no});
  db.onversionchange=()=>db.close();
  for(const x of stored){
+  if(x.type==='员工差旅')pendingAllowanceCheck.add(x);
+  if(x.type==='员工差旅')for(const b of x.bills)if(b.t===1&&b.rows.length&&b.rows.every(r=>r.kind===3))b.t=2;
+
   const i=docs.findIndex(d=>d.id===x.id);
   if(i<0)docs.unshift(x);else docs[i]=x
  }
@@ -1292,20 +1407,20 @@ function syncDoc(){
 }
 async function save(status='草稿'){
  syncDoc();if(!db)return tell('浏览器存储不可用，未写入草稿');
- const next={...a,status},target=a;
+ const next={...a,status,submittedAt:status==='草稿'?'':bjStamp()},target=a;
  try{
- await new Promise((yes,no)=>{const tx=db.transaction('claims','readwrite');tx.objectStore('claims').put(next,id);tx.oncomplete=yes;tx.onabort=no});
- target.status=status;if(target===a)render();tell(status==='草稿'?'草稿已保存在当前浏览器':'已模拟提交，未发送至审批系统')
+ await storeClaim(next);target.status=status;target.submittedAt=next.submittedAt;if(target===a)render();tell(status==='草稿'?'草稿已保存在当前浏览器':'已模拟提交，未发送至审批系统')
  }catch{tell('本地保存失败，请检查浏览器存储空间')}
 }
 function route(){
  bulkMode=false;wideMode=false;document.body.classList.remove('wideReview');pickedRows.clear();fold.clear();clearTimeout(toastTimer);$('toast').textContent='';if(planBackup)cancelPlan();if(layers.open)layers.close();if(box.open)box.close();if($('mealPanel').open)$('mealPanel').close();
  id=location.hash.startsWith('#claim-')?Number(location.hash.slice(7)):['#flight','#travel'].indexOf(location.hash);view=0;only=false;expanded.clear();step=0;resetTickets();
- a=docs.find(d=>d.id===id);flight=a?.type==='航班保障';
+ a=docs.find(d=>!d.deletedAt&&d.id===id);flight=a?.type==='航班保障';
  if(a){
  if(flight)loadFlight(a);
  ({bills,pool,ps,seq,selections,city,reason,from,to}=a);
- ticketTypes=flight?airTypes:['住宿费','市内交通费']
+ if(!flight)preserveSavedAllowance(a);
+ ticketTypes=flight?airTypes:['住宿费','市内交通费','车船机票']
  }
  render();window.scrollTo(0,0)
 }
@@ -1313,7 +1428,7 @@ window.addEventListener('hashchange',()=>{if(docs.length)route()});
 const period=d=>dt(d.from).replaceAll('-','.')+' – '+(d.from.slice(0,4)===d.to.slice(0,4)?md(d.to):dt(d.to));
 const flag=(s,c='')=>`<span class="flag ${c}">${esc(s)}</span>`;
 const button=(s,fn,c='link')=>`<button class="${c}" onclick="${fn}">${s}</button>`;
-const status=d=>flag(d.status,d.status==='草稿'?'blue':'');
+const status=d=>flag(displayState(d),d.status==='草稿'?'blue':'');
 
 
 let bulkMode=false;
@@ -1322,8 +1437,9 @@ const writable=()=>a.status==='草稿';
 const editBtn=(name,fn,cls='link')=>writable()?button(name,fn,cls):'';
 function render(){
  syncDoc();
- mast.innerHTML=`<a class="brand" href="#list"><svg viewBox="0 0 36 32"><path d="M1 19L35 1 23 31 16 21 29 7 12 20 11 28 17 23 13 19 8 21Z"/></svg><b>费用报销</b></a>${a?`<a class="back" href="#list">${ic('back')}返回列表</a><span class="muted">${a.type}</span>`:'<span class="muted">我的单据</span>'}<i></i><span class="local">本地演示 · 按样本文件名匹配</span>${a&&writable()?button(ic('clip')+'上传文件','openTickets()','soft'):''}`;
- if(!a){bottom.innerHTML='';return home()}
+ document.body.classList.toggle('claim-list',!a);
+ if(!a){mast.replaceChildren();bottom.replaceChildren();return home()}
+ mast.innerHTML=`<a class="back" href="#list">${ic('back')}返回列表</a><span class="muted">${a.type}</span><i></i>${writable()?button(ic('clip')+'上传文件','openTickets()','soft'):''}`;
  const issues=problems(),sumAll=funds(a),over=excess();
  const oldScroll=$('reviewTable')?.scrollTop||0;
  main.innerHTML=`<div class="detail-page"><div class="detail-columns">
@@ -1368,7 +1484,7 @@ function applicationInfo(){
  <div class="pad"><div class="row detail-heading"><h2>申请信息</h2><i></i>${editBtn('编辑申请','editHead()')}</div>
  <div class="fields">
  ${infoCell('申请标题',esc(a.title),'full')}
- ${infoCell('报销公司',esc(a.company))}${infoCell('申请日期',flight?'2025-09-02':'2026-11-19')}${infoCell('币种','人民币（CNY）')}
+ ${infoCell('报销公司',esc(a.company))}${infoCell('申请日期',claimDate(a))}${infoCell('币种','人民币（CNY）')}
  ${infoCell('报销人 / 部门',esc(a.applicant)+' · '+esc(a.dept))}${infoCell('经办人',esc(a.agent))}${infoCell('紧急度',flag(urgency,'urgency '+(urgency==='普通'?'':'gold')))}
  ${context}
  ${flight?'':infoCell('出差人员　'+ps.length+' 人',`<div id="travelers">${roster()}${editBtn('＋ 添加人员','addPeople()')}<div class="warn" id="msg"></div></div>`,'full')}
@@ -1404,26 +1520,70 @@ function approvalSide(){
 }
 
 
+let appliedFrom='',appliedTo='',claimPage=1,claimSize=20;
+const claimDate=d=>d.applicationDate||(d.type==='航班保障'?'2025-09-02':'2026-11-19');
+function bjStamp(){
+ const date=new Date(Date.now()+8*3600000);
+ return date.toISOString().slice(0,16).replace('T',' ')
+}
+const displayState=d=>d.status==='已提交'?'审批中':d.status;
 function home(){
  main.inert=false;
- main.innerHTML=`<div id="listhead" class="row"><h1>费用报销</h1><span class="muted">${docs.length} 张单据</span><i></i>${button('＋ 新建报销单','newClaim()','primary')}</div>
+ main.innerHTML=`<div class="listtools" role="search" aria-label="费用报销筛选">
+ <div class="field"><span>单据状态</span><nav id="states" aria-label="单据状态"></nav></div>
+ <label class="field"><span>报销类型</span><select id="claimType" aria-label="报销类型">${['全部类型','航班保障','员工差旅'].map(s=>`<option ${type===s?'selected':''}>${s}</option>`).join('')}</select></label>
+ <div class="field"><span>申请日期</span><div class="claimDates"><label data-hint="开始日期"><input type="date" id="appliedFrom" aria-label="开始日期" value="${appliedFrom}"></label>→<label data-hint="结束日期"><input type="date" id="appliedTo" aria-label="结束日期" value="${appliedTo}"></label></div></div>
+ <label class="field keyword"><span>关键词</span><input id="claimQuery" aria-label="关键词" type="search" title="标题、单号、申请人或收款方" value="${esc(query)}"></label>
+ <div class="tool-actions">${button('重置','resetClaimList()','outline')}${button('＋ 新建报销单','newClaim()','primary')}</div></div>
  <article class="panel list">
- <div class="row listtools"><nav id="states"></nav><i></i>
- <select aria-label="报销类型" onchange="type=this.value;listRows()">${['全部类型','航班保障','员工差旅'].map(s=>`<option ${type===s?'selected':''}>${s}</option>`).join('')}</select>
- <label class="find">${ic('search')}<input type="search" placeholder="搜索标题、单号或报销人" value="${esc(query)}" oninput="query=this.value;listRows()"></label></div>
- <div class="sheet"><table class="docs"><thead><tr>${['申请标题 / 单号','报销类型','报销人','业务日期','申请金额（元）','状态','操作'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>
- <div class="row listfoot"><small id="shown"></small><i></i><small>币种　人民币</small></div></article>`;
- listRows()
+ <div class="sheet"><table class="docs"><thead><tr>${['标题','状态','单号 / 提交时间','金额','类型','收款方','申请人','操作'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="row listfoot"><small id="shown"></small><i></i><div class="row" id="claimPages"></div></div></article>`;
+ $('claimType').onchange=e=>{type=e.target.value;listRows()};
+ $('claimQuery').oninput=e=>{query=e.target.value;listRows()};
+ const updateDateHints=()=>['appliedFrom','appliedTo'].forEach(id=>$(id).toggleAttribute('data-blank',!$(id).value));
+ updateDateHints();
+ $('appliedFrom').onchange=$('appliedTo').onchange=()=>{
+   updateDateHints();
+   appliedFrom=$('appliedFrom').value;appliedTo=$('appliedTo').value;
+   if(appliedFrom&&appliedTo&&appliedFrom>appliedTo){[appliedFrom,appliedTo]=[appliedTo,appliedFrom];$('appliedFrom').value=appliedFrom;$('appliedTo').value=appliedTo}
+   listRows()
+ };
+ listRows(claimPage)
 }
-function listRows(){
- const state=s=>docs.filter(d=>s==='全部'||s===d.status);
- $('states').innerHTML=['全部','草稿','已提交'].map(s=>button(s+' <small>'+state(s).length+'</small>',`filter='${s}';listRows()`,filter===s?'on':'')).join('');
- const rows=state(filter).filter(d=>(type==='全部类型'||d.type===type)&&[d.title,d.no,d.applicant,d.type].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
- $('shown').textContent='共 '+rows.length+' 条';
- $('rows').innerHTML=rows.map(d=>`<tr onclick="location.hash='claim-${d.id}'"><td><div class="row"><span class="square ${d.id?'teal':''}">${ic(d.type==='员工差旅'?'trip':'air')}</span><div><b>${esc(d.title)}</b><small>${d.no}</small></div></div></td><td>${d.type}</td><td>${esc(d.applicant)}<small>${esc(d.dept)}</small></td><td>${period(d)}</td><td><strong>${m(funds(d))}</strong></td><td>${status(d)}</td><td><a href="#claim-${d.id}">${d.status==='草稿'?'编辑':'查看'}　›</a></td></tr>`).join('')||'<tr><td colspan="7">未找到单据</td></tr>'
+function resetClaimList(){
+ filter='全部';type='全部类型';query=appliedFrom=appliedTo='';claimPage=1;home()
 }
-
-
+function listRows(page=1){
+ const matches=docs.filter(d=>!d.deletedAt&&(type==='全部类型'||d.type===type)&&(!appliedFrom||claimDate(d)>=appliedFrom)&&(!appliedTo||claimDate(d)<=appliedTo)&&[d.title,d.no,d.applicant,d.payee,d.type].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const state=s=>matches.filter(d=>s==='全部'||displayState(d)===s);
+ $('states').innerHTML=['全部','审批中','待付款','草稿','已付款','已退回'].map(s=>button(s,`filter='${s}';listRows()`,filter===s?'on':'')).join('');
+ for(const tab of $('states').children)tab.setAttribute('aria-pressed',String(tab.textContent===filter));
+ const rows=state(filter),pages=Math.max(1,Math.ceil(rows.length/claimSize));
+ claimPage=Math.max(1,Math.min(page,pages));
+ const begin=(claimPage-1)*claimSize;
+ $('shown').textContent=rows.length?`显示 ${begin+1} 至 ${Math.min(begin+claimSize,rows.length)} 条，共 ${rows.length} 条`:'共 0 条';
+ $('claimPages').innerHTML=`<button aria-label="上一页" onclick="listRows(claimPage-1)" ${claimPage===1?'disabled':''}>‹</button><span>${claimPage} / ${pages}</span><button aria-label="下一页" onclick="listRows(claimPage+1)" ${claimPage===pages?'disabled':''}>›</button><select aria-label="每页条数" onchange="claimSize=Number(this.value);listRows()">${[10,20,50].map(n=>`<option value="${n}" ${claimSize===n?'selected':''}>${n} 条/页</option>`).join('')}</select>`;
+ $('rows').innerHTML=rows.slice(begin,begin+claimSize).map(d=>{
+  const draft=d.status==='草稿';
+  return `<tr onclick="location.hash='claim-${d.id}'"><td><b>${esc(d.title)}</b></td><td>${flag(displayState(d),draft?'blue':d.status==='已提交'?'progress':'')}</td>
+  <td>${esc(d.no)}<small>${esc(d.submittedAt||'')}</small></td><td><strong>${m(funds(d))}</strong></td><td>${esc(d.type)}</td><td>${esc(d.payee||'—')}</td><td>${esc(d.applicant)}</td>
+  <td><a href="#claim-${d.id}">${draft?'编辑':'查看'}</a>${draft?button('删除',`event.stopPropagation();confirmRemove(${d.id})`,'removeClaim'):''}</td></tr>`
+ }).join('')||'<tr><td colspan="8">未找到单据</td></tr>'
+}
+function confirmRemove(key){
+ const doc=docs.find(d=>d.id===key&&d.status==='草稿');
+ if(doc)show(`<h3>删除草稿</h3><p>确定删除「${esc(doc.title)}」？</p>${actions('removeDraft('+key+')','确认删除')}`)
+}
+async function removeDraft(key){
+ const doc=docs.find(d=>d.id===key&&d.status==='草稿');
+ if(!doc||!db)return fail('无法删除草稿');
+ const next={...doc,deletedAt:bjStamp()};
+ try{await storeClaim(next);Object.assign(doc,next);box.close();listRows(claimPage)}
+ catch{fail('保存失败，草稿未删除')}
+}
+function storeClaim(value){
+ return new Promise((yes,no)=>{const tx=db.transaction('claims','readwrite');tx.objectStore('claims').put(value,value.id);tx.oncomplete=yes;tx.onabort=no})
+}
 function table(head,rows){return `<div class="sheet"><table class="matrix"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}
 const initial=['江城','沈星','林远','林遥','苏航','顾宁','程悦','唐欣'];
 function diffStaff(){
@@ -1474,7 +1634,7 @@ function restore(){
 }
 async function resetOne(){
  box.close();
- docs[docs.indexOf(a)]={...seed(flight?0:1),id,no:a.no};
+ docs[docs.indexOf(a)]={...seed(flight?0:1),id,no:a.no,applicationDate:claimDate(a)};
  route();await save()
 }
 function submitDemo(){
@@ -1668,11 +1828,11 @@ function standard(b,r,except=bills.indexOf(b)){
     return [p.name,levels[p.level],unit?m(unit*100)+' × '+n+' 晚':'待核',unit?unit*100*n:null]
    });
    if(people.length&&parts.every(x=>x[3]!=null))cap=sum(parts.map(x=>x[3]));
-   if(multi)issue='合住口径待核';
+   
    if(cap==null){issue='住宿标准待核';label='待匹配'}
  }else if(!flight){
    basis=city+'　'+transportKinds[r.kind];
-   if(r.kind===3)issue='科目待核';
+   if(r.kind>=3)kind='车船机票';
    if(r.kind===0&&people.some(p=>picked(p,2,r.d)&&calc(p).tr))issue='核对交通补助';
    if(r.kind===2)label='仅作凭证'
  }else if(b.t===3){issue='归属待核';label='待核'}
@@ -1927,12 +2087,13 @@ function report(i,j){
  const peers=[b,...s.group];
  const notices=flags(b,r,s).filter(text=>!(flight&&b.t<2&&text.startsWith('超标 ')));
  show(`<div class="row"><h2>费用标准　${ticketTypes[b.t]}</h2><i></i>${flag(flight?'演示试算':'境内差标 R1','blue')}</div>
- <p>${esc(s.basis||legs[b.leg])}</p>
+ <p>${esc(s.basis||legs[b.leg]||'据实核对')}</p>
+ ${Number.isSafeInteger(b.face)?`<div class="row task">票面金额 <b>${m(b.face)}</b><i></i>原件实报合计 <b>${m(sum(siblings(b).map(total)))}</b></div>`:''}
  ${s.parts.length?table(['涉及人员',flight?(b.t===0?'客人类型':'岗位 / 等级'):'人员级别','计价依据','标准金额'],s.parts.map(([n,t,u,v])=>`<tr><td>${esc(n)}</td><td>${t}</td><td>${u}</td><td><b>${v==null?'待核':m(v)}</b></td></tr>`).join('')):''}
  ${s.group.length?`<h3 class="edge">同一餐次共用额度　${peers.length} 笔</h3>${peers.map(x=>`<div class="row task"><span>${esc(x.name)}</span><i></i>${m(total(x))}</div>`).join('')}`:''}
  <div class="verdict row">标准 <b>${s.label}</b><i></i>${s.group.length?'整餐实报合计':'实报金额'} <b>${m(s.spend)}</b>${s.cap!=null?flag(s.excess?'超标 '+m(s.excess):'剩余 '+m(s.cap-s.spend),s.excess?'gold':''):''}</div>
  ${notices.length?`<p class="warn">${esc(notices.join(' · '))}</p>`:''}
- <p>${flight?b.t===0?(hasPaxScope(b.leg)?`按本${paxScopeName(b)}统一的客人类型和${plannedMeal(b)?.count!=null?'当餐手动设置的人数':'默认人数'}核标，同一餐次的多笔费用共用额度。`:'请确认费用归属的行程或航段。'):b.t===1?'同航段同餐次的机组餐合并核标，限额与机组人数无关。午餐和晚餐分别核算。':'按原件核对费用，未配置个人限额。':b.t?'按凭证核对，不自动抵扣交通补助。':r.ids.length>1?'合住暂按各人多人住宿标准合计试算，适用单位待确认。':'按境内差旅附表 1 的单人住宿标准和实际晚数试算。'}</p>
+ <p>${flight?b.t===0?(hasPaxScope(b.leg)?`按本${paxScopeName(b)}统一的客人类型和${plannedMeal(b)?.count!=null?'当餐手动设置的人数':'默认人数'}核标，同一餐次的多笔费用共用额度。`:'请确认费用归属的行程或航段。'):b.t===1?'同航段同餐次的机组餐合并核标，限额与机组人数无关。午餐和晚餐分别核算。':'按原件核对费用，未配置个人限额。':b.t?'按凭证核对，不自动抵扣交通补助。':r.ids.length>1?'合住限额按入住人员各自的合住标准相加，再乘以实际晚数。':'按境内差旅附表 1 的单人住宿标准和实际晚数试算。'}</p>
  <div class="row"><i></i>${button('关闭','box.close()','outline')}${editBtn('调整费用',`editBill(${i})`,'primary')}</div>`,true)
 }
 
@@ -2133,7 +2294,7 @@ function drawDesk(){
   return `<div class="route">${esc(scope(b,r))}<p>${esc(headName(b,r))}</p>
   <div class="row">费用标准 ${button(s.label,`report(${i},${j})`)}<i></i>实报金额 <b>${m(r.cents)}</b></div>
   ${hint?`<small class="faceHint">${hint}</small>`:''}
-  ${s.cap!=null&&!s.lineExcess&&!flags(b,r,s).length?flag(s.group.length?'本笔标准内':'标准内'):''}
+  ${s.excess?flag((s.group.length?'整餐超标 ':'超标 ')+m(s.excess),'gold'):''}
   ${s.group.length?button('查看同餐 '+(s.group.length+1)+' 笔合计 ›',`report(${i},${j})`):''}</div>`
  }).join('')}
  <p class="warn">${esc(note(b))}</p><p>${esc(b.memo||'')}</p>${editBtn('调整费用',`editBill(${i})`,'primary')}</div></div>`
@@ -2155,8 +2316,9 @@ function entries(){
  const lines=[];
  bills.forEach((b,i)=>b.rows.forEach((r,j)=>{
  const s=standard(b,r),info=flags(b,r,s);
- const entry={b,r,i,j,s,info,key:i+':'+j,money:r.cents,type:ticketTypes[b.t],who:headName(b,r),date:scope(b,r)};
- if(flight&&b.t===1){lines.push({...entry,key:null,person:'机组'});return}
+ if(!b.settlementRule)info.push('待选结算规则');
+ const entry={b,r,i,j,s,info,key:i+':'+j,money:r.cents,type:!flight&&b.t===1&&r.kind===3?'车船机票':ticketTypes[b.t],who:headName(b,r),date:scope(b,r)};
+ if(flight&&b.t===1){lines.push({...entry,person:'机组'});return}
  if(flight&&b.t===0){lines.push({...entry,person:'客人'});return}
  if(view!==2||!r.ids.length){lines.push(entry);return}
  for(const pid of r.ids)lines.push({...entry,person:find(pid).name,money:share(r,pid)})
@@ -2169,40 +2331,53 @@ function entries(){
  return lines
 }
 let groups=[];
+const standardGroups=['实报或整餐超标（可附说明送审）','待核事项 / 未配机号餐标','符合制度标准','按实际凭证核对（无单价定额）'];
+function standardGroup(e){
+ if(e.s.excess>0)return standardGroups[0];
+ if(e.info.length)return standardGroups[1];
+ return e.i<0||e.s.cap!=null?standardGroups[2]:standardGroups[3]
+}
+function needsReview(e){return e.info.length>0||e.s.excess>0}
 function groupBy(e){
- if(view!==0)return [null,e.type,e.person||'未指定',e.s.kind][view];
+ if(view===3)return standardGroup(e);
+ if(view!==0)return view===1?e.type:e.person||'未指定';
  if(e.i<0)return '出差补助';
  return flight?bills.indexOf(receipt(e.b)):invoiceInfo(e.b.files).key
 }
 function audit(reset=false){
  const old=$('reviewTable'),pos=reset?0:old?.scrollTop||0,left=reset?0:old?.scrollLeft||0;
- const list=entries().filter(e=>!only||e.info.length),checks=mealChecks();
+ const list=entries().filter(e=>!only||needsReview(e)),checks=mealChecks();
  const indexMap=new Map();
  for(const e of list){const k=groupBy(e);if(!indexMap.has(k))indexMap.set(k,[]);indexMap.get(k).push(e)}
- groups=[...indexMap];const all=groups.length&&groups.every(([k])=>fold.has(k));
- const header=['',...(flight?['票据 / 凭证','涉及人员','归属对象','费用科目']:['票据 / 凭证','费用科目','日期 / 时长','涉及人员']),'费用标准',view===2?'分摊金额':'实报金额',flight?'核对结果':'核标结果','操作'];
+ groups=[...indexMap];
+ if(view===3)groups.sort(([x],[y])=>standardGroups.indexOf(x)-standardGroups.indexOf(y));
+ const all=groups.length&&groups.every(([k])=>fold.has(k));
+ const header=['',...(flight?['票据 / 凭证','涉及人员','归属对象','费用科目']:['票据 / 凭证','费用科目','日期 / 时长','涉及人员']),'结算规则','费用标准',view===2?'分摊金额':'实报金额',flight?'核对结果':'核标结果','操作'];
  const html=groups.map(([k,rows],n)=>{
  const collapsed=fold.has(k),multi=view!==0||(flight&&rows.length>1);
  const inv=!flight&&view===0&&rows[0].b?invoiceInfo(rows[0].b.files):null;
  const title=typeof k==='string'?k:bills[k].name;
- const head=multi?`<tr class="bundle"><td colspan="${flight||bulkMode?6:5}"><button class="twist" aria-expanded="${!collapsed}" onclick="flip(${n})">${collapsed?'▸':'▾'}　${esc(title)}　<small>${rows.length} 条明细</small></button></td><td class="amt">${m(sum(rows.map(r=>r.money)))}</td><td colspan="2">${rows.some(e=>e.info.length)?'<small class="warn">含待核项</small>':''}</td></tr>`:'';
+ const head=multi?`<tr class="bundle"><td colspan="${bulkMode&&writable()?7:6}"><button class="twist" aria-expanded="${!collapsed}" onclick="flip(${n})">${collapsed?'▸':'▾'}　${esc(title)}　<small>${rows.length} 条明细</small></button></td><td class="amt">${m(sum(rows.map(r=>r.money)))}</td><td colspan="2">${rows.some(needsReview)?'<small class="warn">含待核项</small>':''}</td></tr>`:'';
  return head+(collapsed&&multi?'':rows.map((e,j)=>lineHTML(e,!flight&&view===0&&(inv?.j!=null||e.i<0)?(j===0?rows.length:0):1)).join(''))
  }).join('');
  const invoiceKeys=flight?null:new Set(list.filter(e=>e.b).map(e=>invoiceInfo(e.b.files)).filter(v=>v.j!=null).map(v=>v.key));
- const keys=[...new Set(list.map(e=>e.key).filter(Boolean))],cnt=keys.filter(k=>pickedRows.has(k)).length;
- $('audit').innerHTML=`<div class="row auditHead"><h2>${ic('doc')}费用明细</h2>${writable()?button(ic('clip')+'附件管理　'+catalog().length,'openTickets()','soft'):''}${pool.length?flag(pool.length+' 份待关联','gold'):''}<i></i>
- ${bills.length?button(ic('search')+'核对费用','review()','soft'):''}${flight?editBtn('批量选人'+(cnt?' ('+cnt+')':''),'batch()','outline'):editBtn(bulkMode?'退出批量操作':'批量操作','toggleBulk()',bulkMode?'soft':'outline')}${editBtn('＋ 录入费用','newExpense([])','outline')}${editBtn(icon('upload')+' 上传文件',`openTickets();$('files').click()`,'primary')}</div>
+ const keys=[...new Set(list.map(e=>e.key).filter(Boolean))];
+ pickedRows=new Set(keys.filter(k=>pickedRows.has(k)));
+ const cnt=pickedRows.size;
+ $('audit').innerHTML=`<div class="row auditHead"><h2>${ic('doc')}费用明细</h2>${writable()?button(ic('clip')+'附件管理　'+catalog().length,'openTickets()','soft'):''}${pool.length?button(pool.length+' 份待关联','openTickets()','flag gold'):''}<i></i>
+ ${bills.length?button(ic('search')+'核对费用','review()','soft'):''}${editBtn(bulkMode?'退出批量操作':'批量操作','toggleBulk()',bulkMode?'soft':'outline')}${editBtn('＋ 录入费用','newExpense([])','outline')}${editBtn(icon('upload')+' 上传文件',`openTickets();$('files').click()`,'primary')}</div>
  ${bulkMode&&writable()?`<div class="row bulkTools"><strong>已选 ${cnt} / ${keys.length}</strong><button class="soft" onclick="batch()" ${cnt?'':'disabled'}>批量设置涉及人员</button>${button('清空选择','pickedRows.clear();audit()','subtle')}</div>`:''}
- <div class="row views"><nav>${views.map((s,i)=>button(!flight&&!i?'票据 / 凭证':s,`view=${i};resetGroup()`,i===view?'soft':'subtle')).join('')}</nav><i></i>
+ <div class="row views"><nav>${views.map((s,i)=>flight&&i===2?'':button(!flight&&!i?'票据 / 凭证':s,`view=${i};resetGroup()`,i===view?'soft':'subtle')).join('')}</nav><i></i>
+ ${cnt&&writable()?`<select aria-label="批量设置结算规则" onchange="applyRules(this.value)"><option value="">批量设结算规则…</option>${ruleOptions('')}</select>`:''}
  <label><input type="checkbox" onchange="only=this.checked;resetGroup()" ${only?'checked':''}> 只看待核</label>
  ${groups.some(([,r])=>view!==0||(flight&&r.length>1))?button(all?'全部展开':'全部收起',`fold=new Set(${all?'[]':'groups.map(([k])=>k)'});audit()`,'subtle'):''}${button(wideMode?'退出全屏':'全屏','toggleWide()','subtle')}</div>
  ${view===2?'<div class="splitNote">'+(flight?'机组餐、客人餐均按整组展示，不作个人分摊。':'')+'多人费用按人数均分至分，余分按名单顺序分配。费用标准仍展示整笔或整餐额度。</div>':''}
  ${checks.length?`<details class="mealChecks" ${only?'open':''}><summary>整餐合计待核 · ${checks.length} 餐</summary>
  ${checks.map(({i,text})=>`<div class="row">${esc(text)}<i></i>${button('查看明细',`report(${i},0)`)}</div>`).join('')}</details>`:''}
- <div class="sheet" id="reviewTable"><table class="ledgerFees ${!flight&&(!bulkMode||!writable())?'noPick':''}"><thead><tr>${header.map((h,j)=>`<th>${j||(!flight&&!bulkMode)||!writable()||!keys.length?h:`<input type="checkbox" id="toggleRows" aria-label="全选费用" ${cnt===keys.length?'checked':''}>`}</th>`).join('')}</tr></thead>
- <tbody>${html||'<tr><td colspan="9">暂无符合条件的费用</td></tr>'}</tbody></table></div>
+ <div class="sheet" id="reviewTable"><table class="ledgerFees ${(!bulkMode||!writable())?'noPick':''}"><thead><tr>${header.map((h,j)=>`<th>${j||!bulkMode||!writable()||!keys.length?h:`<input type="checkbox" id="toggleRows" aria-label="全选费用" ${cnt===keys.length?'checked':''}>`}</th>`).join('')}</tr></thead>
+ <tbody>${html||'<tr><td colspan="10">暂无符合条件的费用</td></tr>'}</tbody></table></div>
  <div class="row totals"><span>${flight?'':invoiceKeys.size+' 张发票 · '}${list.length} 条${view===2?'分摊':'明细'}</span><i></i><span>${only?'待核小计':'合计'}</span><b>${m(sum(list.map(e=>e.money)))}</b></div>
- <p class="sourcehint">${flight?'客人类型、人数、机组名单为演示数据。机组餐按整组每餐限额核标，与人数无关。按原单实报金额汇总。客人餐按行程或航段核标，机组餐按航段核标。同一归属的同类同餐次共用额度，超标不自动扣减。':'住宿和职级按示例试算，机票附加费沿用原单科目待核。补助待核人员暂未计入。　'+button('差标依据','rules()')}</p>`;
+ <p class="sourcehint">${flight?'客人类型、人数、机组名单为演示数据。机组餐按整组每餐限额核标，与人数无关。按原单实报金额汇总。客人餐按行程或航段核标，机组餐按航段核标。同一归属的同类同餐次共用额度，超标不自动扣减。':'住宿和职级按示例试算，机票附加费归入车船机票。补助待核人员暂未计入。　'+button('差标依据','rules()')}</p>`;
  const c=$('toggleRows');if(c){c.indeterminate=cnt>0&&cnt<keys.length;c.onchange=()=>{pickedRows=new Set(c.checked?keys:[]);audit()}}
  $('reviewTable').scroll(pos===0?0:left,pos)
 }
@@ -2211,6 +2386,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wideMode&&!document
 function toggleBulk(){bulkMode=!bulkMode;pickedRows.clear();audit()}
 function resetGroup(){pickedRows.clear();fold.clear();audit(true)}
 function flip(n){const [k]=groups[n];if(fold.has(k))fold.delete(k);else fold.add(k);audit()}
+const settlementTypes=['变动据实','自营账单','合同标准','固定打包','公司成本'];
+function ruleOptions(selected){
+ const options=selected&&!settlementTypes.includes(selected)?[selected,...settlementTypes]:settlementTypes;
+ return options.map(s=>`<option ${selected===s?'selected':''}>${esc(s)}</option>`).join('')
+}
+function settlementCell(e){
+ if(!e.b)return '—';
+ const rule=e.b.settlementRule||'';
+ if(!writable())return esc(rule||'—');
+ return `<select class="settlement" aria-label="结算规则" onchange="bills[${e.i}].settlementRule=this.value;audit()"><option value="">待选规则</option>${ruleOptions(rule)}</select>`
+}
+function applyRules(rule){
+ if(!rule||!writable())return;
+ for(const key of pickedRows){const bill=bills[Number(key.split(':')[0])];if(bill)bill.settlementRule=rule}
+ pickedRows.clear();audit()
+}
 function lineHTML(e,span){
  const {b,r,i,j,s,info,key}=e,sub=i<0;
  const edit=sub?`detail(${j})`:`editBill(${i})`;
@@ -2222,12 +2413,12 @@ function lineHTML(e,span){
  const stay=!flight&&!sub&&b.t===0;
  const subjectCell=`${flight&&b.t<2?mealSubject(b,i):`<b>${e.type}</b>`}${meta&&!stay?`<small>${esc(meta)}</small>`:''}`;
  const peopleCell=`${flight&&b.t===1?esc(e.who):clickable(e.who,edit)}${stay?`<small>${esc(meta)}</small>`:''}${!sub&&b.memo?`<small>${esc(b.memo)}</small>`:''}`;
- return `<tr class="feeRow" data-key="${key||''}"><td>${key&&(flight||bulkMode)&&writable()?`<input type="checkbox" aria-label="选择${esc(b.name)}" ${pickedRows.has(key)?'checked':''} onchange="pickedRows[this.checked?'add':'delete']('${key}');audit()">`:''}</td>
+ return `<tr class="feeRow" data-key="${key||''}"><td>${key&&bulkMode&&writable()?`<input type="checkbox" aria-label="选择${esc(b.name)}" ${pickedRows.has(key)?'checked':''} onchange="pickedRows[this.checked?'add':'delete']('${key}');audit()">`:''}</td>
  ${span?`<td rowspan="${span}">${ref}${flight&&b.rows.length>1?`<small>第 ${j+1} 条 / 共 ${b.rows.length} 条</small>`:''}</td>`:''}
  <td>${flight?peopleCell:subjectCell}</td><td>${flight?flightOwner(b):esc(e.date.split('　')[0])}</td>
  <td>${flight?subjectCell:peopleCell}</td>
- <td>${amount}${s.group?.length?`<small>${1+s.group.length} 笔共用</small>`:''}</td>
- <td class="amt">${m(e.money)}</td><td>${s.lineExcess?flag('超标 '+m(s.lineExcess),'gold'):!info.length?flag(sub?'已试算':s.cap!=null?(s.group.length?'本笔标准内':'标准内'):'据实核对'):''}${hint?`<small class="faceHint">${hint}</small>`:''}${msg?`<small class="warn">${esc(msg)}</small>`:''}</td>
+ <td>${settlementCell(e)}</td><td>${amount}${s.group?.length?`<small>${1+s.group.length} 笔共用</small>`:''}</td>
+ <td class="amt">${m(e.money)}</td><td>${s.excess?flag((s.group?.length?'整餐超标 ':'超标 ')+m(s.excess),'gold'):''}${hint?`<small class="faceHint">${hint}</small>`:''}${msg?`<small class="warn">${esc(msg)}</small>`:''}</td>
  <td>${writable()?button('调整',edit):sub?'—':button('查看',`review(${i})`)}${flight||sub?'':supportingFiles(b,i)}</td></tr>`
 }
 
