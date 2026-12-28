@@ -2564,7 +2564,7 @@ function footer(){
  </footer>`;
  }
  if(U.page==='detail')return `<footer class="bar row detail-footer">
-  <i></i>${A.status==='草稿'?btn('deleteDraft',ic('trash-2',16)+'删除','delete-draft','','删除草稿','aria-haspopup="dialog"'):''}
+  <i></i>${A.status==='草稿'?btn('clearDraft','清空草稿','text')+btn('deleteDraft',ic('trash-2',16)+'删除','delete-draft','','删除草稿','aria-haspopup="dialog"'):''}
   ${btn('save',ic('save',16)+'保存草稿','outline')+btn('submit',ic('send',17)+'提交申请','primary large')}
  </footer>`;
  const n=issues().length;
@@ -6287,7 +6287,7 @@ function applicationFields(){
       <small id="title-count">${A.title.length} / ${titleLimit}</small>
      </div>
      ${field('付款公司 *','company',A.company,'required placeholder="填写付款公司"','text','field-company')}
-     <div class="application-identity">${field('申请人','applicant',A.applicant,'readonly')+field('申请日期','applicationDate',A.applicationDate,'readonly')}</div>
+     <div class="application-identity">${field('申请人','applicant',A.applicant,A.manualEntry?'':'readonly')+field('申请日期','applicationDate',A.applicationDate,'readonly')}</div>
      <div class="payment-dates">${field('付款到期日','due',A.due,'','date','field-due')+select('紧急度','urgency',['普通','紧急','特急'],A.urgency,'')}</div>
      <label class="span">申请说明<textarea rows="2" name="note" placeholder="选填">${e(A.note)}</textarea></label>
     </div>`;
@@ -6690,6 +6690,35 @@ async function save(notify=true){
  if(notify)toast('已保存');
  }catch{a.saved=false;toast('本地存储不可用，仅保留在本次页面中')}
 }
+function emptyPayment(){return {...blank(),company:'',applicant:'',manualEntry:true}}
+function clearDraft(){
+ const draft=A;
+ if(draft.status!=='草稿')return;
+ ask('清空草稿','将清空当前申请信息、账单和附件，保留单号。其他单据不受影响。','确认清空',async()=>{
+  if(A!==draft||draft.status!=='草稿')return;
+  const fresh={...emptyPayment(),id:draft.id,applicationDate:draft.applicationDate};
+  if(apps.has(draft.id)){
+   try{
+    const bank=await storage();
+    fresh.saved=true;
+    await new Promise((resolve,reject)=>{
+     const tx=bank.transaction('apps','readwrite'),store=tx.objectStore('apps');
+     const check=store.get(draft.id);
+     check.onsuccess=()=>{
+      const saved=check.result;
+      if(saved?(saved.status!=='草稿'||saved.updated!==savedVersions.get(draft)):savedVersions.has(draft)){
+       tx.abort();return
+      }
+      store.put(fresh)
+     };
+     tx.oncomplete=resolve;tx.onabort=reject;
+    });
+    apps.set(fresh.id,fresh);savedVersions.set(fresh,fresh.updated)
+   }catch{return toast('清空失败，请重新打开单据后再试')}
+  }
+  if(A===draft){U.changed=false;useApp(fresh);toast('当前草稿已清空')}
+ },true)
+}
 function deleteDraft(){
  if(A.status!=='草稿')return;
  const draft=A;
@@ -6713,7 +6742,7 @@ function deleteDraft(){
     tx.oncomplete=resolve;tx.onabort=reject;
    });
   }catch(err){return toast(err.message||'删除失败，草稿已保留，请重试')}
-  if(draft.id.endsWith('-jm-payment'))sessionStorage.setItem('deleted:'+draft.id,'1');apps.delete(draft.id);
+  if(draft.id.endsWith('-jm-payment'))localStorage.setItem('deleted:'+draft.id,'1');apps.delete(draft.id);
   if(A===draft){A=blank();U.changed=false;go('home')}
   else if(U.page==='home')render();
   toast('草稿已删除');
@@ -6723,7 +6752,7 @@ function useApp(a){
  // 旧草稿没有创建日期，按首次打开前的最后一次保存日期补齐。
  a.title??='';
  if(a.status==='草稿'){
-  if(!a.applicant||a.applicant==='经办人')a.applicant=demoApplicant;
+  if(!a.manualEntry&&(!a.applicant||a.applicant==='经办人'))a.applicant=demoApplicant;
   a.applicationDate??=applicationDay.format(a.updated);
  }
  // 旧草稿用收款方匹配供应商，保留原有账号和付款安排。
@@ -6759,7 +6788,7 @@ function initialApplications(){
    record.id='1200010'+index+'-jm-payment';
    record.title=title;record.initial=true;
    record.updated=Date.now()-(index+1)*3600000;
-   if(!sessionStorage.getItem('deleted:'+record.id))apps.set(record.id,record);
+   if(!sessionStorage.getItem('deleted:'+record.id)&&!localStorage.getItem('deleted:'+record.id))apps.set(record.id,record);
  }
 }
 function homePage(){
@@ -6784,7 +6813,7 @@ function act(a,id,x){
  case 'home':return go('home');
  case 'go':return go(id);
  case 'open':return useApp(apps.get(id));
- case 'new':return useApp(blank());
+ case 'new':return useApp(emptyPayment());
  case 'layout':
   U.stacked=x.closest('.detail-columns,.columns').classList.toggle('stacked');
   x.setAttribute('aria-pressed',U.stacked);
@@ -6808,6 +6837,7 @@ function act(a,id,x){
  case 'cancelFees':return finishDesk(false);
  case 'saveFees':return finishDesk(true);
  case 'save':return save();
+ case 'clearDraft':return clearDraft();
  case 'deleteDraft':return deleteDraft();
  case 'mobile':
   $('.workspace').dataset.show=U.mobile=id;
@@ -7083,7 +7113,7 @@ document.addEventListener('drop',async ev=>{
 window.jmRows=()=>[...apps.values()].map(a=>({
  id:a.id,title:a.title||'未命名申请',applicationNo:'B'+String(parseInt(a.id.slice(0,8),16)%100000000).padStart(8,'0'),
  status:a.status==='草稿'?'DRAFT':a.status==='已付款'?'PENDING_PAYMENT':'IN_APPROVAL',
- executionStatus:a.status==='已付款'?'PAID':'UNPAID',supplierName:a.payee||'',paymentType:'NORMAL',applicantNameSnapshot:'林遥',
+ executionStatus:a.status==='已付款'?'PAID':'UNPAID',supplierName:a.payee||'',paymentType:'NORMAL',applicantNameSnapshot:a.applicant||'',
  currencySummary:billTotal(a.items),paidCurrencySummary:a.status==='已付款'?billTotal(a.items):null,currency:'CNY',amount:'0',paidAmount:'0',
  businessDate:new Date(a.updated).toLocaleDateString('sv-SE',{timeZone:businessZone}),createdAt:new Date(a.updated).toISOString(),submittedAt:a.status==='草稿'?null:new Date(a.updated).toISOString(),dueDate:a.dueDate
 })).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));

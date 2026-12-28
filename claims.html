@@ -1139,6 +1139,10 @@ async function selectFiles(files){
    items.push({f,n:await identify(f)});
   }
   if(target!==a||rt!==session||!writable())return;
+  if(a.emptyFlight&&items.some(x=>flightExpenses[x.n]))linkSampleFlight();
+  if(!flight&&!city&&!from&&!to&&!ps.length&&items.some(x=>travelers[x.n])){
+   ({city,reason,from,to,ps,seq}=seed(1));syncDoc()
+  }
   const known=a.recognized??={};
   a.fileRoles??={};
   const used=new Set(catalog().map(({f})=>fileKey(f)));
@@ -1358,8 +1362,17 @@ const scenes=[
 function newClaim(){
  show(`<h3>新建费用报销</h3><div class="scenes">${scenes.map(([title,description,icon],i)=>`<label><input type="radio" name="claimScene" value="${i}" ${i?'':'checked'}>${ic(icon)}<span><b>${title}</b><small>${description}</small></span></label>`).join('')}</div>${actions('confirmCreate()','确认新建')}`)
 }
+function blankClaim(i){
+ return {type:scenes[i][0],status:'草稿',pool:[],bills:[],ps:[],selections:new Map(),seq:0,offset:0,loan:0,allowance:0,urgency:'正常',company:'',memo:'',title:'',applicant:'',agent:'',dept:'',payee:'',description:'',from:'',to:'',city:'',reason:'',linked:false,timeZone:'Asia/Shanghai',paxByLeg:{},fileRoles:{},emptyFlight:!i}
+}
+function linkSampleFlight(){
+ const sample=seed(0);
+ a.emptyFlight=false;from=sample.from;to=sample.to;
+ ps=sample.ps;seq=ps.length;a.paxByLeg=sample.paxByLeg;
+ syncDoc();render()
+}
 async function confirmCreate(){
- const d=seed(Number(box.querySelector('input:checked').value));
+ const d=blankClaim(Number(box.querySelector('input:checked').value));
  d.id=Date.now();d.no='JM-BX-'+d.id;d.applicationDate=bjStamp().slice(0,10);
  const btn=box.querySelector('.primary');btn.disabled=true;
  try{await storeClaim(d);docs.unshift(d);box.close();resetClaimList();location.hash='claim-'+d.id}
@@ -1425,7 +1438,7 @@ function route(){
  render();window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',()=>{if(docs.length)route()});
-const period=d=>dt(d.from).replaceAll('-','.')+' – '+(d.from.slice(0,4)===d.to.slice(0,4)?md(d.to):dt(d.to));
+const period=d=>!d.from||!d.to?'待填写':dt(d.from).replaceAll('-','.')+' – '+(d.from.slice(0,4)===d.to.slice(0,4)?md(d.to):dt(d.to));
 const flag=(s,c='')=>`<span class="flag ${c}">${esc(s)}</span>`;
 const button=(s,fn,c='link')=>`<button class="${c}" onclick="${fn}">${s}</button>`;
 const status=d=>flag(displayState(d),d.status==='草稿'?'blue':'');
@@ -1448,7 +1461,7 @@ function render(){
  <article class="panel" id="audit"></article>`;
  audit();if(oldScroll)$('reviewTable').scrollTop=oldScroll;
  bottom.innerHTML=`<div class="bar row"><span>申请金额</span><b>${m(sumAll)}</b><small class="calcMoney">票据 ${m(sum(bills.map(total)))}${flight?'':'　＋ 补助 '+m(a.allowance)}${over?'　<span class="warn">试算超标 '+m(over)+'</span>':''}</small>${issues.length?button(issues.length+' 项待核对','checkList()','warn link'):''}<i></i>
- ${writable()?button('重置本单','restore()','subtle')+button(ic('save')+'保存草稿','save()','soft')+button(ic('send')+'提交申请','submitDemo()','primary'):button('返回草稿','save()','soft')}</div>`;
+ ${writable()?button('清空草稿','restore()','subtle')+button(ic('save')+'保存草稿','save()','soft')+button(ic('send')+'提交申请','submitDemo()','primary'):button('返回草稿','save()','soft')}</div>`;
  if(step===2)drawDesk();if(step===1){layers.innerHTML=tickets();drawTickets()}
  if(!writable()){bulkMode=false;pickedRows.clear();main.querySelectorAll('#travelers button').forEach(b=>b.disabled=true)}
 }
@@ -1462,6 +1475,7 @@ const flightRows=[
   {count:5,values:['B1234','2025-07-21','上海虹桥','—','—','广州 / 深圳（待核）','已取消']}
  ];
 function linkedFlights(){
+ if(a.emptyFlight)return infoCell('关联航班',editBtn('关联示例航班','linkSampleFlight()','soft'),'full');
  // 对照稿的 B1234 样本，保持费用归属使用的 legs 索引和航班资料入口不变。
  const headers=['飞机注册号','航班日期','起飞机场','实际起飞','实际降落','降落机场','状态'];
  const rows=flightRows.map(r=>r.values);
@@ -1485,7 +1499,7 @@ function applicationInfo(){
  <div class="fields">
  ${infoCell('申请标题',esc(a.title),'full')}
  ${infoCell('报销公司',esc(a.company))}${infoCell('申请日期',claimDate(a))}${infoCell('币种','人民币（CNY）')}
- ${infoCell('报销人 / 部门',esc(a.applicant)+' · '+esc(a.dept))}${infoCell('经办人',esc(a.agent))}${infoCell('紧急度',flag(urgency,'urgency '+(urgency==='普通'?'':'gold')))}
+ ${infoCell('报销人 / 部门',esc([a.applicant,a.dept].filter(Boolean).join(' · ')))}${infoCell('经办人',esc(a.agent))}${infoCell('紧急度',flag(urgency,'urgency '+(urgency==='普通'?'':'gold')))}
  ${context}
  ${flight?'':infoCell('出差人员　'+ps.length+' 人',`<div id="travelers">${roster()}${editBtn('＋ 添加人员','addPeople()')}<div class="warn" id="msg"></div></div>`,'full')}
  ${flight?'':infoCell('出差补助',`<div id="benefits">
@@ -1510,7 +1524,7 @@ function approvalSide(){
  return `<aside class="panel document-side">
  <div class="row workflow-head"><h2>审批进度</h2><small>模拟</small></div>
  <div class="document-panel"><div class="approval-route"><ol>
- <li><h3>发起人</h3><span class="flow-person"><b>${esc(Array.from(a.applicant).at(-1))}</b>${esc(a.applicant)}</span></li>
+ <li><h3>发起人</h3><span class="flow-person"><b>${esc(Array.from(a.applicant).at(-1)||'')}</b>${esc(a.applicant)}</span></li>
  <li><h3>审批人</h3>${roles.map((name,j)=>`<div class="flow-step"><span class="flow-person"><b>${name[0]}</b>${name}${submitted&&!j?flag('待处理','gold'):''}</span></div>`).join('')}</li>
  <li><h3>执行人</h3><span class="flow-person executor"><b>出</b>出纳</span></li>
  <li><h3>流程进度</h3><small>${submitted?'已提交，等待'+roles[0]+'处理':'草稿，尚未提交'}</small></li>
@@ -1565,7 +1579,7 @@ function listRows(page=1){
  $('claimPages').innerHTML=`<button aria-label="上一页" onclick="listRows(claimPage-1)" ${claimPage===1?'disabled':''}>‹</button><span>${claimPage} / ${pages}</span><button aria-label="下一页" onclick="listRows(claimPage+1)" ${claimPage===pages?'disabled':''}>›</button><select aria-label="每页条数" onchange="claimSize=Number(this.value);listRows()">${[10,20,50].map(n=>`<option value="${n}" ${claimSize===n?'selected':''}>${n} 条/页</option>`).join('')}</select>`;
  $('rows').innerHTML=rows.slice(begin,begin+claimSize).map(d=>{
   const draft=d.status==='草稿';
-  return `<tr onclick="location.hash='claim-${d.id}'"><td><b>${esc(d.title)}</b></td><td>${flag(displayState(d),draft?'blue':d.status==='已提交'?'progress':'')}</td>
+  return `<tr onclick="location.hash='claim-${d.id}'"><td><b>${esc(d.title||'未命名报销单')}</b></td><td>${flag(displayState(d),draft?'blue':d.status==='已提交'?'progress':'')}</td>
   <td>${esc(d.no)}<small>${esc(d.submittedAt||'')}</small></td><td><strong>${m(funds(d))}</strong></td><td>${esc(d.type)}</td><td>${esc(d.payee||'—')}</td><td>${esc(d.applicant)}</td>
   <td><a href="#claim-${d.id}">${draft?'编辑':'查看'}</a>${draft?button('删除',`event.stopPropagation();confirmRemove(${d.id})`,'removeClaim'):''}</td></tr>`
  }).join('')||'<tr><td colspan="8">未找到单据</td></tr>'
@@ -1596,7 +1610,7 @@ function requestInfo(){
   ${a.order?button('查看往返订单','previewDoc(-2,0)'):''}<p>关联时带入广州、事由及日期，保留已确认的人员变更。票据金额不会被覆盖。</p>${writable()?actions('linkRequest()',a.linked?'解除关联':'关联并带入'):button('关闭','box.close()')}`)
 }
 function linkRequest(){
- if(!a.linked){city='广州';reason='参加广州航展';from='2026-11-04T10:00';to='2026-11-06T18:00'}
+ if(!a.linked){if(!ps.length)({ps,seq}=seed(1));city='广州';reason='参加广州航展';from='2026-11-04T10:00';to='2026-11-06T18:00'}
  a.linked=!a.linked;done()
 }
 
@@ -1630,12 +1644,15 @@ function savePayment(){
 }
 function done(){box.close();render();if(planBackup)refreshPlan()}
 function restore(){
- show('<h3>重置本单？</h3><p>将替换本单的本地草稿和新增附件。原版页面及电脑上的文件不受影响。</p>'+actions('resetOne()','确认重置'))
+ show('<h3>清空草稿？</h3><p>将清空本单的申请信息、费用明细和附件，保留单号。其他单据不受影响。</p>'+actions('resetOne()','确认清空'))
 }
 async function resetOne(){
  box.close();
- docs[docs.indexOf(a)]={...seed(flight?0:1),id,no:a.no,applicationDate:claimDate(a)};
- route();await save()
+ if(!writable())return;
+ const old=a,next={...blankClaim(flight?0:1),id,no:a.no,applicationDate:claimDate(a)};
+ try{await storeClaim(next)}catch{return tell('清空失败，原草稿已保留')}
+ docs[docs.indexOf(old)]=next;
+ if(a===old){route();tell('当前草稿已清空')}
 }
 function submitDemo(){
  show(`<h3>模拟提交申请</h3><p>${esc(a.title)}　${m(funds(a))}</p><p>${problems().length?`仍有 ${problems().length} 项待核对，提交演示会保留全部提示。`:''}仅在浏览器演示，不发送审批或付款。</p>${actions("box.close();save('已提交')",'确认模拟提交')}`)
@@ -1772,7 +1789,7 @@ function loadFlight(d){
   d.paxByLeg[b.leg]=pax;
   delete b.pax
  }
- initPax(d)
+ if(!d.emptyFlight)initPax(d)
 }
 function paxFields(pax){
  return `<div class="forms">${field('客人类型',`<select id="guestType">${pax.tier===-1?'<option value="-1">待确认</option>':''}${opts(guestTypes,pax.tier)}</select>`)}
